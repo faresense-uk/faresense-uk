@@ -1,6 +1,6 @@
 {
-  "versionCode": 42,
-  "versionName": "4.2.1",
+  "versionCode": 43,
+  "versionName": "4.2.2",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Fixed OK Live Demo preview to always display Yellow/Amber border\n• Changed +1 Stop highlight & border color from Orange to Cyan (#06B6D4) for clear distinction from OK"
+  "releaseNotes": "• Filter out phantom post-Accept transition screens (stops false £278/hr & 0.6 mi pickup-only parses)\n• Ignore duplicate history entries when Uber transitions to navigating to the pickup address"
 }
