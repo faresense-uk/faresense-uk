@@ -1,6 +1,6 @@
 {
-  "versionCode": 45,
-  "versionName": "4.2.4",
+  "versionCode": 46,
+  "versionName": "4.2.5",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Faster HUD pop-up (~0.22s total: 120ms settle + 100ms confirm) while keeping zero-flash accuracy"
+  "releaseNotes": "• Added Strict £/mi Floor toggle (No Green below Yellow £/mi threshold)\n• Updated +1 Stop setting label to Cyan Bar"
 }
