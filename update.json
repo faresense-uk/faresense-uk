@@ -1,6 +1,6 @@
 {
-  "versionCode": 43,
-  "versionName": "4.2.2",
+  "versionCode": 44,
+  "versionName": "4.2.3",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Filter out phantom post-Accept transition screens (stops false £278/hr & 0.6 mi pickup-only parses)\n• Ignore duplicate history entries when Uber transitions to navigating to the pickup address"
+  "releaseNotes": "• Two-step stability confirmation (250ms + 220ms) before the first HUD pop-up so partial/animating Uber cards never flash wrong data"
 }
