@@ -308,8 +308,13 @@
           <button class="hud-tab" onclick="setDemo('stop', this)">🔵 +1 Stop</button>
         </div>
 
+        <div style="display:flex;gap:6px;margin-bottom:10px;background:rgba(15,23,42,0.75);padding:4px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);">
+          <button id="btnModeFull" onclick="setDemoMode('full')" style="flex:1;padding:6px 8px;border:none;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer;background:#38bdf8;color:#0f172a;transition:all .15s;">📋 Full 3-Row Card</button>
+          <button id="btnModeSlim" onclick="setDemoMode('slim')" style="flex:1;padding:6px 8px;border:none;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer;background:transparent;color:#94a3b8;transition:all .15s;">⚡ Compact Slim Bar</button>
+        </div>
+
         <div class="map-backdrop">
-          <!-- FareSense UK Floating Overlay -->
+          <!-- FareSense UK Floating Overlay (Full 3-Row Card) -->
           <div id="demoOverlayCard" class="overlay-card" style="border:2.5px solid #22c55e;box-shadow:0 0 20px #22c55e44;">
             <div id="demoBar" class="status-bar"></div>
             <div class="overlay-body">
@@ -338,6 +343,15 @@
               </div>
               <div id="demoTags" class="ov-row" style="margin-top:7px;"></div>
             </div>
+          </div>
+
+          <!-- FareSense UK Floating Overlay (Compact 1-Line Slim Pill Bar) -->
+          <div id="demoSlimCard" style="display:none;align-items:center;justify-content:space-between;gap:8px;background:rgba(15,23,42,0.96);border:2.5px solid #22c55e;box-shadow:0 0 20px #22c55e44;border-radius:999px;padding:7px 14px;flex-wrap:nowrap;overflow:hidden;">
+            <span id="slimBadge" class="badge" style="background:#22c55e;font-size:11px;padding:3px 8px;white-space:nowrap;">GOOD 96</span>
+            <span id="slimFare" style="font-size:16px;font-weight:900;color:#f8fafc;white-space:nowrap;">£28.40</span>
+            <span id="slimMi" style="font-size:12.5px;font-weight:800;color:#22c55e;white-space:nowrap;">£2.54/mi</span>
+            <span id="slimHr" style="font-size:12.5px;font-weight:900;color:#0f172a;background:#22c55e;padding:2px 7px;border-radius:999px;white-space:nowrap;">£59/hr</span>
+            <span id="slimZone" style="font-size:11.5px;font-weight:800;white-space:nowrap;"><span style="color:#22c55e;">SW1</span>→<span style="color:#22c55e;">E14</span></span>
           </div>
 
           <!-- Realistic UK Uber Offer Card Underneath -->
@@ -766,6 +780,19 @@
         card.style.borderColor = d.bar;
         card.style.boxShadow = '0 0 20px ' + d.bar + '44';
       }
+      const slim = document.getElementById('demoSlimCard');
+      if (slim) {
+        slim.style.borderColor = d.bar;
+        slim.style.boxShadow = '0 0 20px ' + d.bar + '44';
+        const sb = document.getElementById('slimBadge');
+        sb.textContent = d.badge; sb.style.background = d.badgeBg;
+        document.getElementById('slimFare').textContent = d.fare;
+        const sm = document.getElementById('slimMi');
+        sm.textContent = d.mi + '/mi'; sm.style.color = d.miColor;
+        const sh = document.getElementById('slimHr');
+        sh.textContent = d.hr + '/hr'; sh.style.background = d.hrBg;
+        document.getElementById('slimZone').innerHTML = d.zone.replace(' → ', '→');
+      }
       const b = document.getElementById('demoBadge');
       b.textContent = d.badge; b.style.background = d.badgeBg;
       document.getElementById('demoFare').textContent = d.fare;
@@ -788,6 +815,17 @@
       document.getElementById('uberTripMeta').textContent = d.uTripMeta;
       document.getElementById('uberDropoffAddr').textContent = d.uDropoffAddr;
       document.getElementById('uberAcceptBtn').textContent = d.uBtn;
+    }
+    function setDemoMode(mode) {
+      const isSlim = mode === 'slim';
+      document.getElementById('demoOverlayCard').style.display = isSlim ? 'none' : 'flex';
+      document.getElementById('demoSlimCard').style.display = isSlim ? 'flex' : 'none';
+      const bf = document.getElementById('btnModeFull');
+      const bs = document.getElementById('btnModeSlim');
+      bf.style.background = isSlim ? 'transparent' : '#38bdf8';
+      bf.style.color = isSlim ? '#94a3b8' : '#0f172a';
+      bs.style.background = isSlim ? '#38bdf8' : 'transparent';
+      bs.style.color = isSlim ? '#0f172a' : '#94a3b8';
     }
     function updateCalc() {
       const trips = parseInt(document.getElementById('calcTrips').value, 10);
