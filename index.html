@@ -761,6 +761,11 @@
       btn.classList.add('active');
       const d = demos[key];
       document.getElementById('demoBar').style.background = d.bar;
+      const card = document.getElementById('demoOverlayCard');
+      if (card) {
+        card.style.borderColor = d.bar;
+        card.style.boxShadow = '0 0 20px ' + d.bar + '44';
+      }
       const b = document.getElementById('demoBadge');
       b.textContent = d.badge; b.style.background = d.badgeBg;
       document.getElementById('demoFare').textContent = d.fare;
