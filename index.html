@@ -300,32 +300,35 @@
           <span>10:02</span>
           <span>5G · 84%</span>
         </div>
-        <div class="hud-tabs">
-          <button class="hud-tab active" onclick="setDemo('airport', this)">Airport (Good)</button>
-          <button class="hud-tab" onclick="setDemo('res', this)">Res + 1 Stop</button>
-          <button class="hud-tab" onclick="setDemo('skip', this)">Avoid (Skip)</button>
+        <div class="hud-tabs" style="flex-wrap:wrap;">
+          <button class="hud-tab active" onclick="setDemo('good', this)">🟢 Good</button>
+          <button class="hud-tab" onclick="setDemo('normal', this)">🟡 Normal</button>
+          <button class="hud-tab" onclick="setDemo('skip', this)">🔴 Skip</button>
+          <button class="hud-tab" onclick="setDemo('res', this)">🟣 Reservation</button>
+          <button class="hud-tab" onclick="setDemo('stop', this)">🟠 +1 Stop</button>
         </div>
+
         <div class="map-backdrop">
           <!-- FareSense UK Floating Overlay -->
           <div class="overlay-card">
             <div id="demoBar" class="status-bar"></div>
             <div class="overlay-body">
               <div class="ov-row">
-                <span id="demoBadge" class="badge" style="background:#22c55e;">GOOD 100</span>
-                <span id="demoFare" class="fare-txt">£36.50</span>
-                <span id="demoDist" class="dist-txt">17.1 mi</span>
+                <span id="demoBadge" class="badge" style="background:#22c55e;">GOOD 96</span>
+                <span id="demoFare" class="fare-txt">£28.40</span>
+                <span id="demoDist" class="dist-txt">11.2 mi</span>
               </div>
               <div class="ov-row">
-                <span id="demoZone" class="zone-txt"><span style="color:#22c55e;">SW1</span> → <span style="color:#f8fafc;">TW6</span></span>
-                <span id="demoTime" style="font-size:14.5px;font-weight:800;">37m ⚡ <span style="color:#fbbf24;">+4m</span></span>
+                <span id="demoZone" class="zone-txt"><span style="color:#22c55e;">SW1</span> → <span style="color:#22c55e;">E14</span></span>
+                <span id="demoTime" style="font-size:14.5px;font-weight:800;">29m ⚡ <span style="color:#fbbf24;">+3m</span></span>
               </div>
               <div class="ov-row">
                 <div class="metric-box">
-                  <div id="demoMi" class="val" style="color:#22c55e;">£2.13</div>
+                  <div id="demoMi" class="val" style="color:#22c55e;">£2.54</div>
                   <div class="lbl">/MI</div>
                 </div>
                 <div id="demoHrBox" class="metric-box glow">
-                  <div id="demoHr" class="val">£54</div>
+                  <div id="demoHr" class="val">£59</div>
                   <div class="lbl">/HR</div>
                 </div>
                 <div class="metric-box">
@@ -333,9 +336,7 @@
                   <div id="demoPickupMi" class="lbl">0.6 mi · PICKUP</div>
                 </div>
               </div>
-              <div id="demoTags" class="ov-row" style="margin-top:7px;">
-                <span class="warn-badge" style="background:#38bdf8;color:#0f172a;">LONG TRIP · 34m</span>
-              </div>
+              <div id="demoTags" class="ov-row" style="margin-top:7px;"></div>
             </div>
           </div>
 
@@ -348,7 +349,7 @@
               </div>
               <div class="uber-x">✕</div>
             </div>
-            <div id="uberFare" class="uber-fare">£36.50</div>
+            <div id="uberFare" class="uber-fare">£28.40</div>
             <div class="uber-subpill">After fees · est. holiday entitlement included</div>
             <div class="uber-route">
               <div class="uber-stop">
@@ -362,8 +363,8 @@
               <div class="uber-stop">
                 <div class="uber-dot sq"></div>
                 <div>
-                  <strong id="uberTripMeta">34 mins · 16.5 mi</strong>
-                  <div id="uberDropoffAddr" style="color:#cbd5e1;">Heathrow Terminal 5, Hounslow, TW6 2GA</div>
+                  <strong id="uberTripMeta">26 mins · 10.6 mi</strong>
+                  <div id="uberDropoffAddr" style="color:#cbd5e1;">Canada Square, Canary Wharf, E14 5AB</div>
                 </div>
               </div>
             </div>
@@ -666,26 +667,26 @@
 
   <script>
     const demos = {
-      airport: {
-        bar: '#22c55e', badge: 'GOOD 100', badgeBg: '#22c55e', fare: '£36.50', dist: '17.1 mi',
-        zone: '<span style="color:#22c55e;">SW1</span> → <span style="color:#f8fafc;">TW6</span>',
-        time: '37m ⚡ <span style="color:#fbbf24;">+4m</span>',
-        mi: '£2.13', miColor: '#22c55e', hr: '£54', hrBg: '#22c55e',
+      good: {
+        bar: '#22c55e', badge: 'GOOD 96', badgeBg: '#22c55e', fare: '£28.40', dist: '11.2 mi',
+        zone: '<span style="color:#22c55e;">SW1</span> → <span style="color:#22c55e;">E14</span>',
+        time: '29m ⚡ <span style="color:#fbbf24;">+3m</span>',
+        mi: '£2.54', miColor: '#22c55e', hr: '£59', hrBg: '#22c55e',
         pickup: '3 min', pickupMi: '0.6 mi · PICKUP',
-        tags: '<span class="warn-badge" style="background:#38bdf8;color:#0f172a;">LONG TRIP · 34m</span>',
+        tags: '',
         uType: 'Exclusive', uPickupMeta: '3 min · 0.6 mi', uPickupAddr: 'Victoria St, Westminster, SW1E 5ND',
-        uRating: '★ 4.94 · Verified', uTripMeta: '34 mins · 16.5 mi', uDropoffAddr: 'Heathrow Terminal 5, Hounslow, TW6 2GA',
+        uRating: '★ 4.94 · Verified', uTripMeta: '26 mins · 10.6 mi', uDropoffAddr: 'Canada Square, Canary Wharf, E14 5AB',
         uBtn: 'Accept'
       },
-      res: {
-        bar: 'linear-gradient(to bottom, #a855f7 50%, #f97316 50%)', badge: 'OK 64', badgeBg: '#fbbf24', fare: '£18.20', dist: '7.4 mi',
-        zone: '<span style="color:#22c55e;">E14</span> → <span style="color:#22c55e;">W1</span>',
-        time: '26m 🟡 <span style="color:#fbbf24;">+7m</span>',
-        mi: '£2.46', miColor: '#fbbf24', hr: '£42', hrBg: '#22c55e',
-        pickup: '5 min', pickupMi: '1.1 mi · PICKUP',
-        tags: '<span class="warn-badge" style="background:#a855f7;color:#fff;">RESERVATION</span><span class="warn-badge" style="background:#f97316;color:#0f172a;">+1 STOP</span>',
-        uType: 'Reservation · +1 stop', uPickupMeta: '5 min · 1.1 mi', uPickupAddr: 'Canada Square, Canary Wharf, E14 5AB',
-        uRating: '★ 4.88 · Verified', uTripMeta: '21 mins · 6.3 mi', uDropoffAddr: 'Oxford Circus, West End, W1B 3AG',
+      normal: {
+        bar: '#fbbf24', badge: 'OK 68', badgeBg: '#fbbf24', fare: '£12.50', dist: '6.8 mi',
+        zone: '<span style="color:#f8fafc;">N1</span> → <span style="color:#f8fafc;">W2</span>',
+        time: '24m 🟡 <span style="color:#fbbf24;">+6m</span>',
+        mi: '£1.84', miColor: '#fbbf24', hr: '£31', hrBg: '#fbbf24',
+        pickup: '6 min', pickupMi: '1.4 mi · PICKUP',
+        tags: '',
+        uType: 'Exclusive', uPickupMeta: '6 min · 1.4 mi', uPickupAddr: 'Upper St, Islington, N1 0PQ',
+        uRating: '★ 4.86 · Verified', uTripMeta: '18 mins · 5.4 mi', uDropoffAddr: 'Paddington Station, W2 1HQ',
         uBtn: 'Accept'
       },
       skip: {
@@ -698,6 +699,28 @@
         uType: 'Trip Radar', uPickupMeta: '12 min · 3.2 mi', uPickupAddr: 'Plumstead High St, Woolwich, SE18 1SL',
         uRating: '★ 4.52', uTripMeta: '22 mins · 5.2 mi', uDropoffAddr: 'High St, Dartford, DA1 1DE',
         uBtn: "I'm interested"
+      },
+      res: {
+        bar: '#a855f7', badge: 'OK 66', badgeBg: '#fbbf24', fare: '£22.00', dist: '8.5 mi',
+        zone: '<span style="color:#22c55e;">W1</span> → <span style="color:#22c55e;">SW3</span>',
+        time: '26m 🟢 <span style="color:#fbbf24;">+5m</span>',
+        mi: '£2.59', miColor: '#22c55e', hr: '£51', hrBg: '#22c55e',
+        pickup: '5 min', pickupMi: '1.0 mi · PICKUP',
+        tags: '<span class="warn-badge" style="background:#a855f7;color:#fff;">RESERVATION</span>',
+        uType: 'Reservation', uPickupMeta: '5 min · 1.0 mi', uPickupAddr: 'Oxford St, West End, W1D 1BS',
+        uRating: '★ 4.91 · Verified', uTripMeta: '21 mins · 7.5 mi', uDropoffAddr: 'King\'s Rd, Chelsea, SW3 4RP',
+        uBtn: 'Accept'
+      },
+      stop: {
+        bar: '#f97316', badge: 'OK 62', badgeBg: '#fbbf24', fare: '£16.40', dist: '7.4 mi',
+        zone: '<span style="color:#22c55e;">E14</span> → <span style="color:#22c55e;">W1</span>',
+        time: '27m 🟡 <span style="color:#fbbf24;">+7m</span>',
+        mi: '£2.22', miColor: '#fbbf24', hr: '£36', hrBg: '#22c55e',
+        pickup: '4 min', pickupMi: '0.9 mi · PICKUP',
+        tags: '<span class="warn-badge" style="background:#f97316;color:#0f172a;">+1 STOP</span>',
+        uType: 'Exclusive · +1 stop', uPickupMeta: '4 min · 0.9 mi', uPickupAddr: 'Canada Square, Canary Wharf, E14 5AB',
+        uRating: '★ 4.88 · Verified', uTripMeta: '23 mins · 6.5 mi', uDropoffAddr: 'Oxford Circus, West End, W1B 3AG',
+        uBtn: 'Accept'
       }
     };
     function setDemo(key, btn) {
