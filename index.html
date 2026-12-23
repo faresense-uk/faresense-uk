@@ -17,7 +17,7 @@
       --red: #ef4444;
       --blue: #38bdf8;
       --purple: #a855f7;
-      --orange: #f97316;
+      --orange: #06b6d4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -281,7 +281,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
           <span style="background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.4);color:#4ade80;padding:5px 11px;border-radius:9px;font-size:12.5px;font-weight:800;">📍 Area-to-Area Postcodes (SW1 → TW6)</span>
           <span style="background:rgba(168,85,247,0.16);border:1px solid rgba(168,85,247,0.45);color:#d8b4fe;padding:5px 11px;border-radius:9px;font-size:12.5px;font-weight:800;">🟣 Instant Reservation Alert</span>
-          <span style="background:rgba(249,115,22,0.16);border:1px solid rgba(249,115,22,0.45);color:#fdba74;padding:5px 11px;border-radius:9px;font-size:12.5px;font-weight:800;">🟠 Instant +1 Stop Alert</span>
+          <span style="background:rgba(6,182,212,0.16);border:1px solid rgba(6,182,212,0.45);color:#67e8f9;padding:5px 11px;border-radius:9px;font-size:12.5px;font-weight:800;">🔵 Instant +1 Stop Alert</span>
         </div>
         <div class="hero-actions">
           <a href="#pricing" class="btn btn-primary">Start 7-Day Free Trial</a>
@@ -305,7 +305,7 @@
           <button class="hud-tab" onclick="setDemo('normal', this)">🟡 Normal</button>
           <button class="hud-tab" onclick="setDemo('skip', this)">🔴 Skip</button>
           <button class="hud-tab" onclick="setDemo('res', this)">🟣 Reservation</button>
-          <button class="hud-tab" onclick="setDemo('stop', this)">🟠 +1 Stop</button>
+          <button class="hud-tab" onclick="setDemo('stop', this)">🔵 +1 Stop</button>
         </div>
 
         <div class="map-backdrop">
@@ -406,7 +406,7 @@
           <h3 style="color:#4ade80;">FareSense UK (Built Different)</h3>
           <ul>
             <li><strong>Instant Area-to-Area Postcodes</strong> (<strong style="color:#22c55e;">SW1</strong> → <strong style="color:#f8fafc;">TW6</strong> / <strong style="color:#ef4444;">SE18</strong>) colour-coded green or red at a glance</li>
-            <li><strong>Reservation &amp; +1 Stop Alerts</strong>: bold <strong style="color:#c084fc;">Purple</strong> &amp; <strong style="color:#fb923c;">Orange</strong> side-bars + badges so you never get caught out</li>
+            <li><strong>Reservation &amp; +1 Stop Alerts</strong>: bold <strong style="color:#c084fc;">Purple</strong> &amp; <strong style="color:#22d3ee;">Cyan</strong> side-bars + badges so you never get caught out</li>
             <li><strong>Traffic-Adaptive Delay Buffer</strong> (<strong style="color:#fbbf24;">+5m</strong>) + 1-tap <strong>Heading Home (+30)</strong> mode</li>
             <li><strong>Offer History</strong> with daily Avg Offer, Avg £/hr, Avg £/mi &amp; Reservation/+1 Stop tags</li>
           </ul>
@@ -486,7 +486,7 @@
         <div class="card"><span class="icon">🗺️</span><h3>Works Over Waze &amp; Maps</h3><p>Detects floating Uber offer windows automatically and snaps neatly above the card without blocking the top-right ✕ button.</p></div>
         <div class="card"><span class="icon">📍</span><h3>UK-Wide Postcode Colouring</h3><p>Instant green/red highlighting for Preferred and Avoid postcodes (e.g. <strong style="color:#22c55e;">SW1</strong> → <strong style="color:#ef4444;">SE18</strong>), plus Out-of-Area &amp; Heading Home (+30 pts).</p></div>
         <div class="card"><span class="icon">⚡</span><h3>Zero-API Traffic &amp; Delay Buffer</h3><p>Implied road speed (mph) + rush-hour hotspots calculated locally with zero API lag, showing realistic extra minutes (<strong style="color:#fbbf24;">+5m</strong>).</p></div>
-        <div class="card"><span class="icon">🛡️</span><h3>Big-Fare Shield &amp; Warnings</h3><p>Purple/orange side-bars for <strong>Reservations</strong> &amp; <strong>+1 Stop</strong>, Low Rider Rating warnings (&lt;4.70★), and £25+ Big-Fare protection.</p></div>
+        <div class="card"><span class="icon">🛡️</span><h3>Big-Fare Shield &amp; Warnings</h3><p>Purple/cyan borders for <strong>Reservations</strong> &amp; <strong>+1 Stop</strong>, Low Rider Rating warnings (&lt;4.70★), and £25+ Big-Fare protection.</p></div>
         <div class="card"><span class="icon">🎨</span><h3>Drag-to-Resize &amp; Tap-to-Swap</h3><p>Drag the corner handle to scale 70%–180%, tune individual font sliders, and tap any two items on the live demo to swap positions.</p></div>
         <div class="card"><span class="icon">📊</span><h3>Offer History &amp; Averages</h3><p>Logs your last 200 offers with Avg Offer, Avg £/hr, Avg £/mi, pickup minutes, separate pickup/dropoff lines, and rating bars.</p></div>
       </div>
@@ -505,7 +505,7 @@
             <li style="margin-bottom:8px;">✓ <strong>Averages Card</strong>: Avg Offer, Avg £/hr, Avg £/mi</li>
             <li style="margin-bottom:8px;">✓ <strong>Uber Time + Delay</strong>: See <code>37m (+4m)</code> &amp; Pickup mins</li>
             <li style="margin-bottom:8px;">✓ <strong>Clear Route Lines</strong>: Separate <code>● Pickup</code> &amp; <code>■ Dropoff</code></li>
-            <li>✓ <strong>Special Tags</strong>: Purple <code>RESERVATION</code> &amp; Orange <code>+1 STOP</code></li>
+            <li>✓ <strong>Special Tags</strong>: Purple <code>RESERVATION</code> &amp; Cyan <code>+1 STOP</code></li>
           </ul>
         </div>
         <div style="background:#0f172a; border:1px solid #334155; border-radius:20px; padding:18px; box-shadow:0 20px 44px rgba(0,0,0,0.45);">
@@ -545,7 +545,7 @@
               </div>
               <div style="display:flex; gap:5px; align-items:center;">
                 <span style="background:#a855f7; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px;">RESERVATION</span>
-                <span style="background:#f97316; color:#0f172a; font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px;">+1 STOP</span>
+                <span style="background:#06b6d4; color:#0f172a; font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px;">+1 STOP</span>
                 <span style="background:#fbbf24; color:#0f172a; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px;">OK 64</span>
               </div>
             </div>
@@ -745,12 +745,12 @@
         uBtn: 'Accept'
       },
       stop: {
-        bar: '#f97316', badge: 'OK 62', badgeBg: '#fbbf24', fare: '£16.40', dist: '7.4 mi',
+        bar: '#06b6d4', badge: 'OK 62', badgeBg: '#fbbf24', fare: '£16.40', dist: '7.4 mi',
         zone: '<span style="color:#22c55e;">E14</span> → <span style="color:#22c55e;">W1</span>',
         time: '27m 🟡 <span style="color:#fbbf24;">+7m</span>',
         mi: '£2.22', miColor: '#fbbf24', hr: '£36', hrBg: '#22c55e',
         pickup: '4 min', pickupMi: '0.9 mi · PICKUP',
-        tags: '<span class="warn-badge" style="background:#f97316;color:#0f172a;">+1 STOP</span>',
+        tags: '<span class="warn-badge" style="background:#06b6d4;color:#0f172a;">+1 STOP</span>',
         uType: 'Exclusive · +1 stop', uPickupMeta: '4 min · 0.9 mi', uPickupAddr: 'Canada Square, Canary Wharf, E14 5AB',
         uRating: '★ 4.88 · Verified', uTripMeta: '23 mins · 6.5 mi', uDropoffAddr: 'Oxford Circus, West End, W1B 3AG',
         uBtn: 'Accept'

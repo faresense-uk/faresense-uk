@@ -1,6 +1,6 @@
 {
-  "versionCode": 41,
-  "versionName": "4.2.0",
+  "versionCode": 42,
+  "versionName": "4.2.1",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• 220ms UI settle debounce so the first HUD pop-up & History log are accurate\n• Auto-correct History if an offer refines within 3 seconds\n• Live Demo Preview moved to the top of the main screen with 5 buttons (Good / OK / Skip / Res / +1 Stop)"
+  "releaseNotes": "• Fixed OK Live Demo preview to always display Yellow/Amber border\n• Changed +1 Stop highlight & border color from Orange to Cyan (#06B6D4) for clear distinction from OK"
 }
