@@ -1,0 +1,6 @@
+{
+  "versionCode": 39,
+  "versionName": "4.1.0",
+  "apkUrl": "https://faresense.uk/faresense-latest.apk",
+  "notes": "• Auto-Decline Below Score threshold (default 40)\n• Strong Pay-Rate Protection (high £/mi + £/hr never RED)\n• Offer History 45s deduplication\n• 1-tap OTA Update"
+}
