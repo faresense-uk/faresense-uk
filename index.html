@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FareSense UK — Real-Time Uber Profitability Overlay for UK Drivers</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --yellow: #fbbf24;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --orange: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(900px 480px at 80% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(700px 420px at 15% 10%, rgba(34, 197, 94, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 900; letter-spacing: -0.4px; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #22c55e, #38bdf8);
+      display: flex; align-items: center; justify-content: center;
+      color: #070b14; font-weight: 900; font-size: 17px;
+    }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); font-weight: 600; transition: 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 14.5px;
+      cursor: pointer; border: none; transition: transform 0.15s, filter 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16; box-shadow: 0 8px 24px rgba(34, 197, 94, 0.28);
+    }
+    .btn-outline {
+      background: rgba(30, 41, 59, 0.5); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Hero */
+    .hero { padding: 56px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.13); border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80; font-size: 12px; font-weight: 800; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 52px); line-height: 1.08; font-weight: 900;
+      letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .grad-text {
+      background: linear-gradient(90deg, #4ade80, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 16.5px; margin-bottom: 26px; max-width: 530px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .trust-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Phone Frame + Interactive HUD */
+    .phone-frame {
+      background: linear-gradient(160deg, #1b253b, #0c1220);
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 30px; padding: 14px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6), 0 0 60px rgba(56, 189, 248, 0.12);
+    }
+    .phone-status {
+      display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
+      color: #94a3b8; padding: 2px 8px 10px;
+    }
+    .hud-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .hud-tab {
+      flex: 1; padding: 7px 6px; border-radius: 9px; font-size: 11.5px; font-weight: 800;
+      background: rgba(30, 41, 59, 0.85); color: var(--muted);
+      border: 1px solid transparent; cursor: pointer; transition: 0.15s;
+    }
+    .hud-tab.active { background: rgba(56, 189, 248, 0.16); border-color: var(--blue); color: var(--text); }
+
+    .map-backdrop {
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        #0b1324;
+      background-size: 24px 24px;
+      border-radius: 20px; padding: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .overlay-card {
+      display: flex; background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #334155; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+    .status-bar { width: 9px; flex-shrink: 0; background: var(--green); }
+    .overlay-body { padding: 11px 13px; flex: 1; }
+    .ov-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .ov-row + .ov-row { margin-top: 7px; }
+    .badge { padding: 3px 9px; border-radius: 7px; font-size: 12.5px; font-weight: 900; color: #0f172a; }
+    .fare-txt { font-size: 23px; font-weight: 900; }
+    .dist-txt { font-size: 14.5px; font-weight: 700; color: var(--muted); }
+    .zone-txt { font-size: 14.5px; font-weight: 800; }
+    .metric-box {
+      background: var(--surface-2); border: 1px solid #334155;
+      border-radius: 9px; padding: 4px 10px; text-align: center; min-width: 64px;
+    }
+    .metric-box.glow { background: var(--green); border-color: var(--green); color: #0f172a; }
+    .metric-box .val { font-size: 17px; font-weight: 900; line-height: 1.1; }
+    .metric-box .lbl { font-size: 9px; font-weight: 800; opacity: 0.78; }
+    .warn-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800; margin-right: 5px; }
+
+    /* UK Uber Offer Card */
+    .uber-card {
+      margin-top: 8px; background: #1e2433; border: 1.5px solid #3b4a6b;
+      border-radius: 15px; padding: 13px; color: #f8fafc;
+    }
+    .uber-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+    .uber-pills { display: flex; gap: 6px; align-items: center; }
+    .uber-pill { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; background: #f8fafc; color: #0f172a; }
+    .uber-pill.excl { background: #2563eb; color: #fff; }
+    .uber-x { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: #cbd5e1; }
+    .uber-fare { font-size: 26px; font-weight: 900; line-height: 1.15; margin-bottom: 3px; }
+    .uber-subpill { display: inline-block; background: rgba(255,255,255,0.09); color: #cbd5e1; font-size: 10.5px; padding: 2px 7px; border-radius: 5px; margin-bottom: 9px; }
+    .uber-route { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 9px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; }
+    .uber-stop { display: flex; gap: 8px; align-items: flex-start; }
+    .uber-dot { width: 9px; height: 9px; border-radius: 50%; background: #3b82f6; margin-top: 4px; flex-shrink: 0; }
+    .uber-dot.sq { border-radius: 2px; background: #e2e8f0; }
+    .uber-accept { margin-top: 10px; width: 100%; padding: 9px; border-radius: 10px; background: #2563eb; color: #fff; font-weight: 800; font-size: 13.5px; text-align: center; }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      margin: 16px 0 36px;
+    }
+    @media (max-width: 720px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: rgba(17, 24, 39, 0.8); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 900; color: var(--text); }
+    .stat-num.g { color: var(--green); }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(24px, 3.5vw, 32px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .sub { color: var(--muted); margin-bottom: 28px; max-width: 680px; font-size: 15.5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; align-items: start; }
+    .card {
+      background: rgba(17, 24, 39, 0.85); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; transition: transform 0.18s, border-color 0.18s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .icon { font-size: 26px; margin-bottom: 10px; display: block; }
+
+    /* Before vs After */
+    .ba-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .ba-card.good { border-color: rgba(34, 197, 94, 0.5); background: linear-gradient(160deg, rgba(34,197,94,0.08), var(--surface)); }
+    .ba-card ul { list-style: none; margin-top: 12px; font-size: 14px; color: var(--muted); }
+    .ba-card li { margin-bottom: 10px; }
+    .ba-card.bad li::before { content: "✕ "; color: var(--red); font-weight: 900; }
+    .ba-card.good li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+
+    /* Earnings Calculator */
+    .calc-box {
+      background: linear-gradient(145deg, #111827, #0f172a);
+      border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 20px; padding: 26px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+    }
+    @media (max-width: 760px) { .calc-box { grid-template-columns: 1fr; } }
+    .slider-row { margin-bottom: 16px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: #22c55e; cursor: pointer; }
+    .calc-result {
+      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 16px; padding: 22px; text-align: center;
+    }
+    .calc-big { font-size: 40px; font-weight: 900; color: var(--green); line-height: 1.1; }
+
+    /* Logic */
+    .pts { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; background: rgba(56,189,248,0.14); color: var(--blue); }
+    .logic-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; max-width: 740px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px; position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--green);
+      background: linear-gradient(160deg, rgba(34,197,94,0.1), var(--surface));
+      box-shadow: 0 16px 40px rgba(34, 197, 94, 0.14);
+    }
+    .price { font-size: 38px; font-weight: 900; margin: 10px 0; }
+    .price span { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .price-card ul { list-style: none; margin: 16px 0 22px; font-size: 14px; color: var(--muted); }
+    .price-card li { margin-bottom: 9px; }
+    .price-card li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+
+    /* FAQ */
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 15px 18px; margin-bottom: 10px;
+    }
+    summary { font-weight: 800; font-size: 15px; cursor: pointer; }
+    details p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    footer {
+      padding: 36px 0; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-icon">F</div>
+        FareSense <span>UK</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#history-demo">History</a>
+        <a href="#logic">Logic</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="#pricing" class="btn btn-primary" style="padding:9px 16px;font-size:13px;">7-Day Free Trial</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="container hero">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">🏆 The #1 Real-Time Fare Comparison App · UK Uber &amp; Bolt</span>
+        <h1>Stop Guessing.<br><span class="grad-text">The Best Real-Time Fare Comparison App for UK Drivers.</span></h1>
+        <p>
+          FareSense UK floats a crystal-clear profitability HUD right above your incoming <strong>Uber &amp; Bolt</strong> offers — comparing <strong>£/mi</strong>, <strong>£/hr</strong>, <strong>postcode zone colours</strong>, and <strong>traffic delay buffer</strong> in 1 second, even over Waze or Google Maps.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Start 7-Day Free Trial</a>
+          <a href="#logic" class="btn btn-outline">See Scoring Logic</a>
+        </div>
+        <div class="trust-row">
+          <span>🔒 100% On-Device Privacy</span>
+          <span>🗺️ Works Over Waze &amp; Maps</span>
+          <span>💳 Cancel Anytime</span>
+        </div>
+      </div>
+
+      <!-- Realistic Phone Frame with Live Interactive HUD + UK Uber Card -->
+      <div class="phone-frame">
+        <div class="phone-status">
+          <span>10:02</span>
+          <span>5G · 84%</span>
+        </div>
+        <div class="hud-tabs">
+          <button class="hud-tab active" onclick="setDemo('airport', this)">Airport (Good)</button>
+          <button class="hud-tab" onclick="setDemo('res', this)">Res + 1 Stop</button>
+          <button class="hud-tab" onclick="setDemo('skip', this)">Avoid (Skip)</button>
+        </div>
+        <div class="map-backdrop">
+          <!-- FareSense UK Floating Overlay -->
+          <div class="overlay-card">
+            <div id="demoBar" class="status-bar"></div>
+            <div class="overlay-body">
+              <div class="ov-row">
+                <span id="demoBadge" class="badge" style="background:#22c55e;">GOOD 100</span>
+                <span id="demoFare" class="fare-txt">£36.50</span>
+                <span id="demoDist" class="dist-txt">17.1 mi</span>
+              </div>
+              <div class="ov-row">
+                <span id="demoZone" class="zone-txt"><span style="color:#22c55e;">SW1</span> → <span style="color:#f8fafc;">TW6</span></span>
+                <span id="demoTime" style="font-size:14.5px;font-weight:800;">37m ⚡ <span style="color:#fbbf24;">+4m</span></span>
+              </div>
+              <div class="ov-row">
+                <div class="metric-box">
+                  <div id="demoMi" class="val" style="color:#22c55e;">£2.13</div>
+                  <div class="lbl">/MI</div>
+                </div>
+                <div id="demoHrBox" class="metric-box glow">
+                  <div id="demoHr" class="val">£54</div>
+                  <div class="lbl">/HR</div>
+                </div>
+                <div class="metric-box">
+                  <div id="demoPickup" class="val" style="font-size:13px;">3 min</div>
+                  <div id="demoPickupMi" class="lbl">0.6 mi · PICKUP</div>
+                </div>
+              </div>
+              <div id="demoTags" class="ov-row" style="margin-top:7px;">
+                <span class="warn-badge" style="background:#38bdf8;color:#0f172a;">LONG TRIP · 34m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic UK Uber Offer Card Underneath -->
+          <div class="uber-card">
+            <div class="uber-top">
+              <div class="uber-pills">
+                <span class="uber-pill">👤 UberX</span>
+                <span id="uberTypePill" class="uber-pill excl">Exclusive</span>
+              </div>
+              <div class="uber-x">✕</div>
+            </div>
+            <div id="uberFare" class="uber-fare">£36.50</div>
+            <div class="uber-subpill">After fees · est. holiday entitlement included</div>
+            <div class="uber-route">
+              <div class="uber-stop">
+                <div class="uber-dot"></div>
+                <div>
+                  <strong id="uberPickupMeta">3 min · 0.6 mi</strong>
+                  <div id="uberPickupAddr" style="color:#cbd5e1;">Victoria St, Westminster, SW1E 5ND</div>
+                  <div id="uberRating" style="color:#94a3b8;font-size:11px;margin-top:1px;">★ 4.94 · Verified</div>
+                </div>
+              </div>
+              <div class="uber-stop">
+                <div class="uber-dot sq"></div>
+                <div>
+                  <strong id="uberTripMeta">34 mins · 16.5 mi</strong>
+                  <div id="uberDropoffAddr" style="color:#cbd5e1;">Heathrow Terminal 5, Hounslow, TW6 2GA</div>
+                </div>
+              </div>
+            </div>
+            <div id="uberAcceptBtn" class="uber-accept">Accept</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-num g">&lt; 10 ms</div><div class="stat-lbl">Instant On-Device Scoring</div></div>
+      <div class="stat-box"><div class="stat-num">£0</div><div class="stat-lbl">Extra Traffic API Costs</div></div>
+      <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">Private · Zero Data Sent</div></div>
+      <div class="stat-box"><div class="stat-num g">7 Days</div><div class="stat-lbl">Free Trial on Google Play</div></div>
+    </div>
+  </div>
+
+  <!-- Before vs After -->
+  <section>
+    <div class="container">
+      <h2>Drive Smarter, Not Longer</h2>
+      <p class="sub">Uber gives you 5 seconds to decide while moving in traffic. Here is the difference:</p>
+      <div class="grid-2">
+        <div class="ba-card bad">
+          <h3 style="color:#f87171;">Without FareSense UK</h3>
+          <ul>
+            <li>Doing £/mi &amp; £/hr mental maths at 40 mph</li>
+            <li>Fooled by optimistic Uber ETAs that ignore traffic &amp; rider wait time</li>
+            <li>Accidentally accepting long deadhead trips to avoid zones</li>
+            <li>Missing Reservation, +1 Stop, or low rider rating warnings</li>
+          </ul>
+        </div>
+        <div class="ba-card good">
+          <h3 style="color:#4ade80;">With FareSense UK</h3>
+          <ul>
+            <li>Instant Green / Yellow / Red verdict + 0–100 score in 1 glance</li>
+            <li>Realistic traffic-adaptive delay buffer (<strong style="color:#fbbf24;">+5m</strong>) right next to trip time</li>
+            <li>Instant green/red postcode colouring + 1-tap Heading Home mode</li>
+            <li>Automatic Offer History with daily Avg Offer, Avg £/hr &amp; Avg £/mi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Showcase Gallery -->
+  <section style="padding:40px 0;">
+    <div class="container">
+      <div class="grid-3">
+        <div class="card" style="padding:0;overflow:hidden;">
+          <img src="images/hero_driver_cockpit.jpg" alt="Real-time driver cockpit HUD" style="width:100%;height:190px;object-fit:cover;display:block;" />
+          <div style="padding:16px;">
+            <h3>Built for the Car Mount</h3>
+            <p>High-contrast, glanceable numbers designed for night &amp; day UK driving over Waze or Google Maps.</p>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <img src="images/uk_network_map.jpg" alt="UK-wide coverage map" style="width:100%;height:190px;object-fit:cover;display:block;" />
+          <div style="padding:16px;">
+            <h3>UK-Wide Uber &amp; Bolt</h3>
+            <p>Works nationwide across London, Manchester, Birmingham, Leeds, Glasgow, Edinburgh &amp; custom zones.</p>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <img src="images/smart_scoring_visual.jpg" alt="Smart profitability scoring engine" style="width:100%;height:190px;object-fit:cover;display:block;" />
+          <div style="padding:16px;">
+            <h3>Instant 0–100 Engine</h3>
+            <p>Zero external API lag. Scores fare, pickup time, postcodes &amp; traffic flow locally in under 10ms.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <h2>Everything UK Drivers Actually Need</h2>
+      <p class="sub">Built for Uber drivers across the UK — London, Manchester, Birmingham, Leeds, Glasgow, Edinburgh &amp; nationwide.</p>
+      <div class="grid-3">
+        <div class="card"><span class="icon">🗺️</span><h3>Works Over Waze &amp; Maps</h3><p>Detects floating Uber offer windows automatically and snaps neatly above the card without blocking the top-right ✕ button.</p></div>
+        <div class="card"><span class="icon">📍</span><h3>UK-Wide Postcode Colouring</h3><p>Instant green/red highlighting for Preferred and Avoid postcodes (e.g. <strong style="color:#22c55e;">SW1</strong> → <strong style="color:#ef4444;">SE18</strong>), plus Out-of-Area &amp; Heading Home (+30 pts).</p></div>
+        <div class="card"><span class="icon">⚡</span><h3>Zero-API Traffic &amp; Delay Buffer</h3><p>Implied road speed (mph) + rush-hour hotspots calculated locally with zero API lag, showing realistic extra minutes (<strong style="color:#fbbf24;">+5m</strong>).</p></div>
+        <div class="card"><span class="icon">🛡️</span><h3>Big-Fare Shield &amp; Warnings</h3><p>Purple/orange side-bars for <strong>Reservations</strong> &amp; <strong>+1 Stop</strong>, Low Rider Rating warnings (&lt;4.70★), and £25+ Big-Fare protection.</p></div>
+        <div class="card"><span class="icon">🎨</span><h3>Drag-to-Resize &amp; Tap-to-Swap</h3><p>Drag the corner handle to scale 70%–180%, tune individual font sliders, and tap any two items on the live demo to swap positions.</p></div>
+        <div class="card"><span class="icon">📊</span><h3>Offer History &amp; Averages</h3><p>Logs your last 200 offers with Avg Offer, Avg £/hr, Avg £/mi, pickup minutes, separate pickup/dropoff lines, and rating bars.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer History Visual Demo -->
+  <section id="history-demo">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <span class="pill">📊 Built-In Shift Analytics</span>
+          <h2>Review Every Offer You Received Today</h2>
+          <p class="sub" style="margin-bottom:16px;">Every incoming Uber offer is automatically logged locally on your phone so you can track your real market rates, spot peak hours, and see your shift averages at a glance.</p>
+          <ul style="list-style:none;color:var(--muted);font-size:14.5px;">
+            <li style="margin-bottom:8px;">✓ <strong>Averages Card</strong>: Avg Offer, Avg £/hr, Avg £/mi</li>
+            <li style="margin-bottom:8px;">✓ <strong>Uber Time + Delay</strong>: See <code>37m (+4m)</code> &amp; Pickup mins</li>
+            <li style="margin-bottom:8px;">✓ <strong>Clear Route Lines</strong>: Separate <code>● Pickup</code> &amp; <code>■ Dropoff</code></li>
+            <li>✓ <strong>Special Tags</strong>: Purple <code>RESERVATION</code> &amp; Orange <code>+1 STOP</code></li>
+          </ul>
+        </div>
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:20px; padding:18px; box-shadow:0 20px 44px rgba(0,0,0,0.45);">
+          <div style="background:#131c31; border:1px solid #334155; border-radius:14px; padding:14px; margin-bottom:12px;">
+            <div style="font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:8px;">AVERAGES (18 OFFERS)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center;">
+              <div><div style="font-size:19px; font-weight:900;">£18.40</div><div style="font-size:11px; color:#94a3b8;">Avg Offer</div></div>
+              <div><div style="font-size:19px; font-weight:900; color:#22c55e;">£34.20</div><div style="font-size:11px; color:#94a3b8;">Avg £/hr</div></div>
+              <div><div style="font-size:19px; font-weight:900;">£1.78</div><div style="font-size:11px; color:#94a3b8;">Avg £/mi</div></div>
+            </div>
+          </div>
+          <div style="background:#131c31; border:1px solid #334155; border-radius:14px; padding:14px; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="background:#000; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px;">Uber</span>
+                <span style="font-size:12px; color:#94a3b8;">23 Dec, 09:45</span>
+              </div>
+              <span style="background:#22c55e; color:#0f172a; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px;">GOOD 100</span>
+            </div>
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-top:8px;">
+              <div style="font-size:24px; font-weight:900;">£36.50</div>
+              <div style="display:flex; gap:14px; text-align:right;">
+                <div><div style="font-size:10px; color:#94a3b8;">£/mi</div><div style="font-size:15px; font-weight:800;">2.13</div></div>
+                <div><div style="font-size:10px; color:#94a3b8;">£/hr</div><div style="font-size:15px; font-weight:800;">54.00</div></div>
+              </div>
+            </div>
+            <div style="height:4px; background:#22c55e; border-radius:2px; margin:8px 0;"></div>
+            <div style="font-size:12.5px; font-weight:700;">17.1 mi · 37m <span style="color:#fbbf24;">(+4m)</span> · Pickup 3m</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:5px;">● Victoria St, Westminster, SW1E</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">■ Heathrow Terminal 5, TW6</div>
+          </div>
+          <div style="background:#131c31; border:1px solid #334155; border-radius:14px; padding:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="background:#000; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px;">Uber</span>
+                <span style="font-size:12px; color:#94a3b8;">23 Dec, 09:12</span>
+              </div>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <span style="background:#a855f7; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px;">RESERVATION</span>
+                <span style="background:#f97316; color:#0f172a; font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px;">+1 STOP</span>
+                <span style="background:#fbbf24; color:#0f172a; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px;">OK 64</span>
+              </div>
+            </div>
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-top:8px;">
+              <div style="font-size:24px; font-weight:900;">£18.20</div>
+              <div style="display:flex; gap:14px; text-align:right;">
+                <div><div style="font-size:10px; color:#94a3b8;">£/mi</div><div style="font-size:15px; font-weight:800;">2.46</div></div>
+                <div><div style="font-size:10px; color:#94a3b8;">£/hr</div><div style="font-size:15px; font-weight:800;">42.00</div></div>
+              </div>
+            </div>
+            <div style="height:4px; background:#fbbf24; border-radius:2px; margin:8px 0;"></div>
+            <div style="font-size:12.5px; font-weight:700;">7.4 mi · 26m <span style="color:#fbbf24;">(+7m)</span> · Pickup 5m</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:5px;">● Canada Square, Canary Wharf, E14</div>
+            <div style="font-size:12px; color:#94a3b8; margin-top:2px;">■ Oxford Circus, West End, W1B</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Earnings Boost Calculator -->
+  <section>
+    <div class="container">
+      <h2>Pays for Itself in Literally 1 Trip</h2>
+      <p class="sub">Slide to see how much extra you keep each month just by skipping low-paying offers:</p>
+      <div class="calc-box">
+        <div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Trips per week</span><span id="calcTripsVal" style="color:#4ade80;">70 trips</span></div>
+            <input id="calcTrips" type="range" min="20" max="150" value="70" oninput="updateCalc()" />
+          </div>
+          <div class="slider-row" style="margin-bottom:0;">
+            <div class="slider-head"><span>Extra earned per trip (by filtering bad offers)</span><span id="calcExtraVal" style="color:#4ade80;">+£1.50</span></div>
+            <input id="calcExtra" type="range" min="50" max="400" step="25" value="150" oninput="updateCalc()" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <div style="font-size:12px; font-weight:800; color:#94a3b8; letter-spacing:0.5px;">ESTIMATED EXTRA EARNINGS</div>
+          <div id="calcMonthly" class="calc-big">+£420 / mo</div>
+          <div style="font-size:13px; color:#cbd5e1; margin-top:8px;">vs <strong>£4.99 / mo</strong> FareSense UK Pro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scoring Logic -->
+  <section id="logic">
+    <div class="container">
+      <h2>Transparent 0–100 Scoring Engine Logic</h2>
+      <p class="sub">Every rule can be toggled ON/OFF to match your exact driving style:</p>
+      <div class="grid-3">
+        <div class="card"><div class="logic-head"><h3>1. Base Pay (£/mi + £/hr)</h3><span class="pts">0–60 pts</span></div><p>30 pts for £/mile + 30 pts for £/hour against your custom Green &amp; Yellow targets.</p></div>
+        <div class="card"><div class="logic-head"><h3>2. Pickup Time</h3><span class="pts">-28 to +20</span></div><p>Short pickups (≤4m) earn +20 pts. Long pickups (&gt;10m) are penalised unless fare ≥ £25.</p></div>
+        <div class="card"><div class="logic-head"><h3>3. Zone &amp; Home Mode</h3><span class="pts">-25 to +30</span></div><p>Whole-word postcode matching (M1 ≠ M14) + Heading Home (+30 pts) right on the main card.</p></div>
+        <div class="card"><div class="logic-head"><h3>4. Traffic Delay Buffer</h3><span class="pts">ON / OFF</span></div><p>⚡ Fast +5%, 🟢 Clear +15%, 🟡 Slow +20%, 🔴 Jam +25% + Wait Buffer (+2m). Optional in £/hr.</p></div>
+        <div class="card"><div class="logic-head"><h3>5. Long-Trip Bonus</h3><span class="pts">ON / OFF</span></div><p>Optional 1-tap switch on the main screen: turn ON for airport/long runs, OFF for short city hops.</p></div>
+        <div class="card"><div class="logic-head"><h3>6. Risk Penalties</h3><span class="pts">75+ Green</span></div><p>Reservation (-15), +1 Stop (-12), Rider &lt;4.70★ (-12). ≥75 Green, ≥50 Yellow, &lt;50 Red.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2>Simple Pricing. Zero Hidden Fees.</h2>
+      <p class="sub">Start with a 7-day free trial via Google Play. Cancel anytime in one tap.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Monthly Pro</h3>
+          <div class="price">£4.99 <span>/ month</span></div>
+          <ul>
+            <li>7-day free trial included</li>
+            <li>UK-wide presets + custom zones</li>
+            <li>Real-time overlay over Waze &amp; Maps</li>
+            <li>Offer History &amp; Daily Averages</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="width:100%;">Get on Google Play</a>
+        </div>
+        <div class="price-card featured">
+          <span class="pill" style="margin-bottom:8px;">MOST POPULAR · SAVE 33%</span>
+          <h3>Yearly Pro</h3>
+          <div class="price">£39.99 <span>/ year</span></div>
+          <ul>
+            <li>7-day free trial included</li>
+            <li>Just £3.33 / month</li>
+            <li>All Pro features + priority updates</li>
+            <li>100% on-device privacy guaranteed</li>
+          </ul>
+          <a href="#" class="btn btn-primary" style="width:100%;">Start 7-Day Free Trial</a>
+        </div>
+      </div>
+
+      <!-- Payment & Security Trust Strip -->
+      <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:12px; color:#94a3b8; font-weight:700;">
+        <span style="background:#1e293b; border:1px solid #334155; padding:5px 11px; border-radius:8px; color:#f8fafc;">💳 Google Pay</span>
+        <span style="background:#1e293b; border:1px solid #334155; padding:5px 11px; border-radius:8px; color:#f8fafc;">🍎 Apple Pay</span>
+        <span style="background:#1e293b; border:1px solid #334155; padding:5px 11px; border-radius:8px; color:#f8fafc;">Visa / Mastercard</span>
+        <span style="background:#1e293b; border:1px solid #334155; padding:5px 11px; border-radius:8px; color:#4ade80;">🔒 Secured by Google Play &amp; Stripe</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container" style="max-width:780px;">
+      <h2>Frequently Asked Questions</h2>
+      <p class="sub">Everything you need to know before your first shift.</p>
+      <details open>
+        <summary>Does it work when Waze or Google Maps is open?</summary>
+        <p>Yes! FareSense UK scans floating Uber &amp; Bolt offer windows automatically, so your overlay pops up even while you are navigating in Waze or Google Maps, and hides automatically when the offer closes.</p>
+      </details>
+      <details>
+        <summary>Do I need to enter my Uber or Bolt login?</summary>
+        <p>Never. FareSense UK never asks for your credentials and never connects to your driver account. It simply reads the trip offer card on your screen locally on your device.</p>
+      </details>
+      <details>
+        <summary>Will it drain my battery or use mobile data?</summary>
+        <p>No. All scoring, postcode matching, and traffic speed calculations run 100% offline on your phone in under 10 milliseconds with zero external API calls.</p>
+      </details>
+      <details>
+        <summary>How does the 7-day free trial work?</summary>
+        <p>You get full Pro access free for 7 days via Google Play Billing. If it doesn't pay for itself on your first shift, cancel in one tap inside Google Play before the trial ends.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact Us & Driver Support -->
+  <section id="contact">
+    <div class="container" style="max-width:780px;">
+      <h2>Contact Us &amp; Driver Support</h2>
+      <p class="sub">Questions, feature requests, or want to join our UK Beta Tester group? Drop us a message — we reply within 24 hours.</p>
+      <div class="card">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <input id="cName" type="text" placeholder="Your Name" style="padding:11px 13px; border-radius:10px; border:1px solid #334155; background:#0b1120; color:#f8fafc; font-size:14px;" />
+          <input id="cEmail" type="email" placeholder="Your Email" style="padding:11px 13px; border-radius:10px; border:1px solid #334155; background:#0b1120; color:#f8fafc; font-size:14px;" />
+        </div>
+        <textarea id="cMsg" rows="3" placeholder="Tell us your UK city or question..." style="width:100%; padding:11px 13px; border-radius:10px; border:1px solid #334155; background:#0b1120; color:#f8fafc; font-size:14px; margin-bottom:12px; font-family:inherit;"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span style="font-size:13px; color:#94a3b8;">Direct email: <a href="mailto:support@faresense.uk">support@faresense.uk</a></span>
+          <button class="btn btn-primary" onclick="alert('Thanks! Your message has been prepared for support@faresense.uk.')">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>FareSense UK</strong> — 100% On-Device Privacy · <a href="privacy-policy.html">Privacy Policy</a> · <a href="#contact">Contact Support</a> · <a href="#pricing">Refund &amp; Cancellation</a></p>
+      <p style="margin-top:6px;">FareSense UK is an independent driver utility and is not affiliated with Uber Technologies, Inc. or Bolt Technology OÜ.</p>
+    </div>
+  </footer>
+
+  <script>
+    const demos = {
+      airport: {
+        bar: '#22c55e', badge: 'GOOD 100', badgeBg: '#22c55e', fare: '£36.50', dist: '17.1 mi',
+        zone: '<span style="color:#22c55e;">SW1</span> → <span style="color:#f8fafc;">TW6</span>',
+        time: '37m ⚡ <span style="color:#fbbf24;">+4m</span>',
+        mi: '£2.13', miColor: '#22c55e', hr: '£54', hrBg: '#22c55e',
+        pickup: '3 min', pickupMi: '0.6 mi · PICKUP',
+        tags: '<span class="warn-badge" style="background:#38bdf8;color:#0f172a;">LONG TRIP · 34m</span>',
+        uType: 'Exclusive', uPickupMeta: '3 min · 0.6 mi', uPickupAddr: 'Victoria St, Westminster, SW1E 5ND',
+        uRating: '★ 4.94 · Verified', uTripMeta: '34 mins · 16.5 mi', uDropoffAddr: 'Heathrow Terminal 5, Hounslow, TW6 2GA',
+        uBtn: 'Accept'
+      },
+      res: {
+        bar: 'linear-gradient(to bottom, #a855f7 50%, #f97316 50%)', badge: 'OK 64', badgeBg: '#fbbf24', fare: '£18.20', dist: '7.4 mi',
+        zone: '<span style="color:#22c55e;">E14</span> → <span style="color:#22c55e;">W1</span>',
+        time: '26m 🟡 <span style="color:#fbbf24;">+7m</span>',
+        mi: '£2.46', miColor: '#fbbf24', hr: '£42', hrBg: '#22c55e',
+        pickup: '5 min', pickupMi: '1.1 mi · PICKUP',
+        tags: '<span class="warn-badge" style="background:#a855f7;color:#fff;">RESERVATION</span><span class="warn-badge" style="background:#f97316;color:#0f172a;">+1 STOP</span>',
+        uType: 'Reservation · +1 stop', uPickupMeta: '5 min · 1.1 mi', uPickupAddr: 'Canada Square, Canary Wharf, E14 5AB',
+        uRating: '★ 4.88 · Verified', uTripMeta: '21 mins · 6.3 mi', uDropoffAddr: 'Oxford Circus, West End, W1B 3AG',
+        uBtn: 'Accept'
+      },
+      skip: {
+        bar: '#ef4444', badge: 'SKIP 28', badgeBg: '#ef4444', fare: '£8.50', dist: '8.4 mi',
+        zone: '<span style="color:#ef4444;">SE18</span> → <span style="color:#ef4444;">DA1</span>',
+        time: '34m 🔴 <span style="color:#fbbf24;">+10m</span>',
+        mi: '£1.01', miColor: '#ef4444', hr: '£15', hrBg: '#ef4444',
+        pickup: '12 min', pickupMi: '3.2 mi · PICKUP',
+        tags: '<span class="warn-badge" style="background:#ef4444;color:#fff;">★ 4.52 LOW RIDER</span>',
+        uType: 'Trip Radar', uPickupMeta: '12 min · 3.2 mi', uPickupAddr: 'Plumstead High St, Woolwich, SE18 1SL',
+        uRating: '★ 4.52', uTripMeta: '22 mins · 5.2 mi', uDropoffAddr: 'High St, Dartford, DA1 1DE',
+        uBtn: "I'm interested"
+      }
+    };
+    function setDemo(key, btn) {
+      document.querySelectorAll('.hud-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = demos[key];
+      document.getElementById('demoBar').style.background = d.bar;
+      const b = document.getElementById('demoBadge');
+      b.textContent = d.badge; b.style.background = d.badgeBg;
+      document.getElementById('demoFare').textContent = d.fare;
+      document.getElementById('demoDist').textContent = d.dist;
+      document.getElementById('demoZone').innerHTML = d.zone;
+      document.getElementById('demoTime').innerHTML = d.time;
+      const mi = document.getElementById('demoMi');
+      mi.textContent = d.mi; mi.style.color = d.miColor;
+      document.getElementById('demoHr').textContent = d.hr;
+      const hrBox = document.getElementById('demoHrBox');
+      hrBox.style.background = d.hrBg; hrBox.style.borderColor = d.hrBg;
+      document.getElementById('demoPickup').textContent = d.pickup;
+      document.getElementById('demoPickupMi').textContent = d.pickupMi;
+      document.getElementById('demoTags').innerHTML = d.tags;
+      document.getElementById('uberTypePill').textContent = d.uType;
+      document.getElementById('uberFare').textContent = d.fare;
+      document.getElementById('uberPickupMeta').textContent = d.uPickupMeta;
+      document.getElementById('uberPickupAddr').textContent = d.uPickupAddr;
+      document.getElementById('uberRating').textContent = d.uRating;
+      document.getElementById('uberTripMeta').textContent = d.uTripMeta;
+      document.getElementById('uberDropoffAddr').textContent = d.uDropoffAddr;
+      document.getElementById('uberAcceptBtn').textContent = d.uBtn;
+    }
+    function updateCalc() {
+      const trips = parseInt(document.getElementById('calcTrips').value, 10);
+      const extraPence = parseInt(document.getElementById('calcExtra').value, 10);
+      const extraGbp = extraPence / 100;
+      const monthly = Math.round(trips * extraGbp * 4);
+      document.getElementById('calcTripsVal').textContent = trips + ' trips';
+      document.getElementById('calcExtraVal').textContent = '+£' + extraGbp.toFixed(2);
+      document.getElementById('calcMonthly').textContent = '+£' + monthly + ' / mo';
+    }
+  </script>
+</body>
+</html>
