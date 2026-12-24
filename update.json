@@ -1,6 +1,6 @@
 {
-  "versionCode": 62,
-  "versionName": "5.2.8",
+  "versionCode": 63,
+  "versionName": "5.2.9",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Fixed pickup + dropoff time accuracy by ignoring Uber map wait-time pins (1–6 min, 1–4 min, 1 min) and pairing time directly with distance lines\n• Traffic delay buffer is now OFF by default (user toggleable) and strictly advisory only (never lowers pure £/hr)\n• Auto-continuing Setup Wizard (Step 1 → Step 2 → Open Uber) with Settings auto-highlight, floating guide banner, and permission-gated Go LIVE button\n• Crisp white text on red SKIP / £/hr badges + neutral global defaults for new installs"
+  "releaseNotes": "• Fixed phantom £101.80 popup caused by Uber's '1 request matching...' banner combining with the top daily-earnings pill\n• Excluded Uber's top daily-earnings counter (Home | £xxx | Search for places) so daily earnings can never override a real trip fare"
 }
