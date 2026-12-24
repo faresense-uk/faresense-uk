@@ -1,6 +1,6 @@
 {
-  "versionCode": 56,
-  "versionName": "5.2.2",
+  "versionCode": 57,
+  "versionName": "5.2.3",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Faster ~0.14s pop-up (75ms settle + 65ms two-frame confirmation) with zero-flash accuracy\n• Samsung Fold / One UI 15-16 fix: typeWindowsChanged listener, combined multi-window scan, MAX_TREE_DEPTH=60 & split-currency/km/Chinese unit parsing\n• Debug text now locks real offer screens with DIAG reason (never overwritten by £0.00 offline screen)\n• Rebranded as FareSense + top-right Currency Picker (£/$/€/A$/C$) + custom 'Block Green If Below' inputs"
+  "releaseNotes": "• Fixed 120Hz Samsung Fold / Android 15-16 offer scan starvation by replacing blocking two-step debounce with deterministic 140ms settle timer\n• Deduplicated multi-display window roots so distances/times never double-count\n• Rebranded as FareSense + top-right Currency Picker + custom 'Block Green If Below' inputs"
 }
