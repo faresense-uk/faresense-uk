@@ -1,6 +1,6 @@
 {
-  "versionCode": 51,
-  "versionName": "5.0.1",
+  "versionCode": 52,
+  "versionName": "5.0.2",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Restored sleek Dark Navy/Slate theme throughout the app\n• Kept the new Home Screen Target Rates card with instant −/+ adjusters for BOTH Green Target (£/mi, £/hr) and Yellow Floor (£/mi, £/hr)\n• Kept 1-tap Open Uber / Bolt Driver quick launch button"
+  "releaseNotes": "• Postcode slot on HUD now strictly extracts & displays UK postcodes only (e.g. SW1 → E14, no place names or 'Standard')\n• Fixed 'Open Uber / Bolt Driver' button on Android 11+ by adding package visibility <queries>\n• Replaced bottom Airport/Res+Stop/Low★ buttons with 5 floating-HUD test buttons: Good / OK / Skip / Res / +1 Stop"
 }
