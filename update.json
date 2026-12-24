@@ -1,6 +1,6 @@
 {
-  "versionCode": 65,
-  "versionName": "5.2.11",
+  "versionCode": 66,
+  "versionName": "5.2.12",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Added 'All Areas (No Region Filter)' as default option #1 so new users never get Out-of-Area warnings unless they pick a region\n• Fixed Fold 8 / Android 14-17 OCR popup when Uber floats an offer card over Waze / Google Maps (while still hard-blocking FareSense's own History/Settings)\n• Fixed Fold 8 overlay flickering mid-offer by keeping HUD rock-solid as long as the live offer CTA remains visible on screen"
+  "releaseNotes": "• Merged same-row OCR lines (e.g. '11 mins' + '3.5 mi') and preserved split-line durations so pickup + total time and £/hr are always 100% exact\n• Prioritized tallest primary fare font + cropped left-edge Recents background + enforced Royal Mail UK postcode prefixes (blocks 'V5', '$47', 'E30')\n• Default HUD Row 3 now puts the £/hr highlight box on the far left before £/mi and Pickup"
 }
