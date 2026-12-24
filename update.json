@@ -1,6 +1,6 @@
 {
-  "versionCode": 54,
-  "versionName": "5.2.0",
+  "versionCode": 56,
+  "versionName": "5.2.2",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Rebranded across the whole app as FareSense (removed UK)\n• Added top-right Currency Picker (£ GBP / $ USD / € EUR / A$ AUD / C$ CAD) across Home, HUD, History & Offer Parser\n• Clear 'Block Green If Below' rule with custom editable Min /mi & Min /hr number inputs right on the Home Screen\n• Samsung Fold fix: native TYPE_ACCESSIBILITY_OVERLAY + multi-display windowsOnAllDisplays scan + automatic fold/unfold screen bounds clamping"
+  "releaseNotes": "• Faster ~0.14s pop-up (75ms settle + 65ms two-frame confirmation) with zero-flash accuracy\n• Samsung Fold / One UI 15-16 fix: typeWindowsChanged listener, combined multi-window scan, MAX_TREE_DEPTH=60 & split-currency/km/Chinese unit parsing\n• Debug text now locks real offer screens with DIAG reason (never overwritten by £0.00 offline screen)\n• Rebranded as FareSense + top-right Currency Picker (£/$/€/A$/C$) + custom 'Block Green If Below' inputs"
 }
