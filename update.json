@@ -1,6 +1,6 @@
 {
-  "versionCode": 47,
-  "versionName": "4.2.6",
+  "versionCode": 48,
+  "versionName": "4.2.7",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Cleaner main screen: moved Heading Home Mode and Prefer Long & High-Fare Trips into the Scoring & Smart Filters section\n• Live Demo Preview now sits cleanly right below FareSense Active"
+  "releaseNotes": "• Fixed false OUT OF AREA badges on Live Demo preview cards (now only shown realistically on the DA1 Skip example)\n• Real-world badge preview for Reservation (Purple) and +1 Stop (Cyan)"
 }
