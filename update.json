@@ -1,6 +1,6 @@
 {
-  "versionCode": 57,
-  "versionName": "5.2.3",
+  "versionCode": 58,
+  "versionName": "5.2.4",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Fixed 120Hz Samsung Fold / Android 15-16 offer scan starvation by replacing blocking two-step debounce with deterministic 140ms settle timer\n• Deduplicated multi-display window roots so distances/times never double-count\n• Rebranded as FareSense + top-right Currency Picker + custom 'Block Green If Below' inputs"
+  "releaseNotes": "• Fixed end-of-offer brief flash & phantom duplicate entries (e.g. post-accept navigation / doubled TalkBack descriptions)\n• Restored rootInActiveWindow & overlay-layer priority scanning + automatic +320ms animation retry for Samsung Z Fold / One UI\n• Upgraded Debug Copy to keep the last 5 non-idle Uber screens without being overwritten by offline Home screens"
 }
