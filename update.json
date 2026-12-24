@@ -1,6 +1,6 @@
 {
-  "versionCode": 46,
-  "versionName": "4.2.5",
+  "versionCode": 47,
+  "versionName": "4.2.6",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Added Strict £/mi Floor toggle (No Green below Yellow £/mi threshold)\n• Updated +1 Stop setting label to Cyan Bar"
+  "releaseNotes": "• Cleaner main screen: moved Heading Home Mode and Prefer Long & High-Fare Trips into the Scoring & Smart Filters section\n• Live Demo Preview now sits cleanly right below FareSense Active"
 }
