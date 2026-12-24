@@ -1,6 +1,6 @@
 {
-  "versionCode": 53,
-  "versionName": "5.1.0",
+  "versionCode": 54,
+  "versionName": "5.2.0",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Added Home Screen No-Green Floor Rule selector (Off / Strict £/mi / Strict £/mi+hr)\n• Added 3-Step First-Time Setup Guide (Overlay, Accessibility + Android 13-15 Restricted Settings tip, Battery Optimization)\n• Added Help & Support card (Setup Guide, Battery Fix, Privacy Policy, support@faresense.uk)\n• Play Store Release AAB auto-hides OTA updater, Debug copy & Auto-Decline for smooth review"
+  "releaseNotes": "• Rebranded across the whole app as FareSense (removed UK)\n• Added top-right Currency Picker (£ GBP / $ USD / € EUR / A$ AUD / C$ CAD) across Home, HUD, History & Offer Parser\n• Clear 'Block Green If Below' rule with custom editable Min /mi & Min /hr number inputs right on the Home Screen\n• Samsung Fold fix: native TYPE_ACCESSIBILITY_OVERLAY + multi-display windowsOnAllDisplays scan + automatic fold/unfold screen bounds clamping"
 }
