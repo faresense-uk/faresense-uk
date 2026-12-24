@@ -1,6 +1,6 @@
 {
-  "versionCode": 50,
-  "versionName": "5.0.0",
+  "versionCode": 51,
+  "versionName": "5.0.1",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Brand-new v5.0 Fintech UI: Warm Cream canvas, Crisp White cards, Deep Navy Scanner Hero card & Forest Emerald LIVE toggle\n• Home Screen Target Rates card: instant one-tap −/+ controls for £/mi and £/hr right on the main screen\n• Full-width Open Uber Driver quick launch button\n• High-contrast dark floating HUD overlay preserved for night driving"
+  "releaseNotes": "• Restored sleek Dark Navy/Slate theme throughout the app\n• Kept the new Home Screen Target Rates card with instant −/+ adjusters for BOTH Green Target (£/mi, £/hr) and Yellow Floor (£/mi, £/hr)\n• Kept 1-tap Open Uber / Bolt Driver quick launch button"
 }
