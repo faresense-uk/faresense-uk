@@ -1,6 +1,6 @@
 {
-  "versionCode": 64,
-  "versionName": "5.2.10",
+  "versionCode": 65,
+  "versionName": "5.2.11",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Sorted all 31 UK cities/regions strictly A–Z (added Aberdeen, Coventry/Wolverhampton, Exeter/Plymouth, Hull/York, Norwich/Ipswich, Peterborough, Preston/Blackpool, Stoke-on-Trent, Swansea, Swindon/Gloucester/Cheltenham, split Edinburgh & Glasgow) with full council & postcode prefixes\n• Updated new-user default Target Rates to balanced UK Option B (Green £1.80/mi · £28/hr | Yellow £1.30/mi · £20/hr)\n• Clarified Step 2 Accessibility unlock sequence for direct APK installs"
+  "releaseNotes": "• Added 'All Areas (No Region Filter)' as default option #1 so new users never get Out-of-Area warnings unless they pick a region\n• Fixed Fold 8 / Android 14-17 OCR popup when Uber floats an offer card over Waze / Google Maps (while still hard-blocking FareSense's own History/Settings)\n• Fixed Fold 8 overlay flickering mid-offer by keeping HUD rock-solid as long as the live offer CTA remains visible on screen"
 }
