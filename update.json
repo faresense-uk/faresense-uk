@@ -1,6 +1,6 @@
 {
-  "versionCode": 48,
-  "versionName": "4.2.7",
+  "versionCode": 49,
+  "versionName": "4.2.8",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Fixed false OUT OF AREA badges on Live Demo preview cards (now only shown realistically on the DA1 Skip example)\n• Real-world badge preview for Reservation (Purple) and +1 Stop (Cyan)"
+  "releaseNotes": "• Section 1 (City, Rates & Zones) is now open by default for fast editing\n• Permissions card automatically collapses into a slim 1-line status bar once both Overlay & Accessibility are granted\n• Added direct tap-to-swap element reordering for Compact Slim Bar mode (auto-saved immediately)"
 }
