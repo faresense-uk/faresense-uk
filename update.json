@@ -1,6 +1,6 @@
 {
-  "versionCode": 49,
-  "versionName": "4.2.8",
+  "versionCode": 50,
+  "versionName": "5.0.0",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Section 1 (City, Rates & Zones) is now open by default for fast editing\n• Permissions card automatically collapses into a slim 1-line status bar once both Overlay & Accessibility are granted\n• Added direct tap-to-swap element reordering for Compact Slim Bar mode (auto-saved immediately)"
+  "releaseNotes": "• Brand-new v5.0 Fintech UI: Warm Cream canvas, Crisp White cards, Deep Navy Scanner Hero card & Forest Emerald LIVE toggle\n• Home Screen Target Rates card: instant one-tap −/+ controls for £/mi and £/hr right on the main screen\n• Full-width Open Uber Driver quick launch button\n• High-contrast dark floating HUD overlay preserved for night driving"
 }
