@@ -1,6 +1,6 @@
 {
-  "versionCode": 52,
-  "versionName": "5.0.2",
+  "versionCode": 53,
+  "versionName": "5.1.0",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Postcode slot on HUD now strictly extracts & displays UK postcodes only (e.g. SW1 → E14, no place names or 'Standard')\n• Fixed 'Open Uber / Bolt Driver' button on Android 11+ by adding package visibility <queries>\n• Replaced bottom Airport/Res+Stop/Low★ buttons with 5 floating-HUD test buttons: Good / OK / Skip / Res / +1 Stop"
+  "releaseNotes": "• Added Home Screen No-Green Floor Rule selector (Off / Strict £/mi / Strict £/mi+hr)\n• Added 3-Step First-Time Setup Guide (Overlay, Accessibility + Android 13-15 Restricted Settings tip, Battery Optimization)\n• Added Help & Support card (Setup Guide, Battery Fix, Privacy Policy, support@faresense.uk)\n• Play Store Release AAB auto-hides OTA updater, Debug copy & Auto-Decline for smooth review"
 }
