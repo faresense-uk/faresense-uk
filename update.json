@@ -1,6 +1,6 @@
 {
-  "versionCode": 60,
-  "versionName": "5.2.6",
+  "versionCode": 61,
+  "versionName": "5.2.7",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Eliminated wrong first-frame flash by holding incomplete 1-leg mid-animation frames (380ms) until both pickup & dropoff legs settle\n• Fixed OCR self-reading FareSense's own overlay card (uses exact getLocationOnScreen + crops map/overlay above the fare card)\n• Filtered out motorway shields (E30, M5, A46) from postcodes + added 'I'm interested' CTA + 18s complete-offer lock"
+  "releaseNotes": "• Restricted OCR strictly to live gig-app offer/rate cards only (requires foreground Uber/Bolt/Delivery app + live offer CTA like Accept / I'm interested / Match / Exclusive / After fees)\n• Hard-blocked OCR from ever reading FareSense's own Offer History, Settings, or Uber Trip History screens"
 }
