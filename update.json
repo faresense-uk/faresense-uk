@@ -1,6 +1,6 @@
 {
-  "versionCode": 61,
-  "versionName": "5.2.7",
+  "versionCode": 62,
+  "versionName": "5.2.8",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Restricted OCR strictly to live gig-app offer/rate cards only (requires foreground Uber/Bolt/Delivery app + live offer CTA like Accept / I'm interested / Match / Exclusive / After fees)\n• Hard-blocked OCR from ever reading FareSense's own Offer History, Settings, or Uber Trip History screens"
+  "releaseNotes": "• Fixed pickup + dropoff time accuracy by ignoring Uber map wait-time pins (1–6 min, 1–4 min, 1 min) and pairing time directly with distance lines\n• Traffic delay buffer is now OFF by default (user toggleable) and strictly advisory only (never lowers pure £/hr)\n• Auto-continuing Setup Wizard (Step 1 → Step 2 → Open Uber) with Settings auto-highlight, floating guide banner, and permission-gated Go LIVE button\n• Crisp white text on red SKIP / £/hr badges + neutral global defaults for new installs"
 }
