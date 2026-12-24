@@ -1,6 +1,6 @@
 {
-  "versionCode": 59,
-  "versionName": "5.2.5",
+  "versionCode": 60,
+  "versionName": "5.2.6",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Added Hybrid On-Device ML Kit OCR Fallback for Android 14-17 (Samsung Z Fold 8 / One UI) when Uber hides offer cards from Accessibility\n• Smart overlay-bounds masking so OCR never reads FareSense's own floating card\n• Includes full window + OCR diagnostic telemetry in Debug Copy"
+  "releaseNotes": "• Eliminated wrong first-frame flash by holding incomplete 1-leg mid-animation frames (380ms) until both pickup & dropoff legs settle\n• Fixed OCR self-reading FareSense's own overlay card (uses exact getLocationOnScreen + crops map/overlay above the fare card)\n• Filtered out motorway shields (E30, M5, A46) from postcodes + added 'I'm interested' CTA + 18s complete-offer lock"
 }
