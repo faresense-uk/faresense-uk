@@ -1,6 +1,6 @@
 {
-  "versionCode": 67,
-  "versionName": "5.2.13",
+  "versionCode": 68,
+  "versionName": "5.2.14",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Fixed Fold 8 missing pickup / 0 min / wrong £/hr by adding OCR font normalization, strict 2-leg duration checks, fast 450ms OCR re-scan, and non-locking self-correction\n• Fixed 1 stop detection (orange border + +1 STOP badge) even when OCR misreads '1 stop', and aligned LONG TRIP badge to 45+ mins\n• Fixed inflated total mileage & fake postcodes (like ES30) via paired-distance priority, per-leg speed sanity filter, and exact 124-area Royal Mail UK postcode whitelist"
+  "releaseNotes": "• Fixed Fold 8 (Android 14-17) pop-up not appearing when driving outside the Uber app (Google Maps / Waze / Chrome / Home) while Uber pops up a dark floating offer card\n• Automatically tracks active Cover / Inner display on foldable phones and pauses OCR when screen is off, Uber is offline, or FareSense itself is open\n• Improved snapping above UberX Priority floating offer cards"
 }
