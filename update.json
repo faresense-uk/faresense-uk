@@ -1,6 +1,6 @@
 {
-  "versionCode": 75,
-  "versionName": "5.2.21",
+  "versionCode": 76,
+  "versionName": "5.2.22",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Upgraded Tutorial to 5 steps with new Step 2 'How Scoring Works (0-100)' featuring real interactive Good (88) & Skip (17) HUD examples and exact points breakdown\n• Added Postcode Alerts highlights (Preferred, Avoid, Out-of-Area & Heading Home) and 'Don't show again' button\n• Existing users upgrading from older versions will no longer be interrupted by auto-tutorial"
+  "releaseNotes": "• New FS FareSense UK Adaptive App Icon with seamless obsidian dark background and full safe-zone support across Samsung, OnePlus, and Pixel launchers"
 }
