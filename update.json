@@ -1,6 +1,6 @@
 {
-  "versionCode": 70,
-  "versionName": "5.2.16",
+  "versionCode": 72,
+  "versionName": "5.2.18",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Upgraded to Android API 36 & Google Play Billing 8.0.0\n• Added 4-step Interactive Tutorial carousel, cleaner Help & Support with Accessibility Disclosure, and adjustable Minimum Rider Rating slider (4.00-4.90★, default 4.60★)\n• Fixed Fold 8 double-counted mileage from competitor overlays & Samsung screenshot thumbnails, softened high-hourly long-pickup penalties, and prevented 1s OS screenshot rate-limit drops"
+  "releaseNotes": "• First-time launch now shows the 4-step Interactive Tutorial first, then guides drivers straight into Permissions Setup (Permissions moved to Step 4)\n• Tutorial Step 1 now renders the REAL 5-mode FareSense HUD (Good, OK, Skip, Res, Cyan +1 Stop) plus a live Slim Pill 1-line compact bar preview\n• Restored Cyan Bar color for +1 Stop across Tutorial and Settings"
 }
