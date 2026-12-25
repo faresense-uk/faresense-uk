@@ -500,7 +500,7 @@
         <div class="card"><span class="icon">🗺️</span><h3>Works Over Waze &amp; Maps</h3><p>Detects floating Uber offer windows automatically and snaps neatly above the card without blocking the top-right ✕ button.</p></div>
         <div class="card"><span class="icon">📍</span><h3>UK-Wide Postcode Colouring</h3><p>Instant green/red highlighting for Preferred and Avoid postcodes (e.g. <strong style="color:#22c55e;">SW1</strong> → <strong style="color:#ef4444;">SE18</strong>), plus Out-of-Area &amp; Heading Home (+30 pts).</p></div>
         <div class="card"><span class="icon">⚡</span><h3>Zero-API Traffic &amp; Delay Buffer</h3><p>Implied road speed (mph) + rush-hour hotspots calculated locally with zero API lag, showing realistic extra minutes (<strong style="color:#fbbf24;">+5m</strong>).</p></div>
-        <div class="card"><span class="icon">🛡️</span><h3>Big-Fare Shield &amp; Warnings</h3><p>Purple/cyan borders for <strong>Reservations</strong> &amp; <strong>+1 Stop</strong>, Low Rider Rating warnings (&lt;4.70★), and £25+ Big-Fare protection.</p></div>
+        <div class="card"><span class="icon">🛡️</span><h3>Big-Fare Shield &amp; Warnings</h3><p>Purple/cyan borders for <strong>Reservations</strong> &amp; <strong>+1 Stop</strong>, configurable Low Rider Rating warnings (default ≤4.60★), and £25+ Big-Fare protection.</p></div>
         <div class="card"><span class="icon">🎨</span><h3>Drag-to-Resize &amp; Tap-to-Swap</h3><p>Drag the corner handle to scale 70%–180%, tune individual font sliders, and tap any two items on the live demo to swap positions.</p></div>
         <div class="card"><span class="icon">📊</span><h3>Offer History &amp; Averages</h3><p>Logs your last 200 offers with Avg Offer, Avg £/hr, Avg £/mi, pickup minutes, separate pickup/dropoff lines, and rating bars.</p></div>
       </div>
@@ -612,11 +612,11 @@
       <p class="sub">Every rule can be toggled ON/OFF to match your exact driving style:</p>
       <div class="grid-3">
         <div class="card"><div class="logic-head"><h3>1. Base Pay (£/mi + £/hr)</h3><span class="pts">0–60 pts</span></div><p>30 pts for £/mile + 30 pts for £/hour against your custom Green &amp; Yellow targets.</p></div>
-        <div class="card"><div class="logic-head"><h3>2. Pickup Time</h3><span class="pts">-28 to +20</span></div><p>Short pickups (≤4m) earn +20 pts. Long pickups (&gt;10m) are penalised unless fare ≥ £25.</p></div>
+        <div class="card"><div class="logic-head"><h3>2. Pickup Time</h3><span class="pts">-16 to +20</span></div><p>Short pickups (≤4m) earn +20 pts. Long pickups (&gt;10m) are softened when overall £/hr beats Green or fare ≥ £25.</p></div>
         <div class="card"><div class="logic-head"><h3>3. Zone &amp; Home Mode</h3><span class="pts">-25 to +30</span></div><p>Whole-word postcode matching (M1 ≠ M14) + Heading Home (+30 pts) right on the main card.</p></div>
-        <div class="card"><div class="logic-head"><h3>4. Traffic Delay Buffer</h3><span class="pts">ON / OFF</span></div><p>⚡ Fast +5%, 🟢 Clear +15%, 🟡 Slow +20%, 🔴 Jam +25% + Wait Buffer (+2m). Optional in £/hr.</p></div>
+        <div class="card"><div class="logic-head"><h3>4. Traffic Delay Buffer</h3><span class="pts">ON / OFF</span></div><p>⚡ Fast +5%, 🟢 Clear +15%, 🟡 Slow +20%, 🔴 Jam +25% + Wait Buffer (+2m). Purely advisory — never distorts £/hr.</p></div>
         <div class="card"><div class="logic-head"><h3>5. Long-Trip Bonus</h3><span class="pts">ON / OFF</span></div><p>Optional 1-tap switch on the main screen: turn ON for airport/long runs, OFF for short city hops.</p></div>
-        <div class="card"><div class="logic-head"><h3>6. Risk Penalties</h3><span class="pts">75+ Green</span></div><p>Reservation (-15), +1 Stop (-12), Rider &lt;4.70★ (-12). ≥75 Green, ≥50 Yellow, &lt;50 Red.</p></div>
+        <div class="card"><div class="logic-head"><h3>6. Risk Penalties</h3><span class="pts">80+ Green</span></div><p>Reservation (-15), +1 Stop (-12), Rider ≤4.60★ (-12). ≥80 Green, 50–79 Yellow, &lt;50 Red.</p></div>
       </div>
     </div>
   </section>
