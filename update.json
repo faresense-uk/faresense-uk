@@ -1,6 +1,6 @@
 {
-  "versionCode": 72,
-  "versionName": "5.2.18",
+  "versionCode": 73,
+  "versionName": "5.2.19",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• First-time launch now shows the 4-step Interactive Tutorial first, then guides drivers straight into Permissions Setup (Permissions moved to Step 4)\n• Tutorial Step 1 now renders the REAL 5-mode FareSense HUD (Good, OK, Skip, Res, Cyan +1 Stop) plus a live Slim Pill 1-line compact bar preview\n• Restored Cyan Bar color for +1 Stop across Tutorial and Settings"
+  "releaseNotes": "• Fixed Android 15/16/17 Edge-to-Edge status bar overlap on top FareSense header & fixed Reset button text clipping\n• Upgraded Pro subscription modal to sleek dark-navy design ready for Play Console subscriptions\n• First-time launch opens the 4-step Interactive Tutorial first (with real 5-mode HUD + Slim Pill preview), then chains into Permissions Setup"
 }
