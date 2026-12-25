@@ -59,6 +59,8 @@
     .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; }
     .nav-links a { color: var(--muted); font-weight: 600; transition: 0.15s; }
     .nav-links a:hover { color: var(--text); }
+    .nav-links a.btn-primary { color: #052e16; font-weight: 800; }
+    .nav-links a.btn-primary:hover { color: #052e16; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -407,79 +409,78 @@
     </div>
   </div>
 
-  <!-- Real App Screenshots & Animated GIF Showcase -->
+  <!-- Real App Screenshots Full-HD Auto-Loop Showcase -->
   <section id="live-gif" style="padding:36px 0 24px;">
     <div class="container">
-      <span class="pill">📱 100% Real App Screenshots · Animated Walkthrough</span>
+      <span class="pill">📱 100% Real App Screenshots · Full-HD Live Preview</span>
       <h2>See FareSense in Action</h2>
       <p class="sub">Real captures straight from FareSense — showing all 5 colour-coded alerts and Tap-to-Expand 0–100 Score Breakdowns:</p>
       <style>
-        .action-grid { display: grid; grid-template-columns: minmax(0, 370px) 1fr; gap: 32px; align-items: center; }
+        .action-grid { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 32px; align-items: center; }
         @media (max-width: 860px) { .action-grid { grid-template-columns: 1fr; gap: 22px; } }
         .action-tab {
           display: flex; align-items: center; justify-content: space-between; width: 100%;
-          padding: 12px 14px; border-radius: 12px; cursor: pointer; text-align: left;
+          padding: 13px 15px; border-radius: 12px; cursor: pointer; text-align: left;
           background: rgba(17, 24, 39, 0.85); border: 1px solid rgba(148, 163, 184, 0.22);
-          color: #f8fafc; font-weight: 800; font-size: 13.5px; transition: all .15s;
+          color: #f8fafc; font-weight: 800; font-size: 13.5px; transition: all .18s;
         }
         .action-tab:hover { border-color: #38bdf8; }
-        .action-tab.active { background: rgba(56, 189, 248, 0.14); border-color: #38bdf8; box-shadow: 0 0 16px rgba(56, 189, 248, 0.18); }
-        .action-thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 10px; -webkit-overflow-scrolling: touch; }
-        .action-thumb {
-          flex: 0 0 84px; border-radius: 12px; overflow: hidden; cursor: pointer;
-          border: 2px solid rgba(148, 163, 184, 0.25); background: #0f172a; transition: transform .15s, border-color .15s;
+        .action-tab.active { background: rgba(56, 189, 248, 0.14); border-color: #38bdf8; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22); }
+        .hd-stage {
+          position: relative; width: 100%; aspect-ratio: 702 / 1024;
+          border-radius: 22px; overflow: hidden; background: #0a101e;
+          border: 2.5px solid #22c55e;
+          box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 34px rgba(34,197,94,0.22);
+          transition: border-color .35s ease, box-shadow .35s ease;
         }
-        .action-thumb:hover { transform: translateY(-2px); border-color: #38bdf8; }
-        .action-thumb img { width: 100%; height: 128px; object-fit: cover; object-position: top; display: block; }
+        .hd-slide {
+          position: absolute; inset: 0; width: 100%; height: 100%;
+          object-fit: cover; object-position: top center;
+          opacity: 0; transition: opacity .4s ease; pointer-events: none;
+        }
+        .hd-slide.visible { opacity: 1; }
       </style>
       <div class="action-grid">
-        <!-- Left: Crisp Portrait Phone Showcase (never squished on mobile!) -->
-        <div style="width:100%; max-width:370px; margin:0 auto;">
-          <div style="border-radius:24px; overflow:hidden; background:#0a101e; border:1.5px solid rgba(56,189,248,0.35); box-shadow:0 24px 60px rgba(0,0,0,0.6), 0 0 36px rgba(34,197,94,0.12);">
-            <img id="actionMainImg" src="images/faresense_live_demo.gif" alt="FareSense Real App Screenshots Walkthrough" style="width:100%; height:auto; display:block;" />
+        <!-- Left: Full-HD Native Crossfade Phone Showcase (Zero GIF Compression!) -->
+        <div style="width:100%; max-width:380px; margin:0 auto;">
+          <div id="actionStage" class="hd-stage">
+            <img id="hdSlide_good" class="hd-slide visible" src="images/screen_good.jpg?v=2" alt="GOOD 100 Real App Screenshot" />
+            <img id="hdSlide_ok"   class="hd-slide" src="images/screen_ok.jpg?v=2"   alt="OK 55 Real App Screenshot" />
+            <img id="hdSlide_skip" class="hd-slide" src="images/screen_skip.jpg?v=2" alt="SKIP 18 Real App Screenshot" />
+            <img id="hdSlide_res"  class="hd-slide" src="images/screen_res.jpg?v=2"  alt="Reservation OK 76 Real App Screenshot" />
+            <img id="hdSlide_stop" class="hd-slide" src="images/screen_stop.jpg?v=2" alt="+1 Stop GOOD 81 Real App Screenshot" />
           </div>
-          <div id="actionMainCaption" style="text-align:center; font-size:12px; color:#94a3b8; font-weight:700; margin-top:10px;">
-            ▶ Auto-looping all 5 real app screens · Tap any mode to inspect
+          <div id="actionMainCaption" style="text-align:center; font-size:12.5px; color:#cbd5e1; font-weight:700; margin-top:10px;">
+            🟢 1 / 5 · GOOD 100 · £28.40 · £59/hr · Full-HD Auto-Loop
           </div>
         </div>
 
-        <!-- Right: Interactive Mode Selector + Scrollable 5-Screen Gallery -->
-        <div>
-          <div style="display:flex; flex-direction:column; gap:9px; margin-bottom:16px;">
-            <button class="action-tab active" onclick="setActionScreen('gif', this)">
-              <span>▶ Auto-Loop GIF (All 5 Screens)</span>
-              <span style="font-size:11px; color:#38bdf8;">LIVE LOOP</span>
-            </button>
-            <button class="action-tab" onclick="setActionScreen('good', this)">
-              <span>🟢 GOOD 100 · £28.40 (SW1 → E14)</span>
-              <span style="font-size:11px; color:#4ade80;">£59/hr · £2.54/mi</span>
-            </button>
-            <button class="action-tab" onclick="setActionScreen('ok', this)">
-              <span>🟡 OK 55 · £10.40 (N1 → W2)</span>
-              <span style="font-size:11px; color:#fbbf24;">£23/hr · £1.37/mi</span>
-            </button>
-            <button class="action-tab" onclick="setActionScreen('skip', this)">
-              <span>🔴 SKIP 18 · £8.50 (Low Pay + ★ 4.52)</span>
-              <span style="font-size:11px; color:#f87171;">£15/hr · £1.01/mi</span>
-            </button>
-            <button class="action-tab" onclick="setActionScreen('res', this)">
-              <span>🟣 RESERVATION · OK 76 (£22.00)</span>
-              <span style="font-size:11px; color:#c084fc;">Purple Border (-15)</span>
-            </button>
-            <button class="action-tab" onclick="setActionScreen('stop', this)">
-              <span>🔵 +1 STOP · GOOD 81 (£16.40)</span>
-              <span style="font-size:11px; color:#22d3ee;">Cyan Border (-12)</span>
-            </button>
-          </div>
-
-          <div style="font-size:11.5px; font-weight:800; color:#94a3b8; margin-bottom:6px;">REAL SCREENSHOT GALLERY (TAP TO ZOOM)</div>
-          <div class="action-thumbs">
-            <div class="action-thumb" onclick="setActionScreen('good', document.querySelectorAll('.action-tab')[1])"><img src="images/screen_good.jpg" alt="GOOD 100 Screenshot" loading="lazy" /></div>
-            <div class="action-thumb" onclick="setActionScreen('ok', document.querySelectorAll('.action-tab')[2])"><img src="images/screen_ok.jpg" alt="OK 55 Screenshot" loading="lazy" /></div>
-            <div class="action-thumb" onclick="setActionScreen('skip', document.querySelectorAll('.action-tab')[3])"><img src="images/screen_skip.jpg" alt="SKIP 18 Screenshot" loading="lazy" /></div>
-            <div class="action-thumb" onclick="setActionScreen('res', document.querySelectorAll('.action-tab')[4])"><img src="images/screen_res.jpg" alt="Reservation Screenshot" loading="lazy" /></div>
-            <div class="action-thumb" onclick="setActionScreen('stop', document.querySelectorAll('.action-tab')[5])"><img src="images/screen_stop.jpg" alt="+1 Stop Screenshot" loading="lazy" /></div>
-          </div>
+        <!-- Right: Clean 6-Button Interactive Mode Selector -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button id="actionBtnLoop" class="action-tab active" onclick="setActionScreen('loop', this)">
+            <span>▶ Auto-Loop (All 5 HD Screens)</span>
+            <span id="actionLoopTag" style="font-size:11px; color:#4ade80;">● PLAYING</span>
+          </button>
+          <button id="actionBtn_good" class="action-tab" onclick="setActionScreen('good', this)">
+            <span>🟢 GOOD 100 · £28.40 (SW1 → E14)</span>
+            <span style="font-size:11px; color:#4ade80;">£59/hr · £2.54/mi</span>
+          </button>
+          <button id="actionBtn_ok" class="action-tab" onclick="setActionScreen('ok', this)">
+            <span>🟡 OK 55 · £10.40 (N1 → W2)</span>
+            <span style="font-size:11px; color:#fbbf24;">£23/hr · £1.37/mi</span>
+          </button>
+          <button id="actionBtn_skip" class="action-tab" onclick="setActionScreen('skip', this)">
+            <span>🔴 SKIP 18 · £8.50 (Low Pay + ★ 4.52)</span>
+            <span style="font-size:11px; color:#f87171;">£15/hr · £1.01/mi</span>
+          </button>
+          <button id="actionBtn_res" class="action-tab" onclick="setActionScreen('res', this)">
+            <span>🟣 RESERVATION · OK 76 (£22.00)</span>
+            <span style="font-size:11px; color:#c084fc;">Purple Border (-15)</span>
+          </button>
+          <button id="actionBtn_stop" class="action-tab" onclick="setActionScreen('stop', this)">
+            <span>🔵 +1 STOP · GOOD 81 (£16.40)</span>
+            <span style="font-size:11px; color:#22d3ee;">Cyan Border (-12)</span>
+          </button>
         </div>
       </div>
     </div>
@@ -945,23 +946,66 @@
       bs.style.background = isSlim ? '#38bdf8' : 'transparent';
       bs.style.color = isSlim ? '#0f172a' : '#94a3b8';
     }
-    function setActionScreen(key, btn) {
-      document.querySelectorAll('.action-tab').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const map = {
-        gif:  { src: 'images/faresense_live_demo.gif', cap: '▶ Auto-looping all 5 real app screens · Tap any mode to inspect' },
-        good: { src: 'images/screen_good.jpg', cap: '🟢 GOOD 100 · £28.40 · £59/hr · £2.54/mi · 3m pickup' },
-        ok:   { src: 'images/screen_ok.jpg',   cap: '🟡 OK 55 · £10.40 · £23/hr · £1.37/mi · Balanced offer' },
-        skip: { src: 'images/screen_skip.jpg', cap: '🔴 SKIP 18 · £8.50 · £15/hr · 12m pickup + ★ 4.52 alert' },
-        res:  { src: 'images/screen_res.jpg',  cap: '🟣 RESERVATION · OK 76 · Purple border (-15 pts penalty)' },
-        stop: { src: 'images/screen_stop.jpg', cap: '🔵 +1 STOP · GOOD 81 · Cyan border (-12 pts penalty)' }
-      };
-      const entry = map[key] || map.gif;
-      const img = document.getElementById('actionMainImg');
+    const actionSlides = [
+      { key: 'good', color: '#22c55e', cap: '🟢 1 / 5 · GOOD 100 · £28.40 · £59/hr · £2.54/mi' },
+      { key: 'ok',   color: '#fbbf24', cap: '🟡 2 / 5 · OK 55 · £10.40 · £23/hr · £1.37/mi' },
+      { key: 'skip', color: '#ef4444', cap: '🔴 3 / 5 · SKIP 18 · £8.50 · 12m pickup + ★ 4.52' },
+      { key: 'res',  color: '#a855f7', cap: '🟣 4 / 5 · RESERVATION · OK 76 · Purple alert (-15 pts)' },
+      { key: 'stop', color: '#06b6d4', cap: '🔵 5 / 5 · +1 STOP · GOOD 81 · Cyan alert (-12 pts)' }
+    ];
+    let actionLoopTimer = null;
+    let actionLoopIdx = 0;
+
+    function showHdSlide(key, highlightRow) {
+      const item = actionSlides.find(s => s.key === key) || actionSlides[0];
+      document.querySelectorAll('.hd-slide').forEach(el => el.classList.remove('visible'));
+      const target = document.getElementById('hdSlide_' + item.key);
+      if (target) target.classList.add('visible');
+      const stage = document.getElementById('actionStage');
+      if (stage) {
+        stage.style.borderColor = item.color;
+        stage.style.boxShadow = '0 24px 60px rgba(0,0,0,0.6), 0 0 34px ' + item.color + '44';
+      }
       const cap = document.getElementById('actionMainCaption');
-      if (img) img.src = entry.src;
-      if (cap) cap.textContent = entry.cap;
+      if (cap) cap.textContent = item.cap + (actionLoopTimer ? ' · Auto-Loop' : '');
+      if (highlightRow) {
+        document.querySelectorAll('.action-tab').forEach(b => b.classList.remove('active'));
+        const rowBtn = document.getElementById('actionBtn_' + item.key);
+        if (rowBtn) rowBtn.classList.add('active');
+      }
     }
+
+    function startActionLoop() {
+      if (actionLoopTimer) clearInterval(actionLoopTimer);
+      const loopBtn = document.getElementById('actionBtnLoop');
+      const loopTag = document.getElementById('actionLoopTag');
+      document.querySelectorAll('.action-tab').forEach(b => b.classList.remove('active'));
+      if (loopBtn) loopBtn.classList.add('active');
+      if (loopTag) { loopTag.textContent = '● PLAYING'; loopTag.style.color = '#4ade80'; }
+      actionLoopTimer = setInterval(() => {
+        actionLoopIdx = (actionLoopIdx + 1) % actionSlides.length;
+        showHdSlide(actionSlides[actionLoopIdx].key, false);
+      }, 2600);
+      showHdSlide(actionSlides[actionLoopIdx].key, false);
+    }
+
+    function setActionScreen(key, btn) {
+      if (key === 'loop') {
+        startActionLoop();
+        return;
+      }
+      if (actionLoopTimer) {
+        clearInterval(actionLoopTimer);
+        actionLoopTimer = null;
+      }
+      const loopTag = document.getElementById('actionLoopTag');
+      if (loopTag) { loopTag.textContent = 'PAUSED'; loopTag.style.color = '#94a3b8'; }
+      const idx = actionSlides.findIndex(s => s.key === key);
+      if (idx >= 0) actionLoopIdx = idx;
+      showHdSlide(key, true);
+    }
+
+    startActionLoop();
     function toggleHistBreakdown(boxId, hintId) {
       const box = document.getElementById(boxId);
       const hint = document.getElementById(hintId);
