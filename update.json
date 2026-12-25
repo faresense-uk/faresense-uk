@@ -1,6 +1,6 @@
 {
-  "versionCode": 74,
-  "versionName": "5.2.20",
+  "versionCode": 75,
+  "versionName": "5.2.21",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Disabled Android cloud Auto Backup so fresh downloads & reinstalls always launch the 4-step Interactive Tutorial immediately on first open, then guide straight into Permissions Setup\n• Includes API 36 Edge-to-Edge header fix, sleek dark Pro paywall, adjustable Rider Rating slider (4.00-4.90★), and Fold 8 OCR accuracy fixes"
+  "releaseNotes": "• Upgraded Tutorial to 5 steps with new Step 2 'How Scoring Works (0-100)' featuring real interactive Good (88) & Skip (17) HUD examples and exact points breakdown\n• Added Postcode Alerts highlights (Preferred, Avoid, Out-of-Area & Heading Home) and 'Don't show again' button\n• Existing users upgrading from older versions will no longer be interrupted by auto-tutorial"
 }
