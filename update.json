@@ -1,6 +1,6 @@
 {
-  "versionCode": 77,
-  "versionName": "5.2.23",
+  "versionCode": 81,
+  "versionName": "5.2.27",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Raised GOOD (Green) score threshold from 75+ to 80+ (80-100 GOOD, 50-79 OK, 0-49 SKIP) so Green alerts truly highlight top-paying offers\n• Added Step 4 'Fully Customisable' page to the interactive Tutorial with live metric swap preview, HUD resizing, rule toggles, and multi-app controls"
+  "releaseNotes": "• Fixed Fold 8 / Android 14+ OCR missing floating Uber offer cards when FareSense itself is open in the foreground, while still blocking Offer History / Demo misreads\n• Fixed 1-Line Slim Pill layout, Fold 8 cover-screen auto-fit width, and instant auto-save on toggle\n• Added instant arming of Fold 8 OCR heartbeat whenever LIVE is active + Google Play Prominent Disclosure & 7-day free trial lock"
 }
