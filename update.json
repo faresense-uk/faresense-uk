@@ -1,6 +1,6 @@
 {
-  "versionCode": 81,
-  "versionName": "5.2.27",
+  "versionCode": 83,
+  "versionName": "5.2.29",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Fixed Fold 8 / Android 14+ OCR missing floating Uber offer cards when FareSense itself is open in the foreground, while still blocking Offer History / Demo misreads\n• Fixed 1-Line Slim Pill layout, Fold 8 cover-screen auto-fit width, and instant auto-save on toggle\n• Added instant arming of Fold 8 OCR heartbeat whenever LIVE is active + Google Play Prominent Disclosure & 7-day free trial lock"
+  "releaseNotes": "• Tap any offer in Offer History to expand its real HUD preview + full itemized 0-100 Score Breakdown (and tap again to collapse)\n• Up to 4x faster HUD pop-up & multi-card swipe updates on Flip 6 / Fold 8 (Android 14-17) with exact-millisecond OCR queueing and side-card isolation"
 }
