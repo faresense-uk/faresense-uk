@@ -1,6 +1,7 @@
 {
-  "versionCode": 83,
-  "versionName": "5.2.29",
+  "versionCode": 86,
+  "versionName": "5.2.32",
   "apkUrl": "https://faresense.uk/faresense-latest.apk",
-  "releaseNotes": "• Tap any offer in Offer History to expand its real HUD preview + full itemized 0-100 Score Breakdown (and tap again to collapse)\n• Up to 4x faster HUD pop-up & multi-card swipe updates on Flip 6 / Fold 8 (Android 14-17) with exact-millisecond OCR queueing and side-card isolation"
+  "notes": "• Fixed 1+ hour trips (1 hr 45 min / Long trip 60+ min) & formatted as 1h 55m\n• Auto-Dodge when swiping from short to taller cards (eliminates 7s stale pop-up)\n• Zero-flicker HUD layout cache & 22px anti-jitter deadband\n• Fixed missed pop-ups (hold livelock), comma fares (£32,06), map shields (E15/E30) & OCR digit/postcode repairs\n• Cross-device WindowMetrics/cutout adaptation, OEM permission guide & Android 11-13 OCR fallback",
+  "releaseNotes": "• Fixed 1+ hour trips (1 hr 45 min / Long trip 60+ min) & formatted as 1h 55m\n• Auto-Dodge when swiping from short to taller cards (eliminates 7s stale pop-up)\n• Zero-flicker HUD layout cache & 22px anti-jitter deadband\n• Fixed missed pop-ups (hold livelock), comma fares (£32,06), map shields (E15/E30) & OCR digit/postcode repairs\n• Cross-device WindowMetrics/cutout adaptation, OEM permission guide & Android 11-13 OCR fallback"
 }
