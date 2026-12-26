@@ -49,7 +49,7 @@
   .hint .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
 
   .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-  .phone{position:relative;width:min(412px,100%);height:min(844px,calc(100dvh - 110px));min-height:700px;
+  .phone{position:relative;width:min(412px,100%);height:min(844px,calc(100dvh - 190px));min-height:648px;
     background:var(--black);border:1px solid #26332b;border-radius:44px;
     box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 6px #0d120f;overflow:hidden;display:flex;flex-direction:column}
   .map-wrap{position:relative;flex:1;min-height:170px;margin-bottom:-16px}
@@ -193,6 +193,13 @@
   .next-btn:active{background:#27342c}
   .phone.has-offer .next-btn{display:block}
   .caption{color:var(--gray-2);font-size:13.5px;text-align:center;margin:0}
+  .region-picker{display:flex;flex-direction:column;align-items:center;gap:9px;width:min(412px,100%)}
+  .region-label{font-size:14px;font-weight:600;color:var(--gray)}
+  .region-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .region-pills button{height:38px;padding:0 15px;border-radius:999px;background:var(--panel);
+    border:1px solid var(--line);color:var(--gray);font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+  .region-pills button:active{background:#16201a}
+  .region-pills button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#000}
 
   .scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .28s;z-index:5}
   .overlay{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#0b100d;color:#fff;
@@ -327,6 +334,17 @@
   </section>
 
   <section class="phone-wrap">
+    <div class="region-picker">
+      <span class="region-label" id="regionLabel">Demo area &mdash; pick your city</span>
+      <div class="region-pills" role="group" aria-labelledby="regionLabel">
+        <button type="button" data-region="london" aria-pressed="true">London</button>
+        <button type="button" data-region="manchester" aria-pressed="false">Manchester</button>
+        <button type="button" data-region="birmingham" aria-pressed="false">Birmingham</button>
+        <button type="button" data-region="leeds" aria-pressed="false">Leeds</button>
+        <button type="button" data-region="glasgow" aria-pressed="false">Glasgow</button>
+        <button type="button" data-region="edinburgh" aria-pressed="false">Edinburgh</button>
+      </div>
+    </div>
     <div class="phone" id="phone">
       <div class="map-wrap">
         <svg class="map" viewBox="0 0 412 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -354,8 +372,8 @@
             <path d="M110,300 C160,284 156,206 208,182 C258,160 272,112 322,84" fill="none" stroke="#12b76a" stroke-width="5" stroke-linecap="round"/>
             <circle cx="110" cy="300" r="7" fill="#fff" stroke="#12b76a" stroke-width="3.5"/>
             <circle cx="322" cy="84" r="7" fill="#12b76a" stroke="#fff" stroke-width="3"/>
-            <text id="mapFrom" x="110" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3f4a44">BS6</text>
-            <text id="mapTo" x="322" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3f4a44">BS1</text>
+            <text id="mapFrom" x="110" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3f4a44">SW19</text>
+            <text id="mapTo" x="322" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3f4a44">E14</text>
           </g>
           <circle class="puck-ring" cx="78" cy="332" r="24" fill="rgba(39,110,241,.18)"/>
           <circle cx="78" cy="332" r="9" fill="#276ef1" stroke="#fff" stroke-width="3.5"/>
@@ -377,7 +395,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
             </div>
             <div class="pop-route">
-              <span id="pRoute">BS36</span><span class="dur" id="pDur">44m</span>
+              <span id="pRoute">SW19</span><span class="dur" id="pDur">44m</span>
               <span class="bolt" aria-hidden="true">⚡</span><span class="pop-warn" id="pWarn"></span>
             </div>
             <div class="pop-boxes">
@@ -389,7 +407,7 @@
           <div class="pop-slim">
             <span class="pop-verdict" id="sVerdict">OK 50</span>
             <span class="s-fare" id="sFare">£20.48</span>
-            <span class="s-route" id="sRoute">BS36&nbsp; 45m</span>
+            <span class="s-route" id="sRoute">SW19&nbsp; 45m</span>
             <span class="s-dot" aria-hidden="true"></span>
             <span class="s-hr" id="sHr">£27/h</span>
             <span class="s-mi" id="sMi">£1.14/m</span>
@@ -432,7 +450,7 @@
                 </div>
                 <div class="lt">
                   <b id="uPickup">10 min • 3.6 mi</b>
-                  <span id="uFrom">Pickup · BS36</span>
+                  <span id="uFrom">Pickup · SW19</span>
                   <span class="rate" id="uRating">★ 4.98 &nbsp;✓ Verified</span>
                 </div>
               </div>
@@ -440,7 +458,7 @@
                 <div class="rail"><span class="ddot"><i></i></span></div>
                 <div class="lt">
                   <b id="uTrip">34 mins • 17.1 mi</b>
-                  <span id="uTo">Dropoff · BS1</span>
+                  <span id="uTo">Dropoff · E14</span>
                 </div>
               </div>
             </div>
@@ -523,7 +541,7 @@
         <button class="done" type="button" data-close>Close</button>
       </section>
     </div>
-    <p class="caption">Live demo · sample offers</p>
+    <p class="caption">Live demo · <span id="captionRegion">London</span> sample offers</p>
   </section>
 </div>
 
@@ -535,33 +553,72 @@
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G='var(--green)',A='var(--amber)',R='var(--red)',P='var(--purple)',C='var(--cyan)';
   var offers=[
-    {slim:false,verdict:'GOOD 84',bg:G,fg:'#000',fare:'£25.45',dist:'20.7 mi',route:'BS36',dur:'44m',warn:'',
+    {slim:false,verdict:'GOOD 84',bg:G,fg:'#000',fare:'£25.45',dist:'20.7 mi',dur:'44m',warn:'',
      hr:'£35',hrBg:G,mi:'£1.23',miColor:G,pickup:'10 min',pickupMi:'3.6 mi PICKUP',
-     from:'BS36',to:'BS1',uPickup:'10 min • 3.6 mi',uTrip:'34 mins • 17.1 mi',
+     uPickup:'10 min • 3.6 mi',uTrip:'34 mins • 17.1 mi',
      rating:'★ 4.98 &nbsp;✓ Verified',holiday:'£1.52 est. holiday entitlement included',tags:'',
      why:'<b>Take it.</b> £35/hr clears your GOOD line and the pop-up says so before you finish reading the Uber card.'},
-    {slim:false,verdict:'OK 61',bg:A,fg:'#000',fare:'£18.97',dist:'19.6 mi',route:'BA2 → BS15',dur:'38m',warn:'',
+    {slim:false,verdict:'OK 61',bg:A,fg:'#000',fare:'£18.97',dist:'19.6 mi',dur:'38m',warn:'',
      hr:'£30',hrBg:G,mi:'£0.97',miColor:A,pickup:'21 min',pickupMi:'10.4 mi PICKUP',
-     from:'BA2',to:'BS15',uPickup:'21 min • 10.4 mi',uTrip:'17 mins • 9.2 mi',
+     uPickup:'21 min • 10.4 mi',uTrip:'17 mins • 9.2 mi',
      rating:'★ 4.76 &nbsp;✓ Verified',holiday:'£0.88 est. holiday entitlement included',tags:'',
      why:'<b>Your call.</b> £30/hr is green, but £0.97/mi and a 21-min pickup drag it down to OK.'},
-    {slim:false,verdict:'SKIP 28',bg:R,fg:'#fff',fare:'£8.50',dist:'8.4 mi',route:'BS5 → BS16',dur:'34m',warn:'★4.52 LOW RIDER',
+    {slim:false,verdict:'SKIP 28',bg:R,fg:'#fff',fare:'£8.50',dist:'8.4 mi',dur:'34m',warn:'★4.52 LOW RIDER',
      hr:'£15',hrBg:R,mi:'£1.01',miColor:R,pickup:'12 min',pickupMi:'4.1 mi PICKUP',
-     from:'BS5',to:'BS16',uPickup:'12 min • 4.1 mi',uTrip:'22 mins • 4.3 mi',
+     uPickup:'12 min • 4.1 mi',uTrip:'22 mins • 4.3 mi',
      rating:'★ 4.52',holiday:'£0.41 est. holiday entitlement included',tags:'',
      why:'<b>Bin it.</b> Below your floor on both rates, long pickup, low-rated rider.'},
-    {slim:true,verdict:'OK 50',bg:A,fg:'#000',border:P,fare:'£20.48',route:'BS36',dur:'45m',
+    {slim:true,verdict:'OK 50',bg:A,fg:'#000',border:P,fare:'£20.48',dur:'45m',
      hr:'£27/h',hrColor:A,mi:'£1.14/m',tag:'',
-     from:'BS36',to:'BA1',uPickup:'11 min • 3.9 mi',uTrip:'34 mins • 14.1 mi',
+     uPickup:'11 min • 3.9 mi',uTrip:'34 mins • 14.1 mi',
      rating:'★ 5.00 &nbsp;✓ Verified',holiday:'',tags:'reserve',
      why:'<b>Reservation.</b> Purple slim bar — booked ahead, rate is only OK, decide with a clear head.'},
-    {slim:true,verdict:'+1 STOP',bg:C,fg:'#000',border:C,fare:'£16.40',route:'BS6',dur:'27m',
+    {slim:true,verdict:'+1 STOP',bg:C,fg:'#000',border:C,fare:'£16.40',dur:'27m',
      hr:'£36/h',hrColor:G,mi:'£2.22/m',tag:'',
-     from:'BS1',to:'BS6',uPickup:'4 min • 1.2 mi',uTrip:'23 mins • 6.2 mi',
+     uPickup:'4 min • 1.2 mi',uTrip:'23 mins • 6.2 mi',
      rating:'★ 4.91 &nbsp;✓ Verified',holiday:'£0.79 est. holiday entitlement included',tags:'',
      why:'<b>Good money, one extra stop.</b> Cyan slim bar warns you before you tap Confirm.'}
   ];
-  var idx=0,live=false,scanTimer=null,autoTimer=null,judged=[];
+  /* Postcode routes per demo area — one route per offer above, same order */
+  var REGIONS={
+    london:{label:'London',routes:[
+      {from:'SW19',to:'E14',route:'SW19'},
+      {from:'E14',to:'NW10',route:'E14 → NW10'},
+      {from:'SE5',to:'E8',route:'SE5 → E8'},
+      {from:'SW19',to:'WC2',route:'SW19'},
+      {from:'SE1',to:'SW4',route:'SW4'}]},
+    manchester:{label:'Manchester',routes:[
+      {from:'M20',to:'M1',route:'M20'},
+      {from:'M32',to:'M8',route:'M32 → M8'},
+      {from:'M14',to:'M4',route:'M14 → M4'},
+      {from:'M20',to:'M2',route:'M20'},
+      {from:'M1',to:'M14',route:'M14'}]},
+    birmingham:{label:'Birmingham',routes:[
+      {from:'B29',to:'B1',route:'B29'},
+      {from:'B73',to:'B26',route:'B73 → B26'},
+      {from:'B12',to:'B23',route:'B12 → B23'},
+      {from:'B29',to:'B3',route:'B29'},
+      {from:'B1',to:'B15',route:'B15'}]},
+    leeds:{label:'Leeds',routes:[
+      {from:'LS17',to:'LS1',route:'LS17'},
+      {from:'LS11',to:'LS8',route:'LS11 → LS8'},
+      {from:'LS6',to:'LS9',route:'LS6 → LS9'},
+      {from:'LS17',to:'LS2',route:'LS17'},
+      {from:'LS1',to:'LS6',route:'LS6'}]},
+    glasgow:{label:'Glasgow',routes:[
+      {from:'G61',to:'G1',route:'G61'},
+      {from:'G51',to:'G33',route:'G51 → G33'},
+      {from:'G41',to:'G31',route:'G41 → G31'},
+      {from:'G61',to:'G2',route:'G61'},
+      {from:'G1',to:'G12',route:'G12'}]},
+    edinburgh:{label:'Edinburgh',routes:[
+      {from:'EH10',to:'EH1',route:'EH10'},
+      {from:'EH6',to:'EH11',route:'EH6 → EH11'},
+      {from:'EH7',to:'EH16',route:'EH7 → EH16'},
+      {from:'EH10',to:'EH3',route:'EH10'},
+      {from:'EH1',to:'EH6',route:'EH6'}]}
+  };
+  var idx=0,live=false,scanTimer=null,autoTimer=null,judged=[],currentRegion='london',lastIdx=0;
   function startCountdown(){
     confirmFill.classList.remove('run');void confirmFill.offsetWidth;
     if(!reduced)confirmFill.classList.add('run');
@@ -570,7 +627,8 @@
   }
   function stopCountdown(){clearTimeout(autoTimer);confirmFill.classList.remove('run');}
   function showOffer(){
-    var o=offers[idx%offers.length];idx++;
+    var i=idx%offers.length;idx++;lastIdx=i;
+    var o=Object.assign({},offers[i],REGIONS[currentRegion].routes[i]);
     popup.classList.toggle('slim',!!o.slim);
     popup.style.setProperty('--verdict',o.border||o.bg);
     popup.style.setProperty('--verdict-fg',o.fg);
@@ -688,6 +746,25 @@
         '<span class="f">'+o.fare+'</span></li>';}).join('');
   }
   renderHistory();
+
+  /* Demo area picker — same offers, local postcodes; current offer re-renders in place */
+  var regionBtns=Array.prototype.slice.call(document.querySelectorAll('[data-region]'));
+  function setRegion(key){
+    if(!REGIONS[key]||key===currentRegion)return;
+    currentRegion=key;
+    regionBtns.forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-region')===key?'true':'false');});
+    document.getElementById('captionRegion').textContent=REGIONS[key].label;
+    judged=[];renderHistory();
+    if(phone.classList.contains('has-offer')){idx=lastIdx;showOffer();}
+    else{
+      var r=REGIONS[key].routes[0];
+      document.getElementById('mapFrom').textContent=r.from;
+      document.getElementById('mapTo').textContent=r.to;
+    }
+  }
+  regionBtns.forEach(function(b){
+    b.addEventListener('click',function(){setRegion(b.getAttribute('data-region'));});});
 
   /* Tutorial steps drive the phone, same demo for app tutorial and website */
   var stepBtns=Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
