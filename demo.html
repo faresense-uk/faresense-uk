@@ -333,7 +333,7 @@
       </button></li>
       <li><button class="step-btn" type="button" data-step="3">
         <span class="no">03</span>
-        <span><b>Decide in seconds</b><span>&#10003; GOOD shouts green &mdash; take it. OK stays quiet amber &mdash; your call. &#10005; SKIP shouts red &mdash; don&rsquo;t take it. Colour, icon, size and card tint all change, so one glance is enough. Reservations and extra stops get their own slim bars. Tap this step again to see each one.</span></span>
+        <span><b>Decide in seconds</b><span>GOOD shouts green &mdash; take it. OK stays quiet amber &mdash; your call. SKIP shouts red &mdash; don&rsquo;t take it. Colour, size and card tint all change, so one glance is enough. Reservations and extra stops get their own slim bars. Tap this step again to see each one.</span></span>
       </button></li>
       <li><button class="step-btn" type="button" data-step="4">
         <span class="no">04</span>
@@ -345,9 +345,9 @@
   <section class="notes meanings-wrap" aria-label="What each verdict means">
     <h2>Five verdicts, one glance</h2>
     <ul class="meanings">
-      <li><i class="chip green big">&#10003; GOOD</i><p><b>Take it.</b> Big green pill, green-tinted card. Scores well overall against your targets &mdash; rate, time and pickup together.</p></li>
+      <li><i class="chip green big">GOOD</i><p><b>Take it.</b> Big green pill, green-tinted card. Scores well overall against your targets &mdash; rate, time and pickup together.</p></li>
       <li><i class="chip amber small">OK</i><p><b>Your call.</b> Small amber pill, quiet card. Workable, but something drags it down &mdash; rate, distance or pickup.</p></li>
-      <li><i class="chip red big">&#10005; SKIP</i><p><b>Don&rsquo;t take it.</b> Big red pill, red-tinted card. Below your floor; warnings flag long pickups and low-rated riders too.</p></li>
+      <li><i class="chip red big">SKIP</i><p><b>Don&rsquo;t take it.</b> Big red pill, red-tinted card. Below your floor; warnings flag long pickups and low-rated riders too.</p></li>
       <li><i class="chip purple">RESERVATION</i><p><b>Booked ahead.</b> Purple slim bar &mdash; judge the rate with a clear head.</p></li>
       <li><i class="chip cyan">+1 STOP</i><p><b>Extra stop.</b> Cyan slim bar warns you before you tap Confirm.</p></li>
     </ul>
@@ -409,7 +409,7 @@
         <div class="popup" id="popup" aria-live="polite">
           <div class="pop-card">
             <div class="pop-row1">
-              <span class="pop-verdict" id="pVerdict">&#10003; GOOD 91</span>
+              <span class="pop-verdict" id="pVerdict">GOOD 91</span>
               <span class="pop-fare" id="pFare">£26.90</span>
               <span class="pop-dist" id="pDist">14.2 mi</span>
               <button class="pop-x" type="button" data-dismiss aria-label="Dismiss pop-up">
@@ -445,7 +445,7 @@
           <h2>You&rsquo;re offline</h2>
           <p class="sub">Go online and FareSense scores every Uber &amp; Bolt offer as it lands.</p>
           <div class="offline-chips" aria-hidden="true">
-            <i class="chip green big">&#10003; GOOD</i><i class="chip amber small">OK</i><i class="chip red big">&#10005; SKIP</i>
+            <i class="chip green big">GOOD</i><i class="chip amber small">OK</i><i class="chip red big">SKIP</i>
             <i class="chip purple">RESERVATION</i><i class="chip cyan">+1 STOP</i>
           </div>
         </div>
@@ -574,7 +574,7 @@
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G='var(--green)',A='var(--amber)',R='var(--red)',P='var(--purple)',C='var(--cyan)';
   var offers=[
-    {slim:false,level:'good',verdict:'✓ GOOD 91',bg:G,fg:'#000',fare:'£26.90',dist:'14.2 mi',dur:'40m',warn:'',
+    {slim:false,level:'good',verdict:'GOOD 91',bg:G,fg:'#000',fare:'£26.90',dist:'14.2 mi',dur:'40m',warn:'',
      hr:'£40',hrBg:G,mi:'£1.89',miColor:G,pickup:'5 min',pickupMi:'1.6 mi PICKUP',
      uPickup:'5 min • 1.6 mi',uTrip:'35 mins • 12.6 mi',
      rating:'★ 4.98 &nbsp;✓ Verified',holiday:'£1.61 est. holiday entitlement included',tags:'',
@@ -584,7 +584,7 @@
      uPickup:'21 min • 10.4 mi',uTrip:'17 mins • 9.2 mi',
      rating:'★ 4.76 &nbsp;✓ Verified',holiday:'£0.88 est. holiday entitlement included',tags:'',
      why:'<b>Your call.</b> £30/hr is green, but £0.97/mi and a 21-min pickup drag it down to OK.'},
-    {slim:false,level:'skip',verdict:'✕ SKIP 16',bg:R,fg:'#fff',fare:'£8.50',dist:'8.4 mi',dur:'34m',warn:'★4.52 LOW RIDER',
+    {slim:false,level:'skip',verdict:'SKIP 16',bg:R,fg:'#fff',fare:'£8.50',dist:'8.4 mi',dur:'34m',warn:'★4.52 LOW RIDER',
      hr:'£15',hrBg:R,mi:'£1.01',miColor:R,pickup:'12 min',pickupMi:'4.1 mi PICKUP',
      uPickup:'12 min • 4.1 mi',uTrip:'22 mins • 4.3 mi',
      rating:'★ 4.52',holiday:'£0.41 est. holiday entitlement included',tags:'',
