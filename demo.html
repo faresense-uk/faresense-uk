@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>FareSense UK — How it works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#050807; --panel:#0b100d; --navy:#0d1526; --navy-2:#16203a;
+    --line:#223028; --ink:#ffffff; --gray:#a7b3ab; --gray-2:#7d8a81;
+    --green:#2ee66b; --green-deep:#12b76a; --amber:#ff9f1a; --red:#ff3b30;
+    --purple:#a855f7; --cyan:#22d3ee; --uber-blue:#276ef1;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--black);color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-variant-numeric:tabular-nums;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.25rem}
+  button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .stage{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 440px;
+    grid-template-areas:"intro phone" "tutorial phone" "meanings phone";
+    column-gap:64px;row-gap:8px;align-items:start;padding:48px 40px 56px;min-height:100dvh;}
+  .intro{grid-area:intro}
+  .tutorial{grid-area:tutorial}
+  .meanings-wrap{grid-area:meanings}
+  .notes h1{font-size:clamp(40px,4.6vw,60px);line-height:1.08;margin:0 0 18px;letter-spacing:-.03em;font-weight:800}
+  .notes h1 .g{color:var(--green)}
+  .notes .lead{font-size:18px;line-height:1.65;color:var(--gray);margin:0 0 34px;max-width:32em}
+  .decisions{list-style:none;margin:0 0 30px;padding:0}
+  .decisions li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:17px 2px;border-top:1px solid var(--line);align-items:start}
+  .decisions li:last-child{border-bottom:1px solid var(--line)}
+  .decisions .no{font-weight:700;font-size:14px;color:var(--green);padding-top:3px}
+  .decisions b{display:block;font-size:16.5px;font-weight:600;margin-bottom:3px;letter-spacing:-.01em}
+  .decisions span{color:var(--gray);line-height:1.55;font-size:15px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
+  .chip{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.02em;padding:5px 9px;border-radius:6px;color:#000}
+  .chip.green{background:var(--green)} .chip.amber{background:var(--amber)}
+  .chip.red{background:var(--red);color:#fff} .chip.purple{background:var(--purple);color:#fff}
+  .chip.cyan{background:var(--cyan)}
+  .hint{display:inline-flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:500}
+  .hint .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+
+  .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .phone{position:relative;width:min(412px,100%);height:min(844px,calc(100dvh - 110px));min-height:700px;
+    background:var(--black);border:1px solid #26332b;border-radius:44px;
+    box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 6px #0d120f;overflow:hidden;display:flex;flex-direction:column}
+  .map-wrap{position:relative;flex:1;min-height:170px;margin-bottom:-16px}
+  .map{position:absolute;inset:0;width:100%;height:100%}
+  .route-g{opacity:0;transition:opacity .45s ease}
+  .phone.has-offer .route-g{opacity:1}
+  .puck-ring{transform-box:fill-box;transform-origin:center}
+  .phone.live .puck-ring{animation:ring 2.2s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;
+    justify-content:space-between;padding:20px 18px 0}
+  .fs-mark{width:42px;height:42px;border-radius:10px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;letter-spacing:0;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35);flex:none}
+  .fs-mark i{font-style:normal;color:var(--green)}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(5,8,7,.92);color:#fff;
+    border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;letter-spacing:-.01em;
+    box-shadow:0 2px 12px rgba(0,0,0,.35)}
+  .status-pill .dot{width:9px;height:9px;border-radius:50%;background:#8a958e}
+  .phone.live .status-pill .dot{background:var(--green)}
+  .icon-btn{width:42px;height:42px;border-radius:50%;background:rgba(5,8,7,.92);flex:none;
+    display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .icon-btn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+  .icon-btn:active{background:#1a241e}
+
+  /* real FareSense pop-up */
+  .popup{position:absolute;z-index:4;left:12px;bottom:6px;width:min(318px,82%);display:none;
+    background:var(--navy);color:#fff;border:2px solid var(--verdict,var(--green));
+    border-left-width:7px;border-radius:14px;padding:11px 13px 12px;
+    box-shadow:0 14px 36px rgba(0,0,0,.5);
+    transform-origin:left bottom;pointer-events:none}
+  .phone.has-offer .popup{display:block;pointer-events:auto;animation:pop-in .38s cubic-bezier(.2,1.4,.4,1) forwards}
+  @keyframes pop-in{0%{opacity:0;transform:translateY(18px) scale(.94)}
+    60%{opacity:1;transform:translateY(-3px) scale(1.015)}100%{opacity:1;transform:none}}
+  .pop-row1{display:flex;align-items:center;gap:10px}
+  .pop-verdict{background:var(--verdict,var(--green));color:var(--verdict-fg,#000);font-weight:800;
+    font-size:14.5px;letter-spacing:.01em;padding:4px 9px;border-radius:7px;white-space:nowrap}
+  .pop-fare{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .pop-dist{font-size:15px;font-weight:600;color:#9fb0c3;white-space:nowrap}
+  .pop-x{margin-left:auto;width:30px;height:30px;min-height:30px;flex:none;display:grid;
+    place-items:center;border-radius:8px;color:#8fa1b8}
+  .pop-x svg{width:17px;height:17px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+  .pop-x:active{background:var(--navy-2)}
+  .pop-route{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:16.5px;
+    font-weight:700;letter-spacing:-.01em;flex-wrap:wrap}
+  .pop-route .dur{font-weight:600;color:#dbe5f2}
+  .pop-route .bolt{color:var(--amber);font-size:15px}
+  .pop-warn{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.02em}
+  .pop-boxes{display:flex;gap:8px;margin-top:10px}
+  .pop-box{border:1.5px solid #2b3a57;border-radius:10px;padding:6px 10px 5px;text-align:center;min-width:66px}
+  .pop-box b{display:block;white-space:nowrap;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .pop-box span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#93a5bd}
+  .pop-box.filled{border-color:transparent}
+  .pop-box.filled b{color:#000}
+  .pop-box.filled span{color:rgba(0,0,0,.65)}
+  .pop-box.pickup{text-align:left;padding-left:11px;padding-right:11px}
+  .pop-box.pickup b{font-size:16.5px;white-space:nowrap}
+  .pop-box.pickup span{letter-spacing:.04em;white-space:nowrap}
+  .popup.slim{width:min(368px,95%);border-left-width:2px;border-radius:999px;padding:7px 8px 7px 7px}
+  .popup.slim .pop-card{display:none}
+  .pop-slim{display:none;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden}
+  .popup.slim .pop-slim{display:flex}
+  .pop-slim .pop-verdict{font-size:12px;padding:3px 7px;border-radius:999px}
+  .pop-slim .s-fare{font-size:15px;font-weight:800;white-space:nowrap}
+  .pop-slim .s-route{font-size:12.5px;font-weight:700;color:#dbe5f2;white-space:nowrap}
+  .pop-slim .s-dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+  .pop-slim .s-hr{font-size:13px;font-weight:800;white-space:nowrap}
+  .pop-slim .s-mi{font-size:13px;font-weight:700;color:#9fb0c3;white-space:nowrap}
+  .pop-slim .s-tag{font-size:12px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+  .pop-slim .pop-x{width:26px;height:26px;min-height:26px}
+
+  .sheet{position:relative;z-index:2;background:var(--black);color:#fff;border-radius:16px 16px 0 0;
+    border-top:1px solid var(--line);box-shadow:0 -8px 32px rgba(0,0,0,.45);
+    height:56%;min-height:470px;display:flex;flex-direction:column;
+    padding:10px 24px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .phone.has-offer .sheet{padding-left:14px;padding-right:14px;height:66%}
+  .grab{width:36px;height:4px;border-radius:4px;background:#33413a;margin:2px auto 18px;flex:none}
+  .phone.has-offer .grab{margin-bottom:12px}
+  .state{display:none}
+  .phone:not(.live) .state-offline{display:block}
+  .phone.scanning .state-scanning{display:block}
+  .phone.has-offer .state-offer{display:block;animation:fade-up .3s ease}
+  @keyframes fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .sheet h2{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+  .sheet .sub{font-size:15px;line-height:1.5;color:var(--gray);margin:0}
+  .offline-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .shimmer{height:4px;border-radius:4px;background:#1c2620;overflow:hidden;margin-top:22px}
+  .shimmer i{display:block;height:100%;width:38%;border-radius:4px;background:var(--green);animation:slide 1.3s ease-in-out infinite}
+  @keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+  .watching{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14.5px;color:var(--gray);font-weight:500}
+  .watching .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+  .uber-card{background:#fff;color:#141414;border-radius:14px;padding:13px 18px;position:relative}
+  .uber-tags{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .uber-tags:empty{display:none}
+  .utag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:7px;background:#141414;color:#fff}
+  .utag.light{background:#eef3fe;color:var(--uber-blue)}
+  .uber-fare{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+  .uber-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .uchip{background:#f1f1f1;color:#333;font-size:13px;font-weight:500;padding:5px 10px;border-radius:7px}
+  .uber-legs{border-top:1px solid #e8e8e8;margin-top:14px;padding-top:13px}
+  .leg{display:flex;gap:12px;align-items:flex-start}
+  .leg .rail{display:flex;flex-direction:column;align-items:center;flex:none;padding-top:2px}
+  .leg .pdot{width:22px;height:22px;border-radius:50%;background:var(--uber-blue);display:grid;place-items:center}
+  .leg .pdot svg{width:12px;height:12px;fill:#fff}
+  .leg .ddot{width:22px;height:22px;border-radius:50%;background:#141414;display:grid;place-items:center}
+  .leg .ddot i{width:8px;height:8px;border-radius:2px;background:#fff}
+  .leg .vline{width:2px;height:22px;background:#c9c9c9;margin:3px 0}
+  .leg .lt b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+  .leg .lt span{display:block;font-size:13.5px;color:#757575;margin-top:1px}
+  .leg .rate{display:inline-block;background:#f1f1f1;border-radius:7px;padding:3px 9px;font-size:13px;font-weight:600;margin-top:6px}
+  .confirm{position:relative;overflow:hidden;width:100%;height:50px;margin-top:13px;border-radius:10px;
+    background:var(--uber-blue);color:#fff;font-size:16.5px;font-weight:600}
+  .confirm .fill{position:absolute;inset:0;background:rgba(255,255,255,.28);
+    transform-origin:right center;transform:scaleX(0)}
+  .confirm .fill.run{animation:confirm-count 12s linear forwards}
+  @keyframes confirm-count{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .confirm span{position:relative;z-index:1}
+  .why{margin:10px 4px 0;font-size:14.5px;line-height:1.5;color:var(--gray)}
+  .why b{color:#fff;font-weight:600}
+
+  .sheet-rows{margin-top:22px}
+  .phone.has-offer .sheet-rows{display:none}
+  .row-btn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:15px 0;color:#fff}
+  .row-btn + .row-btn{border-top:1px solid var(--line)}
+  .row-btn .ic{width:42px;height:42px;border-radius:50%;background:#16201a;display:grid;place-items:center;flex:none}
+  .row-btn .ic svg{width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .row-btn .tx{flex:1;min-width:0}
+  .row-btn .tx b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .row-btn .tx span{display:block;font-size:13.5px;color:var(--gray-2);margin-top:1px}
+  .row-btn .chev{width:18px;height:18px;stroke:#5c6a61;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .row-btn:active .ic{background:#1f2c24}
+
+  .sheet-actions{display:flex;gap:12px;margin-top:auto;padding-top:20px}
+  .phone.has-offer .sheet-actions{padding-top:14px}
+  .primary-btn{flex:1;height:56px;border-radius:12px;background:var(--green);color:#000;
+    font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .primary-btn:active{background:var(--green-deep)}
+  .phone.live .primary-btn{background:#1c2620;color:#fff}
+  .next-btn{display:none;height:56px;padding:0 22px;border-radius:12px;background:#1c2620;color:#fff;
+    font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .next-btn:active{background:#27342c}
+  .phone.has-offer .next-btn{display:block}
+  .caption{color:var(--gray-2);font-size:13.5px;text-align:center;margin:0}
+
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .28s;z-index:5}
+  .overlay{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#0b100d;color:#fff;
+    border-radius:16px 16px 0 0;border-top:1px solid var(--line);
+    padding:10px 24px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateY(105%);transition:transform .34s cubic-bezier(.3,1,.35,1);max-height:93%;overflow:auto}
+  .phone.sheet-open .scrim{opacity:1;pointer-events:auto}
+  .phone.sheet-open .overlay.open{transform:none}
+  .overlay .grab{margin-bottom:10px}
+  .overlay .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .overlay h3{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+  .overlay .sub{color:var(--gray);margin:0;font-size:14.5px;line-height:1.5}
+  .close-btn{width:38px;height:38px;border-radius:50%;background:#1c2620;flex:none;display:grid;place-items:center}
+  .close-btn svg{width:16px;height:16px;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+  .close-btn:active{background:#27342c}
+  .section-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--gray);margin:13px 0 2px}
+  .section-label .dot{width:9px;height:9px;border-radius:50%}
+  .rate-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .rate-row .lab{flex:1;font-size:16px;font-weight:500}
+  .rate-row .val{font-size:20px;font-weight:700;letter-spacing:-.02em;min-width:74px;text-align:right}
+  .stepper{display:flex;gap:8px}
+  .stepper button{width:40px;height:40px;border-radius:50%;background:#1c2620;color:#fff;
+    font-size:20px;font-weight:500;line-height:1;display:grid;place-items:center}
+  .stepper button:active{background:#27342c}
+  .segmented{display:grid;grid-template-columns:1fr 1.2fr 1.5fr;gap:3px;background:#16201a;
+    border-radius:10px;padding:3px;margin-top:12px}
+  .segmented button{height:40px;border-radius:8px;font-size:14.5px;font-weight:600;color:var(--gray);
+    padding:0 6px;white-space:nowrap}
+  .segmented button[aria-pressed="true"]{background:var(--green);color:#000}
+  .block-note{font-size:13.5px;color:var(--gray-2);line-height:1.5;margin:9px 0 0}
+  .scale{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:13px}
+  .scale i{display:block;height:4px;border-radius:4px}
+  .scale span{display:block;text-align:center;font-size:12.5px;color:var(--gray-2);margin-top:7px;font-weight:500}
+  .overlay .done{width:100%;height:54px;margin-top:13px;border-radius:12px;background:var(--green);
+    color:#000;font-size:16.5px;font-weight:700}
+  .overlay .done:active{background:var(--green-deep)}
+  .hist{list-style:none;margin:14px 0 0;padding:0}
+  .hist li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .hist .tag{font-weight:800;font-size:12px;padding:5px 9px;border-radius:6px;white-space:nowrap}
+  .hist .r{color:var(--gray);font-weight:500}
+  .hist .f{margin-left:auto;font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .hist-empty{color:var(--gray-2);line-height:1.6;padding:18px 0 6px;font-size:15px;margin:0}
+
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 10px}
+  .cta-btn{height:52px;padding:0 26px;border-radius:12px;background:var(--green);color:#000;
+    font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .cta-btn:active{background:var(--green-deep)}
+  .cta-note{color:var(--gray-2);font-size:14px;line-height:1.5}
+  .tutorial h2,.meanings-wrap h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:26px 0 6px}
+  .tutorial .sub{color:var(--gray);font-size:15px;line-height:1.55;margin:0 0 14px}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{margin:0 0 8px}
+  .step-btn{width:100%;display:grid;grid-template-columns:36px 1fr;gap:14px;text-align:left;
+    padding:15px 16px;border:1px solid transparent;border-radius:14px;align-items:start}
+  .step-btn .no{font-weight:700;font-size:14px;color:var(--green);padding-top:3px}
+  .step-btn b{display:block;font-size:16.5px;font-weight:600;margin-bottom:3px;letter-spacing:-.01em}
+  .step-btn span{color:var(--gray);line-height:1.55;font-size:15px}
+  .step-btn:hover{background:var(--panel)}
+  .step-btn.active{background:var(--panel);border-color:var(--line)}
+  .meanings{list-style:none;margin:12px 0 0;padding:0}
+  .meanings li{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;
+    padding:11px 2px;border-top:1px solid var(--line)}
+  .meanings li:last-child{border-bottom:1px solid var(--line)}
+  .meanings .chip{text-align:center}
+  .meanings p{margin:0;color:var(--gray);font-size:15px;line-height:1.55}
+  .meanings p b{color:#fff;font-weight:600}
+  .works{color:var(--gray-2);font-size:14px;line-height:1.6;margin:18px 0 0}
+  .phone-wrap{grid-area:phone;position:sticky;top:32px}
+
+  @media (max-width:900px){
+    .stage{grid-template-columns:1fr;grid-template-areas:"intro" "phone" "tutorial" "meanings";
+      row-gap:28px;padding:28px 14px 44px;min-height:0}
+    .phone-wrap{position:static}
+    .phone{height:min(844px,calc(100dvh - 30px));min-height:680px;border-radius:40px}
+    .sheet{height:58%;min-height:482px}
+    .notes{padding:0 6px}
+    .notes h1{font-size:38px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .puck-ring,.shimmer i{animation:none}
+    .phone.has-offer .state-offer{animation:none}
+    .phone.has-offer .popup{animation:none;opacity:1;transform:none}
+    .confirm .fill.run{animation:none}
+    *{transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="notes intro">
+    <h1>Know if a trip is worth it &mdash; <span class="g">before you tap Confirm.</span></h1>
+    <p class="lead">FareSense UK scores every Uber and Bolt offer the second it lands. One pop-up over the offer card: a clear verdict, the fare, the postcode route, and your &pound;/hr, &pound;/mi and pickup &mdash; so you decide in seconds and earn more from every shift.</p>
+    <div class="cta-row">
+      <button class="cta-btn" id="tryDemoBtn" type="button">Try the live demo</button>
+      <span class="cta-note">Tap through it &mdash; this is exactly what you see on the road.</span>
+    </div>
+  </section>
+
+  <section class="notes tutorial" aria-label="How FareSense works">
+    <h2>How it works</h2>
+    <p class="sub">Four steps. Tap any step and the phone shows you.</p>
+    <ol class="steps">
+      <li><button class="step-btn active" type="button" data-step="1">
+        <span class="no">01</span>
+        <span><b>Go online</b><span>Open FareSense and tap Go online. It watches Uber and Bolt in the background while you drive &mdash; no driver login needed, everything stays on your phone.</span></span>
+      </button></li>
+      <li><button class="step-btn" type="button" data-step="2">
+        <span class="no">02</span>
+        <span><b>Read the pop-up</b><span>When an offer lands, the FareSense pop-up snaps over the offer card: verdict and score, fare and distance, postcode route, then &pound;/HR, &pound;/MI and PICKUP in three boxes.</span></span>
+      </button></li>
+      <li><button class="step-btn" type="button" data-step="3">
+        <span class="no">03</span>
+        <span><b>Decide in seconds</b><span>Green means take it, amber is your call, red means skip. Reservations and extra stops get their own slim bars so nothing hides. Tap this step again to see each one.</span></span>
+      </button></li>
+      <li><button class="step-btn" type="button" data-step="4">
+        <span class="no">04</span>
+        <span><b>Set your target rates</b><span>Choose your GOOD line and OK floor for &pound;/mi and &pound;/hr, and block green below your minimum &pound;/mi. Every offer is scored against your numbers, not someone else&rsquo;s.</span></span>
+      </button></li>
+    </ol>
+  </section>
+
+  <section class="notes meanings-wrap" aria-label="What each verdict means">
+    <h2>Five verdicts, one glance</h2>
+    <ul class="meanings">
+      <li><i class="chip green">GOOD</i><p><b>Take it.</b> Scores well overall against your targets &mdash; rate, time and pickup together.</p></li>
+      <li><i class="chip amber">OK</i><p><b>Your call.</b> Workable, but something drags it down &mdash; rate, distance or pickup.</p></li>
+      <li><i class="chip red">SKIP</i><p><b>Bin it.</b> Below your floor. Warnings flag long pickups and low-rated riders too.</p></li>
+      <li><i class="chip purple">RESERVATION</i><p><b>Booked ahead.</b> Purple slim bar &mdash; judge the rate with a clear head.</p></li>
+      <li><i class="chip cyan">+1 STOP</i><p><b>Extra stop.</b> Cyan slim bar warns you before you tap Confirm.</p></li>
+    </ul>
+    <p class="works">Works with Uber, Uber Eats, Bolt, Deliveroo and Just Eat. Scoring runs on-device &mdash; no driver login, your offers never leave your phone.</p>
+  </section>
+
+  <section class="phone-wrap">
+    <div class="phone" id="phone">
+      <div class="map-wrap">
+        <svg class="map" viewBox="0 0 412 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <path id="r1" d="M-10,118 H422"/><path id="r2" d="M62,-10 V410"/>
+            <path id="r3" d="M192,-10 C202,120 182,260 206,410"/><path id="r4" d="M322,-10 V410"/>
+            <path id="r5" d="M-10,238 C120,224 300,254 422,234"/><path id="r6" d="M-10,58 H422"/>
+            <path id="r7" d="M-10,178 H422"/><path id="r8" d="M126,-10 V410"/>
+            <path id="r9" d="M256,-10 V410"/><path id="r10" d="M-10,308 H422"/>
+            <path id="r11" d="M238,410 L422,296"/>
+          </defs>
+          <rect width="412" height="400" fill="#ededed"/>
+          <rect x="288" y="30" width="112" height="80" rx="18" fill="#e1eee1"/>
+          <rect x="-24" y="252" width="118" height="92" rx="18" fill="#e1eee1"/>
+          <circle cx="66" cy="66" r="42" fill="#e4efe4"/>
+          <path d="M-20,338 C90,306 160,364 258,332 C330,310 380,278 440,302" fill="none" stroke="#cfe3ee" stroke-width="26"/>
+          <g fill="none" stroke="#dedede" stroke-width="16" stroke-linecap="round">
+            <use href="#r1"/><use href="#r2"/><use href="#r3"/><use href="#r4"/><use href="#r5"/></g>
+          <g fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round">
+            <use href="#r1"/><use href="#r2"/><use href="#r3"/><use href="#r4"/><use href="#r5"/></g>
+          <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round">
+            <use href="#r6"/><use href="#r7"/><use href="#r8"/><use href="#r9"/><use href="#r10"/><use href="#r11"/></g>
+          <g class="route-g">
+            <path d="M110,300 C160,284 156,206 208,182 C258,160 272,112 322,84" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M110,300 C160,284 156,206 208,182 C258,160 272,112 322,84" fill="none" stroke="#12b76a" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="110" cy="300" r="7" fill="#fff" stroke="#12b76a" stroke-width="3.5"/>
+            <circle cx="322" cy="84" r="7" fill="#12b76a" stroke="#fff" stroke-width="3"/>
+            <text id="mapFrom" x="110" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3f4a44">BS6</text>
+            <text id="mapTo" x="322" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3f4a44">BS1</text>
+          </g>
+          <circle class="puck-ring" cx="78" cy="332" r="24" fill="rgba(39,110,241,.18)"/>
+          <circle cx="78" cy="332" r="9" fill="#276ef1" stroke="#fff" stroke-width="3.5"/>
+        </svg>
+        <div class="topbar">
+          <div class="fs-mark" aria-hidden="true">F<i>S</i></div>
+          <span class="status-pill"><span class="dot"></span><span id="statusText">Offline</span></span>
+          <button class="icon-btn" id="slidersBtn" type="button" aria-label="Target rates">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg>
+          </button>
+        </div>
+        <div class="popup" id="popup" aria-live="polite">
+          <div class="pop-card">
+            <div class="pop-row1">
+              <span class="pop-verdict" id="pVerdict">GOOD 84</span>
+              <span class="pop-fare" id="pFare">£25.45</span>
+              <span class="pop-dist" id="pDist">20.7 mi</span>
+              <button class="pop-x" type="button" data-dismiss aria-label="Dismiss pop-up">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+            </div>
+            <div class="pop-route">
+              <span id="pRoute">BS36</span><span class="dur" id="pDur">44m</span>
+              <span class="bolt" aria-hidden="true">⚡</span><span class="pop-warn" id="pWarn"></span>
+            </div>
+            <div class="pop-boxes">
+              <div class="pop-box filled" id="boxHr"><b id="pHr">£35</b><span>/HR</span></div>
+              <div class="pop-box" id="boxMi"><b id="pMi">£1.23</b><span>/MI</span></div>
+              <div class="pop-box pickup"><b id="pPickup">10 min</b><span id="pPickupMi">3.6 mi PICKUP</span></div>
+            </div>
+          </div>
+          <div class="pop-slim">
+            <span class="pop-verdict" id="sVerdict">OK 50</span>
+            <span class="s-fare" id="sFare">£20.48</span>
+            <span class="s-route" id="sRoute">BS36&nbsp; 45m</span>
+            <span class="s-dot" aria-hidden="true"></span>
+            <span class="s-hr" id="sHr">£27/h</span>
+            <span class="s-mi" id="sMi">£1.14/m</span>
+            <span class="s-tag" id="sTag"></span>
+            <button class="pop-x" type="button" data-dismiss aria-label="Dismiss pop-up">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="state state-offline">
+          <h2>You&rsquo;re offline</h2>
+          <p class="sub">Go online and FareSense scores every Uber &amp; Bolt offer as it lands.</p>
+          <div class="offline-chips" aria-hidden="true">
+            <i class="chip green">GOOD</i><i class="chip amber">OK</i><i class="chip red">SKIP</i>
+            <i class="chip purple">RESERVATION</i><i class="chip cyan">+1 STOP</i>
+          </div>
+        </div>
+        <div class="state state-scanning" aria-live="polite">
+          <h2>You&rsquo;re online</h2>
+          <p class="sub">Listening for offers&hellip;</p>
+          <div class="shimmer" aria-hidden="true"><i></i></div>
+          <p class="watching"><span class="dot"></span>Watching Uber and Bolt</p>
+        </div>
+        <article class="state state-offer" id="offerCard" aria-live="polite">
+          <div class="uber-card">
+            <div class="uber-tags" id="uTags"></div>
+            <div class="uber-fare" id="uFare">£25.45</div>
+            <div class="uber-chips">
+              <span class="uchip">After fees</span>
+              <span class="uchip" id="uHoliday">£1.52 est. holiday entitlement included</span>
+            </div>
+            <div class="uber-legs">
+              <div class="leg">
+                <div class="rail">
+                  <span class="pdot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></span>
+                  <span class="vline"></span>
+                </div>
+                <div class="lt">
+                  <b id="uPickup">10 min • 3.6 mi</b>
+                  <span id="uFrom">Pickup · BS36</span>
+                  <span class="rate" id="uRating">★ 4.98 &nbsp;✓ Verified</span>
+                </div>
+              </div>
+              <div class="leg">
+                <div class="rail"><span class="ddot"><i></i></span></div>
+                <div class="lt">
+                  <b id="uTrip">34 mins • 17.1 mi</b>
+                  <span id="uTo">Dropoff · BS1</span>
+                </div>
+              </div>
+            </div>
+            <button class="confirm" id="confirmBtn" type="button">
+              <span class="fill" id="confirmFill"></span><span>Confirm</span></button>
+          </div>
+          <p class="why" id="oWhy"></p>
+        </article>
+
+        <div class="sheet-rows">
+          <button class="row-btn" id="targetsBtn" type="button">
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></span>
+            <span class="tx"><b>Target rates</b><span id="targetSummary">GOOD ≥ £1.50/mi · £28/hr</span></span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <button class="row-btn" id="historyBtn" type="button">
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            <span class="tx"><b>Offer history</b><span id="historySummary">No offers scored yet</span></span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="next-btn" id="nextBtn" type="button">Next offer</button>
+          <button class="primary-btn" id="goBtn" type="button" aria-pressed="false">Go online</button>
+        </div>
+      </div>
+
+      <div class="scrim" id="scrim"></div>
+
+      <section class="overlay" id="targetsSheet" aria-label="Target rates">
+        <div class="grab"></div>
+        <div class="head">
+          <div><h3>Target rates</h3><p class="sub">Scored against these two lines.</p></div>
+          <button class="close-btn" type="button" data-close aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        </div>
+        <p class="section-label"><span class="dot" style="background:var(--green)"></span>GOOD target</p>
+        <div class="rate-row"><span class="lab">Per mile</span><span class="val" id="vGreenMi">£1.50</span>
+          <span class="stepper">
+            <button type="button" data-step="greenMi:-0.05" aria-label="Lower GOOD per mile">−</button>
+            <button type="button" data-step="greenMi:0.05" aria-label="Raise GOOD per mile">+</button></span></div>
+        <div class="rate-row"><span class="lab">Per hour</span><span class="val" id="vGreenHr">£28</span>
+          <span class="stepper">
+            <button type="button" data-step="greenHr:-1" aria-label="Lower GOOD per hour">−</button>
+            <button type="button" data-step="greenHr:1" aria-label="Raise GOOD per hour">+</button></span></div>
+        <p class="section-label"><span class="dot" style="background:var(--amber)"></span>OK floor</p>
+        <div class="rate-row"><span class="lab">Per mile</span><span class="val" id="vYellowMi">£1.20</span>
+          <span class="stepper">
+            <button type="button" data-step="yellowMi:-0.05" aria-label="Lower OK floor per mile">−</button>
+            <button type="button" data-step="yellowMi:0.05" aria-label="Raise OK floor per mile">+</button></span></div>
+        <div class="rate-row"><span class="lab">Per hour</span><span class="val" id="vYellowHr">£20</span>
+          <span class="stepper">
+            <button type="button" data-step="yellowHr:-1" aria-label="Lower OK floor per hour">−</button>
+            <button type="button" data-step="yellowHr:1" aria-label="Raise OK floor per hour">+</button></span></div>
+        <p class="section-label">Block Green if below</p>
+        <div class="segmented" role="group" aria-label="Block Green mode">
+          <button type="button" data-block="off" aria-pressed="false">Off</button>
+          <button type="button" data-block="mi" aria-pressed="true">Min /mi</button>
+          <button type="button" data-block="both" aria-pressed="false">Min /mi &amp; /hr</button>
+        </div>
+        <p class="block-note" id="blockNote">Below £1.30/mi never shows green, however high the £/hr.</p>
+        <div class="scale" aria-hidden="true">
+          <div><i style="background:var(--green)"></i><span>Meets</span></div>
+          <div><i style="background:var(--amber)"></i><span>Close</span></div>
+          <div><i style="background:var(--red)"></i><span>Below</span></div>
+        </div>
+        <button class="done" type="button" data-close>Done</button>
+      </section>
+
+      <section class="overlay" id="historySheet" aria-label="Offer history">
+        <div class="grab"></div>
+        <div class="head">
+          <div><h3>Offer history</h3><p class="sub" id="historySub">Offers scored this session, newest first.</p></div>
+          <button class="close-btn" type="button" data-close aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        </div>
+        <ul class="hist" id="histList"></ul>
+        <p class="hist-empty" id="histEmpty">Nothing yet. Go online and the first scored offer lands here.</p>
+        <button class="done" type="button" data-close>Close</button>
+      </section>
+    </div>
+    <p class="caption">Live demo · sample offers</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var phone=document.getElementById('phone'),goBtn=document.getElementById('goBtn'),
+      nextBtn=document.getElementById('nextBtn'),statusText=document.getElementById('statusText'),
+      popup=document.getElementById('popup'),confirmFill=document.getElementById('confirmFill');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G='var(--green)',A='var(--amber)',R='var(--red)',P='var(--purple)',C='var(--cyan)';
+  var offers=[
+    {slim:false,verdict:'GOOD 84',bg:G,fg:'#000',fare:'£25.45',dist:'20.7 mi',route:'BS36',dur:'44m',warn:'',
+     hr:'£35',hrBg:G,mi:'£1.23',miColor:G,pickup:'10 min',pickupMi:'3.6 mi PICKUP',
+     from:'BS36',to:'BS1',uPickup:'10 min • 3.6 mi',uTrip:'34 mins • 17.1 mi',
+     rating:'★ 4.98 &nbsp;✓ Verified',holiday:'£1.52 est. holiday entitlement included',tags:'',
+     why:'<b>Take it.</b> £35/hr clears your GOOD line and the pop-up says so before you finish reading the Uber card.'},
+    {slim:false,verdict:'OK 61',bg:A,fg:'#000',fare:'£18.97',dist:'19.6 mi',route:'BA2 → BS15',dur:'38m',warn:'',
+     hr:'£30',hrBg:G,mi:'£0.97',miColor:A,pickup:'21 min',pickupMi:'10.4 mi PICKUP',
+     from:'BA2',to:'BS15',uPickup:'21 min • 10.4 mi',uTrip:'17 mins • 9.2 mi',
+     rating:'★ 4.76 &nbsp;✓ Verified',holiday:'£0.88 est. holiday entitlement included',tags:'',
+     why:'<b>Your call.</b> £30/hr is green, but £0.97/mi and a 21-min pickup drag it down to OK.'},
+    {slim:false,verdict:'SKIP 28',bg:R,fg:'#fff',fare:'£8.50',dist:'8.4 mi',route:'BS5 → BS16',dur:'34m',warn:'★4.52 LOW RIDER',
+     hr:'£15',hrBg:R,mi:'£1.01',miColor:R,pickup:'12 min',pickupMi:'4.1 mi PICKUP',
+     from:'BS5',to:'BS16',uPickup:'12 min • 4.1 mi',uTrip:'22 mins • 4.3 mi',
+     rating:'★ 4.52',holiday:'£0.41 est. holiday entitlement included',tags:'',
+     why:'<b>Bin it.</b> Below your floor on both rates, long pickup, low-rated rider.'},
+    {slim:true,verdict:'OK 50',bg:A,fg:'#000',border:P,fare:'£20.48',route:'BS36',dur:'45m',
+     hr:'£27/h',hrColor:A,mi:'£1.14/m',tag:'',
+     from:'BS36',to:'BA1',uPickup:'11 min • 3.9 mi',uTrip:'34 mins • 14.1 mi',
+     rating:'★ 5.00 &nbsp;✓ Verified',holiday:'',tags:'reserve',
+     why:'<b>Reservation.</b> Purple slim bar — booked ahead, rate is only OK, decide with a clear head.'},
+    {slim:true,verdict:'+1 STOP',bg:C,fg:'#000',border:C,fare:'£16.40',route:'BS6',dur:'27m',
+     hr:'£36/h',hrColor:G,mi:'£2.22/m',tag:'',
+     from:'BS1',to:'BS6',uPickup:'4 min • 1.2 mi',uTrip:'23 mins • 6.2 mi',
+     rating:'★ 4.91 &nbsp;✓ Verified',holiday:'£0.79 est. holiday entitlement included',tags:'',
+     why:'<b>Good money, one extra stop.</b> Cyan slim bar warns you before you tap Confirm.'}
+  ];
+  var idx=0,live=false,scanTimer=null,autoTimer=null,judged=[];
+  function startCountdown(){
+    confirmFill.classList.remove('run');void confirmFill.offsetWidth;
+    if(!reduced)confirmFill.classList.add('run');
+    clearTimeout(autoTimer);
+    if(!reduced)autoTimer=setTimeout(nextOffer,12000);
+  }
+  function stopCountdown(){clearTimeout(autoTimer);confirmFill.classList.remove('run');}
+  function showOffer(){
+    var o=offers[idx%offers.length];idx++;
+    popup.classList.toggle('slim',!!o.slim);
+    popup.style.setProperty('--verdict',o.border||o.bg);
+    popup.style.setProperty('--verdict-fg',o.fg);
+    document.getElementById('pVerdict').style.background=o.bg;
+    document.getElementById('sVerdict').style.background=o.bg;
+    document.getElementById('pVerdict').textContent=o.verdict;
+    document.getElementById('sVerdict').textContent=o.verdict;
+    document.getElementById('pFare').textContent=o.fare;
+    document.getElementById('sFare').textContent=o.fare;
+    document.getElementById('pDist').textContent=o.dist||'';
+    document.getElementById('pRoute').textContent=o.route;
+    document.getElementById('pDur').textContent=o.dur;
+    document.getElementById('pWarn').textContent=o.warn||'';
+    document.getElementById('sRoute').innerHTML=o.route+'&nbsp; '+o.dur;
+    document.getElementById('pHr').textContent=o.hr;
+    document.getElementById('boxHr').style.background=o.hrBg||'';
+    document.getElementById('pMi').textContent=o.mi;
+    document.getElementById('pMi').style.color=o.miColor||'';
+    document.getElementById('pPickup').textContent=o.pickup||'';
+    document.getElementById('pPickupMi').textContent=o.pickupMi||'';
+    var sHr=document.getElementById('sHr');sHr.textContent=o.hr;sHr.style.color=o.hrColor||'';
+    document.getElementById('sMi').textContent=o.mi;
+    var sTag=document.getElementById('sTag');sTag.textContent=o.tag||'';sTag.style.color=o.border||'';
+    document.getElementById('uFare').textContent=o.fare;
+    document.getElementById('uTags').innerHTML=o.tags==='reserve'
+      ?'<span class="utag">UberX Reserve</span><span class="utag light">Exclusive</span>':'';
+    var hol=document.getElementById('uHoliday');
+    hol.textContent=o.holiday;hol.style.display=o.holiday?'':'none';
+    document.getElementById('uPickup').textContent=o.uPickup;
+    document.getElementById('uFrom').textContent='Pickup · '+o.from;
+    document.getElementById('uRating').innerHTML=o.rating;
+    document.getElementById('uTrip').textContent=o.uTrip;
+    document.getElementById('uTo').textContent='Dropoff · '+o.to;
+    document.getElementById('oWhy').innerHTML=o.why;
+    document.getElementById('mapFrom').textContent=o.from;
+    document.getElementById('mapTo').textContent=o.to;
+    phone.classList.remove('scanning');phone.classList.remove('has-offer');
+    void popup.offsetWidth;phone.classList.add('has-offer');
+    judged.unshift(o);renderHistory();startCountdown();
+  }
+  function nextOffer(){
+    stopCountdown();phone.classList.remove('has-offer');phone.classList.add('scanning');
+    scanTimer=setTimeout(showOffer,700);
+  }
+  function setLive(on){
+    live=on;phone.classList.toggle('live',on);
+    goBtn.setAttribute('aria-pressed',on?'true':'false');
+    goBtn.textContent=on?'Go offline':'Go online';
+    statusText.textContent=on?'Online':'Offline';
+    if(on){phone.classList.remove('has-offer');phone.classList.add('scanning');
+      scanTimer=setTimeout(showOffer,1100);}
+    else{clearTimeout(scanTimer);stopCountdown();phone.classList.remove('scanning','has-offer');}
+  }
+  goBtn.addEventListener('click',function(){setLive(!live);});
+  nextBtn.addEventListener('click',nextOffer);
+  document.getElementById('confirmBtn').addEventListener('click',nextOffer);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-dismiss]'),function(b){
+    b.addEventListener('click',nextOffer);});
+
+  var sheets={targets:document.getElementById('targetsSheet'),history:document.getElementById('historySheet')};
+  function openSheet(name){
+    stopCountdown();
+    Object.keys(sheets).forEach(function(k){sheets[k].classList.toggle('open',k===name);});
+    phone.classList.add('sheet-open');
+  }
+  function closeSheets(){
+    phone.classList.remove('sheet-open');
+    Object.keys(sheets).forEach(function(k){sheets[k].classList.remove('open');});
+    if(live&&phone.classList.contains('has-offer'))startCountdown();
+  }
+  document.getElementById('targetsBtn').addEventListener('click',function(){openSheet('targets');});
+  document.getElementById('slidersBtn').addEventListener('click',function(){openSheet('targets');});
+  document.getElementById('historyBtn').addEventListener('click',function(){openSheet('history');});
+  document.getElementById('scrim').addEventListener('click',closeSheets);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),function(b){
+    b.addEventListener('click',closeSheets);});
+
+  var rates={greenMi:1.50,greenHr:28,yellowMi:1.20,yellowHr:20};
+  function renderRates(){
+    document.getElementById('vGreenMi').textContent='£'+rates.greenMi.toFixed(2);
+    document.getElementById('vGreenHr').textContent='£'+rates.greenHr;
+    document.getElementById('vYellowMi').textContent='£'+rates.yellowMi.toFixed(2);
+    document.getElementById('vYellowHr').textContent='£'+rates.yellowHr;
+    document.getElementById('targetSummary').textContent=
+      'GOOD ≥ £'+rates.greenMi.toFixed(2)+'/mi · £'+rates.greenHr+'/hr';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-step]'),function(b){
+    b.addEventListener('click',function(){
+      var p=b.getAttribute('data-step').split(':'),key=p[0],d=parseFloat(p[1]);
+      rates[key]=Math.round((rates[key]+d)*100)/100;
+      if(rates[key]<0.5)rates[key]=0.5;
+      renderRates();
+    });});
+  renderRates();
+
+  var blockNotes={
+    off:'Off: overall score decides green / yellow / red freely.',
+    mi:'Below £1.30/mi never shows green, however high the £/hr.',
+    both:'Below £1.30/mi or £22/hr never shows green, whatever the score.'};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-block]'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-block]'),function(x){
+        x.setAttribute('aria-pressed',x===b?'true':'false');});
+      document.getElementById('blockNote').textContent=blockNotes[b.getAttribute('data-block')];
+    });});
+
+  function renderHistory(){
+    var list=document.getElementById('histList');
+    document.getElementById('histEmpty').style.display=judged.length?'none':'';
+    document.getElementById('historySummary').textContent=judged.length
+      ?judged.length+(judged.length===1?' offer scored':' offers scored'):'No offers scored yet';
+    list.innerHTML=judged.map(function(o){
+      return '<li><span class="tag" style="background:'+o.bg+';color:'+o.fg+'">'+o.verdict+'</span>'+
+        '<span class="r">'+o.route+' · '+o.mi+(o.slim?'':'/mi')+'</span>'+
+        '<span class="f">'+o.fare+'</span></li>';}).join('');
+  }
+  renderHistory();
+
+  /* Tutorial steps drive the phone, same demo for app tutorial and website */
+  var stepBtns=Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+  var verdictCycle=1;
+  function markStep(n){
+    stepBtns.forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-step')===String(n));});
+  }
+  function showSpecific(i){
+    clearTimeout(scanTimer);stopCountdown();closeSheets();
+    live=true;phone.classList.add('live');
+    goBtn.setAttribute('aria-pressed','true');goBtn.textContent='Go offline';
+    statusText.textContent='Online';
+    idx=i;showOffer();
+  }
+  function goToStep(n){
+    markStep(n);
+    if(n===1){closeSheets();if(live)setLive(false);}
+    else if(n===2){verdictCycle=1;showSpecific(0);}
+    else if(n===3){showSpecific(verdictCycle%offers.length);verdictCycle++;}
+    else if(n===4){openSheet('targets');}
+  }
+  stepBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      goToStep(parseInt(b.getAttribute('data-step'),10));
+      if(window.innerWidth<=900){
+        document.querySelector('.phone-wrap').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});}
+    });});
+  document.getElementById('tryDemoBtn').addEventListener('click',function(){
+    goToStep(2);
+    document.querySelector('.phone-wrap').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+  });
+  goBtn.addEventListener('click',function(){markStep(live?2:1);});
+  nextBtn.addEventListener('click',function(){markStep(3);});
+  document.getElementById('targetsBtn').addEventListener('click',function(){markStep(4);});
+  document.getElementById('historyBtn').addEventListener('click',function(){markStep(0);});
+})();
+</script>
+</body>
+</html>
