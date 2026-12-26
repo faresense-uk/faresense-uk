@@ -136,8 +136,7 @@
   .popup[data-level="skip"]{background:#2b0d0b;border-width:3px;border-left-width:11px;
     box-shadow:0 0 0 1px rgba(255,59,48,.5),0 16px 40px rgba(255,59,48,.3)}
   .popup[data-level="skip"] .pop-verdict{font-size:17px;padding:6px 12px;border-radius:9px}
-  .popup[data-level="skip"] .pop-fare{font-size:24px;color:#ff9d94;
-    text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+  .popup[data-level="skip"] .pop-fare{font-size:24px;color:#ffb3ab}
   .popup[data-level="skip"] .pop-dist{color:#c08a84}
   .popup[data-level="skip"] .pop-box{border-color:#6e2a24}
   .popup[data-level="skip"] .pop-route{color:#f3d9d5}
@@ -334,7 +333,7 @@
       </button></li>
       <li><button class="step-btn" type="button" data-step="3">
         <span class="no">03</span>
-        <span><b>Decide in seconds</b><span>&#10003; GOOD shouts green &mdash; take it. ! OK stays quiet amber &mdash; your call. &#10005; SKIP shouts red with the fare crossed out &mdash; don&rsquo;t take it. Colour, icon, size and card tint all change, so one glance is enough. Reservations and extra stops get their own slim bars. Tap this step again to see each one.</span></span>
+        <span><b>Decide in seconds</b><span>&#10003; GOOD shouts green &mdash; take it. OK stays quiet amber &mdash; your call. &#10005; SKIP shouts red &mdash; don&rsquo;t take it. Colour, icon, size and card tint all change, so one glance is enough. Reservations and extra stops get their own slim bars. Tap this step again to see each one.</span></span>
       </button></li>
       <li><button class="step-btn" type="button" data-step="4">
         <span class="no">04</span>
@@ -347,8 +346,8 @@
     <h2>Five verdicts, one glance</h2>
     <ul class="meanings">
       <li><i class="chip green big">&#10003; GOOD</i><p><b>Take it.</b> Big green pill, green-tinted card. Scores well overall against your targets &mdash; rate, time and pickup together.</p></li>
-      <li><i class="chip amber small">! OK</i><p><b>Your call.</b> Small amber pill, quiet card. Workable, but something drags it down &mdash; rate, distance or pickup.</p></li>
-      <li><i class="chip red big">&#10005; SKIP</i><p><b>Don&rsquo;t take it.</b> Big red pill, red-tinted card, fare crossed out. Below your floor; warnings flag long pickups and low-rated riders too.</p></li>
+      <li><i class="chip amber small">OK</i><p><b>Your call.</b> Small amber pill, quiet card. Workable, but something drags it down &mdash; rate, distance or pickup.</p></li>
+      <li><i class="chip red big">&#10005; SKIP</i><p><b>Don&rsquo;t take it.</b> Big red pill, red-tinted card. Below your floor; warnings flag long pickups and low-rated riders too.</p></li>
       <li><i class="chip purple">RESERVATION</i><p><b>Booked ahead.</b> Purple slim bar &mdash; judge the rate with a clear head.</p></li>
       <li><i class="chip cyan">+1 STOP</i><p><b>Extra stop.</b> Cyan slim bar warns you before you tap Confirm.</p></li>
     </ul>
@@ -410,24 +409,24 @@
         <div class="popup" id="popup" aria-live="polite">
           <div class="pop-card">
             <div class="pop-row1">
-              <span class="pop-verdict" id="pVerdict">&#10003; GOOD 88</span>
-              <span class="pop-fare" id="pFare">£25.45</span>
-              <span class="pop-dist" id="pDist">20.7 mi</span>
+              <span class="pop-verdict" id="pVerdict">&#10003; GOOD 91</span>
+              <span class="pop-fare" id="pFare">£26.90</span>
+              <span class="pop-dist" id="pDist">14.2 mi</span>
               <button class="pop-x" type="button" data-dismiss aria-label="Dismiss pop-up">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
             </div>
             <div class="pop-route">
-              <span id="pRoute">SW19</span><span class="dur" id="pDur">44m</span>
+              <span id="pRoute">SW19 → E14</span><span class="dur" id="pDur">40m</span>
               <span class="bolt" aria-hidden="true">⚡</span><span class="pop-warn" id="pWarn"></span>
             </div>
             <div class="pop-boxes">
-              <div class="pop-box filled" id="boxHr"><b id="pHr">£35</b><span>/HR</span></div>
-              <div class="pop-box" id="boxMi"><b id="pMi">£1.23</b><span>/MI</span></div>
-              <div class="pop-box pickup"><b id="pPickup">10 min</b><span id="pPickupMi">3.6 mi PICKUP</span></div>
+              <div class="pop-box filled" id="boxHr"><b id="pHr">£40</b><span>/HR</span></div>
+              <div class="pop-box" id="boxMi"><b id="pMi">£1.89</b><span>/MI</span></div>
+              <div class="pop-box pickup"><b id="pPickup">5 min</b><span id="pPickupMi">1.6 mi PICKUP</span></div>
             </div>
           </div>
           <div class="pop-slim">
-            <span class="pop-verdict" id="sVerdict">! OK 48</span>
+            <span class="pop-verdict" id="sVerdict">OK 48</span>
             <span class="s-fare" id="sFare">£20.48</span>
             <span class="s-route" id="sRoute">SW19&nbsp; 45m</span>
             <span class="s-dot" aria-hidden="true"></span>
@@ -446,7 +445,7 @@
           <h2>You&rsquo;re offline</h2>
           <p class="sub">Go online and FareSense scores every Uber &amp; Bolt offer as it lands.</p>
           <div class="offline-chips" aria-hidden="true">
-            <i class="chip green big">&#10003; GOOD</i><i class="chip amber small">! OK</i><i class="chip red big">&#10005; SKIP</i>
+            <i class="chip green big">&#10003; GOOD</i><i class="chip amber small">OK</i><i class="chip red big">&#10005; SKIP</i>
             <i class="chip purple">RESERVATION</i><i class="chip cyan">+1 STOP</i>
           </div>
         </div>
@@ -459,10 +458,10 @@
         <article class="state state-offer" id="offerCard" aria-live="polite">
           <div class="uber-card">
             <div class="uber-tags" id="uTags"></div>
-            <div class="uber-fare" id="uFare">£25.45</div>
+            <div class="uber-fare" id="uFare">£26.90</div>
             <div class="uber-chips">
               <span class="uchip">After fees</span>
-              <span class="uchip" id="uHoliday">£1.52 est. holiday entitlement included</span>
+              <span class="uchip" id="uHoliday">£1.61 est. holiday entitlement included</span>
             </div>
             <div class="uber-legs">
               <div class="leg">
@@ -471,7 +470,7 @@
                   <span class="vline"></span>
                 </div>
                 <div class="lt">
-                  <b id="uPickup">10 min • 3.6 mi</b>
+                  <b id="uPickup">5 min • 1.6 mi</b>
                   <span id="uFrom">Pickup · SW19</span>
                   <span class="rate" id="uRating">★ 4.98 &nbsp;✓ Verified</span>
                 </div>
@@ -479,7 +478,7 @@
               <div class="leg">
                 <div class="rail"><span class="ddot"><i></i></span></div>
                 <div class="lt">
-                  <b id="uTrip">34 mins • 17.1 mi</b>
+                  <b id="uTrip">35 mins • 12.6 mi</b>
                   <span id="uTo">Dropoff · E14</span>
                 </div>
               </div>
@@ -575,12 +574,12 @@
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G='var(--green)',A='var(--amber)',R='var(--red)',P='var(--purple)',C='var(--cyan)';
   var offers=[
-    {slim:false,level:'good',verdict:'✓ GOOD 88',bg:G,fg:'#000',fare:'£25.45',dist:'20.7 mi',dur:'44m',warn:'',
-     hr:'£35',hrBg:G,mi:'£1.23',miColor:G,pickup:'10 min',pickupMi:'3.6 mi PICKUP',
-     uPickup:'10 min • 3.6 mi',uTrip:'34 mins • 17.1 mi',
-     rating:'★ 4.98 &nbsp;✓ Verified',holiday:'£1.52 est. holiday entitlement included',tags:'',
-     why:'<b>Take it.</b> £35/hr clears your GOOD line and the pop-up says so before you finish reading the Uber card.'},
-    {slim:false,level:'ok',verdict:'! OK 52',bg:A,fg:'#000',fare:'£18.97',dist:'19.6 mi',dur:'38m',warn:'',
+    {slim:false,level:'good',verdict:'✓ GOOD 91',bg:G,fg:'#000',fare:'£26.90',dist:'14.2 mi',dur:'40m',warn:'',
+     hr:'£40',hrBg:G,mi:'£1.89',miColor:G,pickup:'5 min',pickupMi:'1.6 mi PICKUP',
+     uPickup:'5 min • 1.6 mi',uTrip:'35 mins • 12.6 mi',
+     rating:'★ 4.98 &nbsp;✓ Verified',holiday:'£1.61 est. holiday entitlement included',tags:'',
+     why:'<b>Take it.</b> Short trip, strong money: £40/hr and £1.89/mi over just 14.2 miles, full postcode route on the pop-up.'},
+    {slim:false,level:'ok',verdict:'OK 52',bg:A,fg:'#000',fare:'£18.97',dist:'19.6 mi',dur:'38m',warn:'',
      hr:'£30',hrBg:G,mi:'£0.97',miColor:A,pickup:'21 min',pickupMi:'10.4 mi PICKUP',
      uPickup:'21 min • 10.4 mi',uTrip:'17 mins • 9.2 mi',
      rating:'★ 4.76 &nbsp;✓ Verified',holiday:'£0.88 est. holiday entitlement included',tags:'',
@@ -589,8 +588,8 @@
      hr:'£15',hrBg:R,mi:'£1.01',miColor:R,pickup:'12 min',pickupMi:'4.1 mi PICKUP',
      uPickup:'12 min • 4.1 mi',uTrip:'22 mins • 4.3 mi',
      rating:'★ 4.52',holiday:'£0.41 est. holiday entitlement included',tags:'',
-     why:'<b>Don’t take it.</b> Below your floor on both rates, long pickup, low-rated rider — red card, fare crossed out.'},
-    {slim:true,level:'reserve',verdict:'! OK 48',bg:A,fg:'#000',border:P,fare:'£20.48',dur:'45m',
+     why:'<b>Don’t take it.</b> Below your floor on both rates, long pickup, low-rated rider — red card says it all.'},
+    {slim:true,level:'reserve',verdict:'OK 48',bg:A,fg:'#000',border:P,fare:'£20.48',dur:'45m',
      hr:'£27/h',hrColor:A,mi:'£1.14/m',tag:'',
      uPickup:'11 min • 3.9 mi',uTrip:'34 mins • 14.1 mi',
      rating:'★ 5.00 &nbsp;✓ Verified',holiday:'',tags:'reserve',
@@ -604,37 +603,37 @@
   /* Postcode routes per demo area — one route per offer above, same order */
   var REGIONS={
     london:{label:'London',routes:[
-      {from:'SW19',to:'E14',route:'SW19'},
+      {from:'SW19',to:'E14',route:'SW19 → E14'},
       {from:'E14',to:'NW10',route:'E14 → NW10'},
       {from:'SE5',to:'E8',route:'SE5 → E8'},
       {from:'SW19',to:'WC2',route:'SW19'},
       {from:'SE1',to:'SW4',route:'SW4'}]},
     manchester:{label:'Manchester',routes:[
-      {from:'M20',to:'M1',route:'M20'},
+      {from:'M20',to:'M1',route:'M20 → M1'},
       {from:'M32',to:'M8',route:'M32 → M8'},
       {from:'M14',to:'M4',route:'M14 → M4'},
       {from:'M20',to:'M2',route:'M20'},
       {from:'M1',to:'M14',route:'M14'}]},
     birmingham:{label:'Birmingham',routes:[
-      {from:'B29',to:'B1',route:'B29'},
+      {from:'B29',to:'B1',route:'B29 → B1'},
       {from:'B73',to:'B26',route:'B73 → B26'},
       {from:'B12',to:'B23',route:'B12 → B23'},
       {from:'B29',to:'B3',route:'B29'},
       {from:'B1',to:'B15',route:'B15'}]},
     leeds:{label:'Leeds',routes:[
-      {from:'LS17',to:'LS1',route:'LS17'},
+      {from:'LS17',to:'LS1',route:'LS17 → LS1'},
       {from:'LS11',to:'LS8',route:'LS11 → LS8'},
       {from:'LS6',to:'LS9',route:'LS6 → LS9'},
       {from:'LS17',to:'LS2',route:'LS17'},
       {from:'LS1',to:'LS6',route:'LS6'}]},
     glasgow:{label:'Glasgow',routes:[
-      {from:'G61',to:'G1',route:'G61'},
+      {from:'G61',to:'G1',route:'G61 → G1'},
       {from:'G51',to:'G33',route:'G51 → G33'},
       {from:'G41',to:'G31',route:'G41 → G31'},
       {from:'G61',to:'G2',route:'G61'},
       {from:'G1',to:'G12',route:'G12'}]},
     edinburgh:{label:'Edinburgh',routes:[
-      {from:'EH10',to:'EH1',route:'EH10'},
+      {from:'EH10',to:'EH1',route:'EH10 → EH1'},
       {from:'EH6',to:'EH11',route:'EH6 → EH11'},
       {from:'EH7',to:'EH16',route:'EH7 → EH16'},
       {from:'EH10',to:'EH3',route:'EH10'},
