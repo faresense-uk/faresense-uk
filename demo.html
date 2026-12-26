@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>FareSense UK — How it works</title>
+<title>FareSense UK — Live demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,10 +25,9 @@
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.25rem}
   button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
   .stage{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:440px minmax(0,1fr);
-    grid-template-areas:"phone intro" "phone tutorial" "phone meanings";
+    grid-template-areas:"phone intro" "phone meanings";
     column-gap:64px;row-gap:8px;align-items:start;padding:48px 40px 56px;min-height:100dvh;}
   .intro{grid-area:intro}
-  .tutorial{grid-area:tutorial}
   .meanings-wrap{grid-area:meanings}
   .notes h1{font-size:clamp(40px,4.6vw,60px);line-height:1.08;margin:0 0 18px;letter-spacing:-.03em;font-weight:800}
   .notes h1 .g{color:var(--green)}
@@ -274,17 +273,8 @@
     font-size:16px;font-weight:700;letter-spacing:-.01em}
   .cta-btn:active{background:var(--green-deep)}
   .cta-note{color:var(--gray-2);font-size:14px;line-height:1.5}
-  .tutorial h2,.meanings-wrap h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:26px 0 6px}
-  .tutorial .sub{color:var(--gray);font-size:15px;line-height:1.55;margin:0 0 14px}
-  .steps{list-style:none;margin:0;padding:0}
-  .steps li{margin:0 0 8px}
-  .step-btn{width:100%;display:grid;grid-template-columns:36px 1fr;gap:14px;text-align:left;
-    padding:15px 16px;border:1px solid transparent;border-radius:14px;align-items:start}
-  .step-btn .no{font-weight:700;font-size:14px;color:var(--green);padding-top:3px}
-  .step-btn b{display:block;font-size:16.5px;font-weight:600;margin-bottom:3px;letter-spacing:-.01em}
-  .step-btn span{color:var(--gray);line-height:1.55;font-size:15px}
-  .step-btn:hover{background:var(--panel)}
-  .step-btn.active{background:var(--panel);border-color:var(--line)}
+  .meanings-wrap h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:26px 0 6px}
+  .meanings-wrap .sub{color:var(--gray);font-size:15px;line-height:1.55;margin:0 0 14px}
   .meanings{list-style:none;margin:12px 0 0;padding:0}
   .meanings li{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;
     padding:11px 2px;border-top:1px solid var(--line)}
@@ -296,7 +286,7 @@
   .phone-wrap{grid-area:phone;position:sticky;top:32px}
 
   @media (max-width:900px){
-    .stage{grid-template-columns:1fr;grid-template-areas:"phone" "intro" "tutorial" "meanings";
+    .stage{grid-template-columns:1fr;grid-template-areas:"phone" "intro" "meanings";
       row-gap:28px;padding:16px 14px 44px;min-height:0}
     .phone-wrap{position:static}
     .phone{height:min(844px,calc(100dvh - 30px));min-height:680px;border-radius:40px}
@@ -324,37 +314,16 @@
     </div>
   </section>
 
-  <section class="notes tutorial" aria-label="How FareSense works">
-    <h2>How it works</h2>
-    <p class="sub">Four steps, playing automatically on the phone. Tap any step to jump there.</p>
-    <ol class="steps">
-      <li><button class="step-btn active" type="button" data-step="1">
-        <span class="no">01</span>
-        <span><b>Go online</b><span>Open FareSense and go online &mdash; in this live demo it goes online by itself after 1 second. It watches Uber and Bolt in the background while you drive &mdash; no driver login needed, everything stays on your phone.</span></span>
-      </button></li>
-      <li><button class="step-btn" type="button" data-step="2">
-        <span class="no">02</span>
-        <span><b>Read the pop-up</b><span>When an offer lands, the FareSense pop-up snaps over the offer card: verdict and score, fare and distance, postcode route, then &pound;/HR, &pound;/MI and PICKUP in three boxes.</span></span>
-      </button></li>
-      <li><button class="step-btn" type="button" data-step="3">
-        <span class="no">03</span>
-        <span><b>Decide in seconds</b><span>GOOD shouts green &mdash; take it. OK stays quiet amber &mdash; your call. SKIP shouts red &mdash; don&rsquo;t take it. Colour, size and card tint all change, so one glance is enough. Reservations and extra stops get their own slim bars, each shown in turn.</span></span>
-      </button></li>
-      <li><button class="step-btn" type="button" data-step="4">
-        <span class="no">04</span>
-        <span><b>Set your target rates</b><span>Choose your GOOD line and OK floor for &pound;/mi and &pound;/hr, and block green below your minimum &pound;/mi. Every offer is scored against your numbers, not someone else&rsquo;s.</span></span>
-      </button></li>
-    </ol>
-  </section>
 
   <section class="notes meanings-wrap" aria-label="What each verdict means">
     <h2>Five verdicts, one glance</h2>
+    <p class="sub">Every offer gets a 0&ndash;100 score. &pound;/mi and &pound;/hr carry most of it, measured against the GOOD target and OK floor you set yourself &mdash; then pickup time and postcode area adjust it, and reservations, extra stops and low-rated riders knock points off.</p>
     <ul class="meanings">
-      <li><i class="chip green big">GOOD</i><p><b>Take it.</b> Big green pill, green-tinted card. Scores well overall against your targets &mdash; rate, time and pickup together.</p></li>
-      <li><i class="chip amber small">OK</i><p><b>Your call.</b> Small amber pill, quiet card. Workable, but something drags it down &mdash; rate, distance or pickup.</p></li>
-      <li><i class="chip red big">SKIP</i><p><b>Don&rsquo;t take it.</b> Big red pill, red-tinted card. Below your floor; warnings flag long pickups and low-rated riders too.</p></li>
-      <li><i class="chip purple">RESERVATION</i><p><b>Booked ahead.</b> Purple slim bar &mdash; judge the rate with a clear head.</p></li>
-      <li><i class="chip cyan">+1 STOP</i><p><b>Extra stop.</b> Cyan slim bar warns you before you tap Confirm.</p></li>
+      <li><i class="chip green big">GOOD</i><p><b>80+ &mdash; take it.</b> Beats your target on &pound;/mi and &pound;/hr with a pickup worth doing: this is the money you went online for.</p></li>
+      <li><i class="chip amber small">OK</i><p><b>50&ndash;79 &mdash; your call.</b> Clears your floor but misses your target, so it pays the bills without making the shift.</p></li>
+      <li><i class="chip red big">SKIP</i><p><b>Under 50 &mdash; don&rsquo;t take it.</b> Below your floor once the pickup and deductions land; someone else can lose money on it.</p></li>
+      <li><i class="chip purple">RESERVATION</i><p><b>Booked ahead, scored the same.</b> The score already docks points for the wait, so judge it on the number, not the fare.</p></li>
+      <li><i class="chip cyan">+1 STOP</i><p><b>Extra stop, points already off.</b> The detour is priced into the score before you tap Confirm &mdash; no surprises mid-trip.</p></li>
     </ul>
     <p class="works">Works with Uber, Uber Eats, Bolt, Deliveroo and Just Eat. Scoring runs on-device &mdash; no driver login, your offers never leave your phone.</p>
   </section>
@@ -420,7 +389,7 @@
             </div>
           </div>
           <div class="pop-slim">
-            <span class="pop-verdict" id="sVerdict">OK 48</span>
+            <span class="pop-verdict" id="sVerdict">OK 66</span>
             <span class="s-fare" id="sFare">£20.48</span>
             <span class="s-route" id="sRoute">SW19&nbsp; 45m</span>
             <span class="s-dot" aria-hidden="true"></span>
@@ -596,7 +565,7 @@
      uPickup:'12 min • 4.1 mi',uTrip:'22 mins • 4.3 mi',
      rating:'★ 4.52',holiday:'£0.41 est. holiday entitlement included',tags:'',
      why:'<b>Don’t take it.</b> Below your floor on both rates, long pickup, low-rated rider — red card says it all.'},
-    {slim:true,level:'reserve',verdict:'OK 48',bg:A,fg:'#000',border:P,fare:'£20.48',dur:'45m',
+    {slim:true,level:'reserve',verdict:'OK 66',bg:A,fg:'#000',border:P,fare:'£20.48',dur:'45m',
      hr:'£27/h',hrColor:A,mi:'£1.14/m',tag:'',
      uPickup:'11 min • 3.9 mi',uTrip:'34 mins • 14.1 mi',
      rating:'★ 5.00 &nbsp;✓ Verified',holiday:'',tags:'reserve',
@@ -820,13 +789,6 @@
   regionBtns.forEach(function(b){
     b.addEventListener('click',function(){setRegion(b.getAttribute('data-region'));});});
 
-  /* Tutorial steps drive the phone, same demo for app tutorial and website */
-  var stepBtns=Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
-  var verdictCycle=1;
-  function markStep(n){
-    stepBtns.forEach(function(b){
-      b.classList.toggle('active',b.getAttribute('data-step')===String(n));});
-  }
   function showSpecific(i){
     clearTimeout(scanTimer);stopCountdown();closeSheets();
     live=true;phone.classList.add('live');
@@ -834,29 +796,10 @@
     statusText.textContent='Online';
     idx=i;showOffer();
   }
-  function goToStep(n){
-    markStep(n);
-    if(n===1){sceneIdx=0;sceneDots.forEach(function(d,k){d.classList.toggle('on',k===0);});
-      closeSheets();if(live)setLive(false);}
-    else if(n===2){verdictCycle=1;showSpecific(0);}
-    else if(n===3){showSpecific(verdictCycle%offers.length);verdictCycle++;}
-    else if(n===4){sceneIdx=6;sceneDots.forEach(function(d,k){d.classList.toggle('on',k===6);});
-      openSheet('targets');}
-  }
-  stepBtns.forEach(function(b){
-    b.addEventListener('click',function(){
-      goToStep(parseInt(b.getAttribute('data-step'),10));
-      if(window.innerWidth<=900){
-        document.querySelector('.phone-wrap').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});}
-    });});
   document.getElementById('tryDemoBtn').addEventListener('click',function(){
     startAutoplay(0);
     document.querySelector('.phone-wrap').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
   });
-  goBtn.addEventListener('click',function(){markStep(live?2:1);});
-  nextBtn.addEventListener('click',function(){markStep(3);});
-  document.getElementById('targetsBtn').addEventListener('click',function(){markStep(4);});
-  document.getElementById('historyBtn').addEventListener('click',function(){markStep(0);});
   /* Autoplay: live demo sits first and plays on its own, looping. It starts
      offline and goes online by itself after 1 second, then the first offer
      lands. Offer screens advance via the 4s auto-confirm above; the
@@ -868,11 +811,11 @@
   var sceneDots=Array.prototype.slice.call(document.querySelectorAll('.scene-dots i'));
   var scenes=[
     function(){
-      markStep(1);closeSheets();if(live)setLive(false);
+      closeSheets();if(live)setLive(false);
       clearTimeout(goOnlineTimer);
       goOnlineTimer=setTimeout(function(){
         if(!autoPlaying)return;
-        markStep(2);
+        
         live=true;phone.classList.add('live');
         goBtn.setAttribute('aria-pressed','true');goBtn.textContent='Go offline';
         statusText.textContent='Online';
@@ -880,12 +823,12 @@
         idx=0;clearTimeout(scanTimer);scanTimer=setTimeout(showOffer,700);
       },GO_ONLINE_MS);
     },
-    function(){markStep(2);showSpecific(0);},
-    function(){markStep(3);showSpecific(1);},
-    function(){markStep(3);showSpecific(2);},
-    function(){markStep(3);showSpecific(3);},
-    function(){markStep(3);showSpecific(4);},
-    function(){markStep(4);openSheet('targets');}
+    function(){showSpecific(0);},
+    function(){showSpecific(1);},
+    function(){showSpecific(2);},
+    function(){showSpecific(3);},
+    function(){showSpecific(4);},
+    function(){openSheet('targets');}
   ];
   function setAriaLive(mode){
     ['popup','offerCard'].forEach(function(id){
