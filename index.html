@@ -305,99 +305,9 @@
         </div>
       </div>
 
-      <!-- Realistic Phone Frame with Live Interactive HUD + UK Uber Card -->
-      <div class="phone-frame">
-        <div class="phone-status">
-          <span>10:02</span>
-          <span id="demoAutoBadge" style="color:#4ade80;font-weight:700;">● Auto-Demo · Tap to test</span>
-          <span>5G · 84%</span>
-        </div>
-        <div class="hud-tabs" style="flex-wrap:wrap;">
-          <button class="hud-tab active" onclick="setDemo('good', this, true)">🟢 Good</button>
-          <button class="hud-tab" onclick="setDemo('normal', this, true)">🟡 OK</button>
-          <button class="hud-tab" onclick="setDemo('skip', this, true)">🔴 Skip</button>
-          <button class="hud-tab" onclick="setDemo('res', this, true)">🟣 Res</button>
-          <button class="hud-tab" onclick="setDemo('stop', this, true)">🔵 +1 Stop</button>
-        </div>
+      <!-- Live demo (autoplays, goes online after 1 second) -->
+      <iframe src="/demo.html" title="FareSense UK live demo" loading="eager" style="width:100%;height:780px;border:1px solid rgba(148,163,184,0.25);border-radius:24px;background:#050807;"></iframe>
 
-        <div style="display:flex;gap:6px;margin-bottom:10px;background:rgba(15,23,42,0.75);padding:4px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);">
-          <button id="btnModeFull" onclick="setDemoMode('full', true)" style="flex:1;padding:6px 8px;border:none;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer;background:#38bdf8;color:#0f172a;transition:all .15s;">📋 Full 3-Row Card</button>
-          <button id="btnModeSlim" onclick="setDemoMode('slim', true)" style="flex:1;padding:6px 8px;border:none;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer;background:transparent;color:#94a3b8;transition:all .15s;">⚡ Compact Slim Pill</button>
-        </div>
-
-        <div class="map-backdrop">
-          <!-- FareSense Floating Overlay (Full 3-Row Card — £/HR highlighted LEFT matching real app!) -->
-          <div id="demoOverlayCard" class="overlay-card" style="border:2.5px solid #22c55e;box-shadow:0 0 20px #22c55e44;">
-            <div id="demoBar" class="status-bar"></div>
-            <div class="overlay-body">
-              <div class="ov-row">
-                <span id="demoBadge" class="badge" style="background:#22c55e;">GOOD 96</span>
-                <span id="demoFare" class="fare-txt">£28.40</span>
-                <span id="demoDist" class="dist-txt">11.2 mi</span>
-              </div>
-              <div class="ov-row">
-                <span id="demoZone" class="zone-txt"><span style="color:#22c55e;">SW1</span> → <span style="color:#22c55e;">E14</span></span>
-                <span id="demoTime" style="font-size:14.5px;font-weight:800;">29m ⚡ <span style="color:#fbbf24;">+3m</span></span>
-              </div>
-              <div class="ov-row">
-                <div id="demoHrBox" class="metric-box glow">
-                  <div id="demoHr" class="val">£59</div>
-                  <div class="lbl">/HR</div>
-                </div>
-                <div class="metric-box">
-                  <div id="demoMi" class="val" style="color:#22c55e;">£2.54</div>
-                  <div class="lbl">/MI</div>
-                </div>
-                <div class="metric-box">
-                  <div id="demoPickup" class="val" style="font-size:13px;">3 min</div>
-                  <div id="demoPickupMi" class="lbl">0.6 mi · PICKUP</div>
-                </div>
-              </div>
-              <div id="demoTags" class="ov-row" style="margin-top:7px;"></div>
-            </div>
-          </div>
-
-          <!-- FareSense Floating Overlay (Compact 1-Line Slim Pill Bar) -->
-          <div id="demoSlimCard" style="display:none;align-items:center;justify-content:space-between;gap:8px;background:rgba(15,23,42,0.96);border:2.5px solid #22c55e;box-shadow:0 0 20px #22c55e44;border-radius:999px;padding:7px 14px;flex-wrap:nowrap;overflow:hidden;">
-            <span id="slimBadge" class="badge" style="background:#22c55e;font-size:11px;padding:3px 8px;white-space:nowrap;">GOOD 96</span>
-            <span id="slimFare" style="font-size:16px;font-weight:900;color:#f8fafc;white-space:nowrap;">£28.40</span>
-            <span id="slimZone" style="font-size:11.5px;font-weight:800;white-space:nowrap;"><span style="color:#22c55e;">SW1</span>→<span style="color:#22c55e;">E14</span></span>
-            <span id="slimHr" style="font-size:12.5px;font-weight:900;color:#0f172a;background:#22c55e;padding:2px 7px;border-radius:999px;white-space:nowrap;">£59/h</span>
-            <span id="slimMi" style="font-size:12px;font-weight:800;color:#cbd5e1;white-space:nowrap;">£2.54/m</span>
-          </div>
-
-          <!-- Realistic UK Uber Offer Card Underneath -->
-          <div class="uber-card">
-            <div class="uber-top">
-              <div class="uber-pills">
-                <span class="uber-pill">👤 UberX</span>
-                <span id="uberTypePill" class="uber-pill excl">Exclusive</span>
-              </div>
-              <div class="uber-x">✕</div>
-            </div>
-            <div id="uberFare" class="uber-fare">£28.40</div>
-            <div class="uber-subpill">After fees · est. holiday entitlement included</div>
-            <div class="uber-route">
-              <div class="uber-stop">
-                <div class="uber-dot"></div>
-                <div>
-                  <strong id="uberPickupMeta">3 min · 0.6 mi</strong>
-                  <div id="uberPickupAddr" style="color:#cbd5e1;">Victoria St, Westminster, SW1E 5ND</div>
-                  <div id="uberRating" style="color:#94a3b8;font-size:11px;margin-top:1px;">★ 4.94 · Verified</div>
-                </div>
-              </div>
-              <div class="uber-stop">
-                <div class="uber-dot sq"></div>
-                <div>
-                  <strong id="uberTripMeta">26 mins · 10.6 mi</strong>
-                  <div id="uberDropoffAddr" style="color:#cbd5e1;">Canada Square, Canary Wharf, E14 5AB</div>
-                </div>
-              </div>
-            </div>
-            <div id="uberAcceptBtn" class="uber-accept">Accept</div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- Stats Strip -->
@@ -408,16 +318,6 @@
       <div class="stat-box"><div class="stat-num g">7 Days</div><div class="stat-lbl">Free Trial · No Card Required</div></div>
     </div>
   </div>
-
-  <!-- Interactive How-it-works demo -->
-  <section id="try-demo" style="padding:36px 0 8px;">
-    <div class="container">
-      <span class="pill">▶ Interactive Demo · Tap Through It</span>
-      <h2>Try FareSense Yourself</h2>
-      <p class="sub">Go online, read the pop-up, decide in seconds — exactly what you see on the road.</p>
-      <iframe src="/demo.html" title="FareSense UK interactive demo" loading="lazy" style="width:100%;height:920px;border:1px solid rgba(148,163,184,0.25);border-radius:20px;background:#050807;"></iframe>
-    </div>
-  </section>
 
   <!-- Real App Screenshots Full-HD Auto-Loop Showcase -->
   <section id="live-gif" style="padding:36px 0 24px;">

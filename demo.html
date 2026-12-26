@@ -319,8 +319,8 @@
     <h1>Know if a trip is worth it &mdash; <span class="g">before you tap Confirm.</span></h1>
     <p class="lead">FareSense UK scores every Uber and Bolt offer the second it lands. One pop-up over the offer card: a clear verdict, the fare, the postcode route, and your &pound;/hr, &pound;/mi and pickup &mdash; so you decide in seconds and earn more from every shift.</p>
     <div class="cta-row">
-      <button class="cta-btn" id="tryDemoBtn" type="button">Watch the demo play</button>
-      <span class="cta-note">It plays on its own &mdash; each offer auto-confirms after 4 seconds and moves to the next screen.</span>
+      <button class="cta-btn" id="tryDemoBtn" type="button">Watch the live demo</button>
+      <span class="cta-note">It plays on its own &mdash; goes online after 1 second, then each offer auto-confirms after 4 seconds and moves to the next screen.</span>
     </div>
   </section>
 
@@ -330,7 +330,7 @@
     <ol class="steps">
       <li><button class="step-btn active" type="button" data-step="1">
         <span class="no">01</span>
-        <span><b>Go online</b><span>Open FareSense and tap Go online. It watches Uber and Bolt in the background while you drive &mdash; no driver login needed, everything stays on your phone.</span></span>
+        <span><b>Go online</b><span>Open FareSense and go online &mdash; in this live demo it goes online by itself after 1 second. It watches Uber and Bolt in the background while you drive &mdash; no driver login needed, everything stays on your phone.</span></span>
       </button></li>
       <li><button class="step-btn" type="button" data-step="2">
         <span class="no">02</span>
@@ -556,7 +556,7 @@
         <button class="done" type="button" data-close>Close</button>
       </section>
     </div>
-    <p class="caption">Demo auto-confirms after 4 seconds · <span id="captionRegion">London</span> sample offers</p>
+    <p class="caption">Live demo &mdash; goes online after 1 second, auto-confirms after 4 seconds · <span id="captionRegion">London</span> sample offers</p>
     <div class="scene-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="region-picker">
       <span class="region-label" id="regionLabel">Demo area &mdash; pick your city</span>
@@ -718,7 +718,8 @@
     document.getElementById('mapTo').textContent=o.to;
     phone.classList.remove('scanning');phone.classList.remove('has-offer');
     void popup.offsetWidth;phone.classList.add('has-offer');
-    sceneIdx=i;
+    /* Scene 0 is the offline screen; offers are scenes 1-5 */
+    sceneIdx=i+1;
     sceneDots.forEach(function(d,k){d.classList.toggle('on',k===sceneIdx);});
     judged.unshift(o);if(judged.length>12)judged.length=12;renderHistory();startCountdown();
   }
@@ -835,10 +836,12 @@
   }
   function goToStep(n){
     markStep(n);
-    if(n===1){closeSheets();if(live)setLive(false);}
+    if(n===1){sceneIdx=0;sceneDots.forEach(function(d,k){d.classList.toggle('on',k===0);});
+      closeSheets();if(live)setLive(false);}
     else if(n===2){verdictCycle=1;showSpecific(0);}
     else if(n===3){showSpecific(verdictCycle%offers.length);verdictCycle++;}
-    else if(n===4){openSheet('targets');}
+    else if(n===4){sceneIdx=6;sceneDots.forEach(function(d,k){d.classList.toggle('on',k===6);});
+      openSheet('targets');}
   }
   stepBtns.forEach(function(b){
     b.addEventListener('click',function(){
@@ -854,20 +857,35 @@
   nextBtn.addEventListener('click',function(){markStep(3);});
   document.getElementById('targetsBtn').addEventListener('click',function(){markStep(4);});
   document.getElementById('historyBtn').addEventListener('click',function(){markStep(0);});
-  /* Autoplay: demo sits first and plays on its own, looping. Offer screens
-     advance via the 4s auto-confirm above; the target-rates and offline
-     screens advance on the same 4s timer here. Any tap/focus pauses
-     autoplay so the controls stay usable; 20s idle resumes. */
-  var SCENE_MS=4000,sceneIdx=0,autoPlaying=false,autoPlayTimer=null,resumeTimer=null;
+  /* Autoplay: live demo sits first and plays on its own, looping. It starts
+     offline and goes online by itself after 1 second, then the first offer
+     lands. Offer screens advance via the 4s auto-confirm above; the
+     target-rates screen advances on the same 4s timer here, back to
+     offline, and the loop goes online again after 1 second. Any tap/focus
+     pauses autoplay so the controls stay usable; 20s idle resumes. */
+  var SCENE_MS=4000,GO_ONLINE_MS=1000,sceneIdx=0,autoPlaying=false,
+      autoPlayTimer=null,resumeTimer=null,goOnlineTimer=null;
   var sceneDots=Array.prototype.slice.call(document.querySelectorAll('.scene-dots i'));
   var scenes=[
+    function(){
+      markStep(1);closeSheets();if(live)setLive(false);
+      clearTimeout(goOnlineTimer);
+      goOnlineTimer=setTimeout(function(){
+        if(!autoPlaying)return;
+        markStep(2);
+        live=true;phone.classList.add('live');
+        goBtn.setAttribute('aria-pressed','true');goBtn.textContent='Go offline';
+        statusText.textContent='Online';
+        phone.classList.remove('has-offer');phone.classList.add('scanning');
+        idx=0;clearTimeout(scanTimer);scanTimer=setTimeout(showOffer,700);
+      },GO_ONLINE_MS);
+    },
     function(){markStep(2);showSpecific(0);},
     function(){markStep(3);showSpecific(1);},
     function(){markStep(3);showSpecific(2);},
     function(){markStep(3);showSpecific(3);},
     function(){markStep(3);showSpecific(4);},
-    function(){markStep(4);openSheet('targets');},
-    function(){markStep(1);closeSheets();if(live)setLive(false);}
+    function(){markStep(4);openSheet('targets');}
   ];
   function setAriaLive(mode){
     ['popup','offerCard'].forEach(function(id){
@@ -879,11 +897,13 @@
   }
   function playScene(i){
     sceneIdx=((i%scenes.length)+scenes.length)%scenes.length;
+    clearTimeout(goOnlineTimer);
     scenes[sceneIdx]();
     sceneDots.forEach(function(d,k){d.classList.toggle('on',k===sceneIdx);});
-    /* Offer scenes (0-4) turn via auto-confirm; only the last two
-       screens need this timer, or the page would advance twice. */
-    if(sceneIdx>=offers.length)scheduleNext();
+    /* Offline (0) turns via the 1s go-online timer and offer scenes
+       (1-5) via auto-confirm; only target rates (6) needs this timer,
+       or the page would advance twice. */
+    if(sceneIdx===6)scheduleNext();
     else clearTimeout(autoPlayTimer);
   }
   function startAutoplay(from){
@@ -893,7 +913,7 @@
   }
   function pauseAutoplay(){
     autoPlaying=false;setAriaLive('polite');
-    clearTimeout(autoPlayTimer);clearTimeout(resumeTimer);
+    clearTimeout(autoPlayTimer);clearTimeout(resumeTimer);clearTimeout(goOnlineTimer);
     resumeTimer=setTimeout(function(){startAutoplay(sceneIdx+1);},20000);
   }
   var stage=document.querySelector('.stage');
@@ -904,8 +924,9 @@
   stage.addEventListener('click',userTouched);
   stage.addEventListener('focusin',userTouched);
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden)clearTimeout(autoPlayTimer);
-    else if(autoPlaying&&sceneIdx>=offers.length)scheduleNext();
+    if(document.hidden){clearTimeout(autoPlayTimer);clearTimeout(goOnlineTimer);}
+    else if(autoPlaying&&sceneIdx===6)scheduleNext();
+    else if(autoPlaying&&sceneIdx===0)playScene(0);
   });
   startAutoplay(0);
 
