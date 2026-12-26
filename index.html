@@ -268,7 +268,7 @@
         FareSense <span>UK</span>
       </div>
       <div class="nav-links">
-        <a href="/demo.html">How it works</a>
+        <a href="#live-gif">Demo</a>
         <a href="#features">Features</a>
         <a href="#history-demo">History</a>
         <a href="#logic">Logic</a>
@@ -319,78 +319,29 @@
     </div>
   </div>
 
-  <!-- Real App Screenshots Full-HD Auto-Loop Showcase -->
+  <!-- Live demo + scoring breakdown -->
   <section id="live-gif" style="padding:36px 0 24px;">
     <div class="container">
-      <span class="pill">📱 100% Real App Screenshots · Full-HD Live Preview</span>
+      <span class="pill">▶ Live Demo · Plays By Itself</span>
       <h2>See FareSense in Action</h2>
-      <p class="sub">Real captures straight from FareSense — showing all 5 colour-coded alerts and Tap-to-Expand 0–100 Score Breakdowns:</p>
-      <style>
-        .action-grid { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 32px; align-items: center; }
-        @media (max-width: 860px) { .action-grid { grid-template-columns: 1fr; gap: 22px; } }
-        .action-tab {
-          display: flex; align-items: center; justify-content: space-between; width: 100%;
-          padding: 13px 15px; border-radius: 12px; cursor: pointer; text-align: left;
-          background: rgba(17, 24, 39, 0.85); border: 1px solid rgba(148, 163, 184, 0.22);
-          color: #f8fafc; font-weight: 800; font-size: 13.5px; transition: all .18s;
-        }
-        .action-tab:hover { border-color: #38bdf8; }
-        .action-tab.active { background: rgba(56, 189, 248, 0.14); border-color: #38bdf8; box-shadow: 0 0 18px rgba(56, 189, 248, 0.22); }
-        .hd-stage {
-          position: relative; width: 100%; aspect-ratio: 702 / 1024;
-          border-radius: 22px; overflow: hidden; background: #0a101e;
-          border: 2.5px solid #22c55e;
-          box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 34px rgba(34,197,94,0.22);
-          transition: border-color .35s ease, box-shadow .35s ease;
-        }
-        .hd-slide {
-          position: absolute; inset: 0; width: 100%; height: 100%;
-          object-fit: cover; object-position: top center;
-          opacity: 0; transition: opacity .4s ease; pointer-events: none;
-        }
-        .hd-slide.visible { opacity: 1; }
-      </style>
-      <div class="action-grid">
-        <!-- Left: Full-HD Native Crossfade Phone Showcase (Zero GIF Compression!) -->
-        <div style="width:100%; max-width:380px; margin:0 auto;">
-          <div id="actionStage" class="hd-stage">
-            <img id="hdSlide_good" class="hd-slide visible" src="images/screen_good.jpg?v=2" alt="GOOD 100 Real App Screenshot" />
-            <img id="hdSlide_ok"   class="hd-slide" src="images/screen_ok.jpg?v=2"   alt="OK 55 Real App Screenshot" />
-            <img id="hdSlide_skip" class="hd-slide" src="images/screen_skip.jpg?v=2" alt="SKIP 18 Real App Screenshot" />
-            <img id="hdSlide_res"  class="hd-slide" src="images/screen_res.jpg?v=2"  alt="Reservation OK 76 Real App Screenshot" />
-            <img id="hdSlide_stop" class="hd-slide" src="images/screen_stop.jpg?v=2" alt="+1 Stop GOOD 81 Real App Screenshot" />
-          </div>
-          <div id="actionMainCaption" style="text-align:center; font-size:12.5px; color:#cbd5e1; font-weight:700; margin-top:10px;">
-            🟢 1 / 5 · GOOD 100 · £28.40 · £59/hr · Full-HD Auto-Loop
-          </div>
+      <p class="sub">Not screenshots — the real thing, running live. It goes online by itself and scores every offer in front of you:</p>
+      <iframe src="/demo.html" title="FareSense UK live demo" loading="lazy" style="width:100%;height:860px;border:1px solid rgba(148,163,184,0.25);border-radius:24px;background:#050807;"></iframe>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px;">
+        <div style="background:rgba(17,24,39,0.85);border:1px solid rgba(148,163,184,0.22);border-radius:16px;padding:18px;">
+          <div style="font-weight:800;font-size:17px;">£/mi + £/hr base <span style="color:#4ade80;float:right;">up to +60</span></div>
+          <p style="color:#94a3b8;margin:8px 0 0;">Scored against <strong style="color:#f8fafc;">your</strong> GOOD target and OK floor — not someone else's numbers.</p>
         </div>
-
-        <!-- Right: Clean 6-Button Interactive Mode Selector -->
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <button id="actionBtnLoop" class="action-tab active" onclick="setActionScreen('loop', this)">
-            <span>▶ Auto-Loop (All 5 HD Screens)</span>
-            <span id="actionLoopTag" style="font-size:11px; color:#4ade80;">● PLAYING</span>
-          </button>
-          <button id="actionBtn_good" class="action-tab" onclick="setActionScreen('good', this)">
-            <span>🟢 GOOD 100 · £28.40 (SW1 → E14)</span>
-            <span style="font-size:11px; color:#4ade80;">£59/hr · £2.54/mi</span>
-          </button>
-          <button id="actionBtn_ok" class="action-tab" onclick="setActionScreen('ok', this)">
-            <span>🟡 OK 55 · £10.40 (N1 → W2)</span>
-            <span style="font-size:11px; color:#fbbf24;">£23/hr · £1.37/mi</span>
-          </button>
-          <button id="actionBtn_skip" class="action-tab" onclick="setActionScreen('skip', this)">
-            <span>🔴 SKIP 18 · £8.50 (Low Pay + ★ 4.52)</span>
-            <span style="font-size:11px; color:#f87171;">£15/hr · £1.01/mi</span>
-          </button>
-          <button id="actionBtn_res" class="action-tab" onclick="setActionScreen('res', this)">
-            <span>🟣 RESERVATION · OK 76 (£22.00)</span>
-            <span style="font-size:11px; color:#c084fc;">Purple Border (-15)</span>
-          </button>
-          <button id="actionBtn_stop" class="action-tab" onclick="setActionScreen('stop', this)">
-            <span>🔵 +1 STOP · GOOD 81 (£16.40)</span>
-            <span style="font-size:11px; color:#22d3ee;">Cyan Border (-12)</span>
-          </button>
+        <div style="background:rgba(17,24,39,0.85);border:1px solid rgba(148,163,184,0.22);border-radius:16px;padding:18px;">
+          <div style="font-weight:800;font-size:17px;">Pickup &amp; postcode zone <span style="color:#4ade80;float:right;">± points</span></div>
+          <p style="color:#94a3b8;margin:8px 0 0;">Short pickup and a good drop-off area push the score up. Long deadhead into a dead zone pulls it down.</p>
+        </div>
+        <div style="background:rgba(17,24,39,0.85);border:1px solid rgba(148,163,184,0.22);border-radius:16px;padding:18px;">
+          <div style="font-weight:800;font-size:17px;">Risk penalties <span style="color:#f87171;float:right;">−15 / −12</span></div>
+          <p style="color:#94a3b8;margin:8px 0 0;">Reservation −15, +1 Stop −12, low-rated rider −12 — flagged in purple and cyan before you tap Confirm.</p>
+        </div>
+        <div style="background:rgba(17,24,39,0.85);border:1px solid rgba(148,163,184,0.22);border-radius:16px;padding:18px;">
+          <div style="font-weight:800;font-size:17px;">One glance verdict</div>
+          <p style="color:#94a3b8;margin:8px 0 0;"><strong style="color:#4ade80;">80+ GOOD</strong> take it · <strong style="color:#fbbf24;">50–79 OK</strong> your call · <strong style="color:#f87171;">under 50 SKIP</strong> bin it.</p>
         </div>
       </div>
     </div>
