@@ -1,7 +1,7 @@
 {
-  "versionCode": 105,
-  "versionName": "5.2.51-dev",
+  "versionCode": 106,
+  "versionName": "5.2.52-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Fixed Auto-Decline RED in Developer Edition (enabled in devRelease + OCR cards on Android 14+ with dispatchGesture tap on top-right X)\n• Instant HUD auto-hide when offer card disappears\n• 14-day Alpha free trial, +/-10 zone cap, >40mi + outside city empty return",
-  "releaseNotes": "• Fixed Auto-Decline RED in Developer Edition (enabled in devRelease + OCR cards on Android 14+ with dispatchGesture tap on top-right X)\n• Instant HUD auto-hide when offer card disappears\n• 14-day Alpha free trial, +/-10 zone cap, >40mi + outside city empty return"
+  "notes": "• Removed High fare -5 penalty (fare < £7) and short-trip -5 penalty completely\n• Fixed £6.05 BS11 (£52/hr, £2.63/mi) to score >=80 GOOD\n• Developer Edition: Auto-Decline RED enabled + Android 14+ gesture tap fallback\n• Instant HUD auto-hide when offer card disappears",
+  "releaseNotes": "• Removed High fare -5 penalty (fare < £7) and short-trip -5 penalty completely\n• Fixed £6.05 BS11 (£52/hr, £2.63/mi) to score >=80 GOOD\n• Developer Edition: Auto-Decline RED enabled + Android 14+ gesture tap fallback\n• Instant HUD auto-hide when offer card disappears"
 }
