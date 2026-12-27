@@ -1,6 +1,6 @@
 {
-  "versionCode": 107,
-  "versionName": "5.2.53-dev",
+  "versionCode": 108,
+  "versionName": "5.2.54-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
   "notes": "• Removed artificial 80-point floor: GOOD (>=80) now requires genuine total score >=80 including pickup, zone & traffic\n• Removed High fare -5 and short-trip -5 penalties\n• Developer Edition: Auto-Decline RED enabled + Android 14+ gesture tap fallback\n• Instant HUD auto-hide when offer card disappears",
   "releaseNotes": "• Removed artificial 80-point floor: GOOD (>=80) now requires genuine total score >=80 including pickup, zone & traffic\n• Removed High fare -5 and short-trip -5 penalties\n• Developer Edition: Auto-Decline RED enabled + Android 14+ gesture tap fallback\n• Instant HUD auto-hide when offer card disappears"
