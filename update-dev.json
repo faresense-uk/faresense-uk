@@ -1,0 +1,7 @@
+{
+  "versionCode": 104,
+  "versionName": "5.2.50-dev",
+  "apkUrl": "https://faresense.uk/faresense-dev.apk",
+  "notes": "• Developer Edition: Auto-Decline RED (auto-cancel) enabled\n• Instant HUD auto-hide when offer card disappears (450ms / 1 miss)\n• Settings licence dispatch zone reminder for Empty-Return Round-Trip\n• 14-day Alpha free trial, +/-10 zone cap, >40mi + outside city empty return",
+  "releaseNotes": "• Developer Edition: Auto-Decline RED (auto-cancel) enabled\n• Instant HUD auto-hide when offer card disappears (450ms / 1 miss)\n• Settings licence dispatch zone reminder for Empty-Return Round-Trip\n• 14-day Alpha free trial, +/-10 zone cap, >40mi + outside city empty return"
+}
