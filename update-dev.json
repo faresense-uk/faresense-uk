@@ -1,7 +1,7 @@
 {
-  "versionCode": 109,
-  "versionName": "5.2.55-dev",
+  "versionCode": 110,
+  "versionName": "5.2.56-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• New obsidian-glass UI across Home screen and floating HUD pop-up\n• Verdict-tinted HUD glass cards, glowing outlined score badge & metric tiles\n• Sleeker obsidian-emerald luminous START SHIFT hero button\n• Glowing outlined demo chips, segmented floor bar & floating glass bottom dock\n• Developer Edition: Auto-Decline RED enabled + instant HUD hide on card dismiss",
-  "releaseNotes": "• New obsidian-glass UI across Home screen and floating HUD pop-up\n• Verdict-tinted HUD glass cards, glowing outlined score badge & metric tiles\n• Sleeker obsidian-emerald luminous START SHIFT hero button\n• Glowing outlined demo chips, segmented floor bar & floating glass bottom dock\n• Developer Edition: Auto-Decline RED enabled + instant HUD hide on card dismiss"
+  "notes": "• Android 15 (SDK 35+) Edge-to-Edge fix: enableEdgeToEdge() + systemBars/cutout insets, removed deprecated statusBarColor/navigationBarColor\n• Empty-return now strictly respects driver licence dispatch zone + London metro exemption, and NEVER penalises delivery apps or multi-stop routes\n• Genuine >=80 GOOD scoring, no short-trip or High fare -5 penalties, postcode zone capped +/-10\n• Obsidian-glass UI across Home, HUD pop-up & START SHIFT hero button\n• Developer Edition: Auto-Decline RED enabled + instant HUD auto-hide",
+  "releaseNotes": "• Android 15 (SDK 35+) Edge-to-Edge fix: enableEdgeToEdge() + systemBars/cutout insets, removed deprecated statusBarColor/navigationBarColor\n• Empty-return now strictly respects driver licence dispatch zone + London metro exemption, and NEVER penalises delivery apps or multi-stop routes\n• Genuine >=80 GOOD scoring, no short-trip or High fare -5 penalties, postcode zone capped +/-10\n• Obsidian-glass UI across Home, HUD pop-up & START SHIFT hero button\n• Developer Edition: Auto-Decline RED enabled + instant HUD auto-hide"
 }
