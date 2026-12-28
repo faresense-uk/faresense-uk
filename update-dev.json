@@ -1,7 +1,7 @@
 {
-  "versionCode": 110,
-  "versionName": "5.2.56-dev",
+  "versionCode": 111,
+  "versionName": "5.2.57-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Android 15 (SDK 35+) Edge-to-Edge fix: enableEdgeToEdge() + systemBars/cutout insets, removed deprecated statusBarColor/navigationBarColor\n• Empty-return now strictly respects driver licence dispatch zone + London metro exemption, and NEVER penalises delivery apps or multi-stop routes\n• Genuine >=80 GOOD scoring, no short-trip or High fare -5 penalties, postcode zone capped +/-10\n• Obsidian-glass UI across Home, HUD pop-up & START SHIFT hero button\n• Developer Edition: Auto-Decline RED enabled + instant HUD auto-hide",
-  "releaseNotes": "• Android 15 (SDK 35+) Edge-to-Edge fix: enableEdgeToEdge() + systemBars/cutout insets, removed deprecated statusBarColor/navigationBarColor\n• Empty-return now strictly respects driver licence dispatch zone + London metro exemption, and NEVER penalises delivery apps or multi-stop routes\n• Genuine >=80 GOOD scoring, no short-trip or High fare -5 penalties, postcode zone capped +/-10\n• Obsidian-glass UI across Home, HUD pop-up & START SHIFT hero button\n• Developer Edition: Auto-Decline RED enabled + instant HUD auto-hide"
+  "notes": "• Strict Rate-Card-Only OCR filter: stops false reads from Google Maps routes/navigation, Facebook feeds/Marketplace/Events & cookie banners\n• Still reads genuine shared rate-card screenshots on Facebook/WhatsApp/Gallery & floating offer cards over Google Maps\n• Added bottom-CTA spatial clipping so background app footer controls never pollute offer cards\n• Includes Android 15 edge-to-edge fix, licence-zone Empty-Return & obsidian-glass UI",
+  "releaseNotes": "• Strict Rate-Card-Only OCR filter: stops false reads from Google Maps routes/navigation, Facebook feeds/Marketplace/Events & cookie banners\n• Still reads genuine shared rate-card screenshots on Facebook/WhatsApp/Gallery & floating offer cards over Google Maps\n• Added bottom-CTA spatial clipping so background app footer controls never pollute offer cards\n• Includes Android 15 edge-to-edge fix, licence-zone Empty-Return & obsidian-glass UI"
 }
