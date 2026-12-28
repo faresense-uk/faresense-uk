@@ -1,7 +1,7 @@
 {
-  "versionCode": 108,
-  "versionName": "5.2.54-dev",
+  "versionCode": 109,
+  "versionName": "5.2.55-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Removed artificial 80-point floor: GOOD (>=80) now requires genuine total score >=80 including pickup, zone & traffic\n• Removed High fare -5 and short-trip -5 penalties\n• Developer Edition: Auto-Decline RED enabled + Android 14+ gesture tap fallback\n• Instant HUD auto-hide when offer card disappears",
-  "releaseNotes": "• Removed artificial 80-point floor: GOOD (>=80) now requires genuine total score >=80 including pickup, zone & traffic\n• Removed High fare -5 and short-trip -5 penalties\n• Developer Edition: Auto-Decline RED enabled + Android 14+ gesture tap fallback\n• Instant HUD auto-hide when offer card disappears"
+  "notes": "• New obsidian-glass UI across Home screen and floating HUD pop-up\n• Verdict-tinted HUD glass cards, glowing outlined score badge & metric tiles\n• Sleeker obsidian-emerald luminous START SHIFT hero button\n• Glowing outlined demo chips, segmented floor bar & floating glass bottom dock\n• Developer Edition: Auto-Decline RED enabled + instant HUD hide on card dismiss",
+  "releaseNotes": "• New obsidian-glass UI across Home screen and floating HUD pop-up\n• Verdict-tinted HUD glass cards, glowing outlined score badge & metric tiles\n• Sleeker obsidian-emerald luminous START SHIFT hero button\n• Glowing outlined demo chips, segmented floor bar & floating glass bottom dock\n• Developer Edition: Auto-Decline RED enabled + instant HUD hide on card dismiss"
 }
