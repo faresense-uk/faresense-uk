@@ -1,7 +1,7 @@
 {
-  "versionCode": 119,
-  "versionName": "5.2.65-dev",
+  "versionCode": 120,
+  "versionName": "5.2.66-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Home order updated (Issue #7): 1. Demo HUD card (GOOD 100 preview + Good/OK/Skip/Res/+1Stop) at top -> 2. Target Rates (£/mi & £/hr +/- controls) -> 3. Display, Alerts & Platforms toggles\n• Split 'All platforms' and 'Screenshot scan (Gallery / Social media)' into two separate toggles\n• Heads-up notification upgraded: removed left icon completely (pure black HUD card + verdict outer frame), roomier 2-line banner, target-hit text colours for £/h & £/mi (green/yellow/red), purple Reservation (#A855F7) & cyan stops (#22D3EE)",
-  "releaseNotes": "• Home order updated (Issue #7): 1. Demo HUD card (GOOD 100 preview + Good/OK/Skip/Res/+1Stop) at top -> 2. Target Rates (£/mi & £/hr +/- controls) -> 3. Display, Alerts & Platforms toggles\n• Split 'All platforms' and 'Screenshot scan (Gallery / Social media)' into two separate toggles\n• Heads-up notification upgraded: removed left icon completely (pure black HUD card + verdict outer frame), roomier 2-line banner, target-hit text colours for £/h & £/mi (green/yellow/red), purple Reservation (#A855F7) & cyan stops (#22D3EE)"
+  "notes": "• Dark night-driving UI refresh inspired by Ken's reference mockup: darker lime-emerald START SHIFT hero CTA, sleek grouped HUD & Notifications card with subtitles, and Platforms card with coloured square platform badges (U / B / D / JE) + separate All platforms & Screenshot scan rows\n• Kept Demo HUD preview card at top and Target Rates price change (+/-) section right below\n• Heads-up notification now uses CATEGORY_CALL + 30s timeout to stay on screen for maximum duration allowed by Android / One UI",
+  "releaseNotes": "• Dark night-driving UI refresh inspired by Ken's reference mockup: darker lime-emerald START SHIFT hero CTA, sleek grouped HUD & Notifications card with subtitles, and Platforms card with coloured square platform badges (U / B / D / JE) + separate All platforms & Screenshot scan rows\n• Kept Demo HUD preview card at top and Target Rates price change (+/-) section right below\n• Heads-up notification now uses CATEGORY_CALL + 30s timeout to stay on screen for maximum duration allowed by Android / One UI"
 }
