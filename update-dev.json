@@ -1,7 +1,7 @@
 {
-  "versionCode": 123,
-  "versionName": "5.2.69-dev",
+  "versionCode": 124,
+  "versionName": "5.2.70-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Issue #7: Default Heads-Up Notification OFF, HUD ON (recommended) & mutually exclusive pick-one toggle on Home; removed duplicate Heads-Up toggle from Quick Setup\n• Issue #7: Heads-Up frame colour priority: Reservation whole frame purple (#A855F7), 1+ stops whole frame cyan (#22D3EE), taking priority over verdict colour\n• Issue #9: Updated Tutorial Full HUD preview to exact square 2x2 grid layout and fixed Tutorial display mode tap selection to immediately persist and sync Home toggles",
-  "releaseNotes": "• Issue #7: Default Heads-Up Notification OFF, HUD ON (recommended) & mutually exclusive pick-one toggle on Home; removed duplicate Heads-Up toggle from Quick Setup\n• Issue #7: Heads-Up frame colour priority: Reservation whole frame purple (#A855F7), 1+ stops whole frame cyan (#22D3EE), taking priority over verdict colour\n• Issue #9: Updated Tutorial Full HUD preview to exact square 2x2 grid layout and fixed Tutorial display mode tap selection to immediately persist and sync Home toggles"
+  "notes": "• Issue #9: Updated Tutorial Choose Your Display Mode page to the approved design — Full HUD uses Page 1 green GOOD 91 card (SW19→E14, varied metric text colours), Slim Bar uses orange OK 57 demo, Heads-Up Notification uses red SKIP 16 demo (benefits only)",
+  "releaseNotes": "• Issue #9: Updated Tutorial Choose Your Display Mode page to the approved design — Full HUD uses Page 1 green GOOD 91 card (SW19→E14, varied metric text colours), Slim Bar uses orange OK 57 demo, Heads-Up Notification uses red SKIP 16 demo (benefits only)"
 }
