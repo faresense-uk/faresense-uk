@@ -1,7 +1,7 @@
 {
-  "versionCode": 122,
-  "versionName": "5.2.68-dev",
+  "versionCode": 123,
+  "versionName": "5.2.69-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Issue #7: Moved mi/km distance unit toggle to top header pill next to GBP / FREE14d (removed from Advanced Settings)\n• Issue #7: Upgraded Offer History with per-offer Accepted checkbox and Day / Week / Month Accepted Summary (trips, miles/km, earnings, hours, avg £/hr, avg £/mi — only ticked offers count toward earnings)\n• Issue #9: Added Tutorial Display Mode selection page with visual mock previews for Full HUD Card, Slim Bar, and Heads-Up Notification (benefits only)",
-  "releaseNotes": "• Issue #7: Moved mi/km distance unit toggle to top header pill next to GBP / FREE14d (removed from Advanced Settings)\n• Issue #7: Upgraded Offer History with per-offer Accepted checkbox and Day / Week / Month Accepted Summary (trips, miles/km, earnings, hours, avg £/hr, avg £/mi — only ticked offers count toward earnings)\n• Issue #9: Added Tutorial Display Mode selection page with visual mock previews for Full HUD Card, Slim Bar, and Heads-Up Notification (benefits only)"
+  "notes": "• Issue #7: Default Heads-Up Notification OFF, HUD ON (recommended) & mutually exclusive pick-one toggle on Home; removed duplicate Heads-Up toggle from Quick Setup\n• Issue #7: Heads-Up frame colour priority: Reservation whole frame purple (#A855F7), 1+ stops whole frame cyan (#22D3EE), taking priority over verdict colour\n• Issue #9: Updated Tutorial Full HUD preview to exact square 2x2 grid layout and fixed Tutorial display mode tap selection to immediately persist and sync Home toggles",
+  "releaseNotes": "• Issue #7: Default Heads-Up Notification OFF, HUD ON (recommended) & mutually exclusive pick-one toggle on Home; removed duplicate Heads-Up toggle from Quick Setup\n• Issue #7: Heads-Up frame colour priority: Reservation whole frame purple (#A855F7), 1+ stops whole frame cyan (#22D3EE), taking priority over verdict colour\n• Issue #9: Updated Tutorial Full HUD preview to exact square 2x2 grid layout and fixed Tutorial display mode tap selection to immediately persist and sync Home toggles"
 }
