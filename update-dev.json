@@ -1,7 +1,7 @@
 {
-  "versionCode": 124,
-  "versionName": "5.2.70-dev",
+  "versionCode": 125,
+  "versionName": "5.2.71-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Issue #9: Updated Tutorial Choose Your Display Mode page to the approved design — Full HUD uses Page 1 green GOOD 91 card (SW19→E14, varied metric text colours), Slim Bar uses orange OK 57 demo, Heads-Up Notification uses red SKIP 16 demo (benefits only)",
-  "releaseNotes": "• Issue #9: Updated Tutorial Choose Your Display Mode page to the approved design — Full HUD uses Page 1 green GOOD 91 card (SW19→E14, varied metric text colours), Slim Bar uses orange OK 57 demo, Heads-Up Notification uses red SKIP 16 demo (benefits only)"
+  "notes": "• Issue #8: Reduced pickup bonus max from 20 to 10 (10/7/3) and reallocated +5 to £/hr and +5 to £/mi base (0–70 pts); updated Tutorial scoring explanation\n• Issue #11: Updated faresense.uk website with recent features (Accepted History Day/Week/Month summary, 3 Display Modes HUD/Slim/Notification, Heads-Up frame colours, and 10pt pickup bonus)",
+  "releaseNotes": "• Issue #8: Reduced pickup bonus max from 20 to 10 (10/7/3) and reallocated +5 to £/hr and +5 to £/mi base (0–70 pts); updated Tutorial scoring explanation\n• Issue #11: Updated faresense.uk website with recent features (Accepted History Day/Week/Month summary, 3 Display Modes HUD/Slim/Notification, Heads-Up frame colours, and 10pt pickup bonus)"
 }

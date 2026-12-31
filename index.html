@@ -415,12 +415,12 @@
       <h2>Everything UK Drivers Actually Need</h2>
       <p class="sub">Built for Uber drivers across the UK — London, Manchester, Birmingham, Leeds, Glasgow, Edinburgh &amp; nationwide.</p>
       <div class="grid-3">
-        <div class="card"><span class="icon">🗺️</span><h3>Works Over Waze &amp; Maps</h3><p>Detects floating Uber offer windows automatically and snaps neatly above the card without blocking the top-right ✕ button.</p></div>
+        <div class="card"><span class="icon">🖥️</span><h3>3 Display Modes: HUD, Slim &amp; Notification</h3><p>Pick your style — <strong>Full HUD Card</strong> (full info), <strong>Slim Bar</strong> (minimal strip), or native Android <strong>Heads-Up Notification</strong> (no overlay). Mutually exclusive, switch anytime.</p></div>
+        <div class="card"><span class="icon">🔔</span><h3>Heads-Up Frame Colours &amp; 10s Stay</h3><p>Whole <strong style="color:#a855f7;">purple</strong> frame for <strong>Reservations</strong>, <strong style="color:#22d3ee;">cyan</strong> frame for <strong>1+ stops</strong> (priority over verdict), green/amber/red verdicts, ~10s visibility, and GOOD-only gentle vibration.</p></div>
+        <div class="card"><span class="icon">⚡</span><h3>0–100 Smart Scoring (Pickup +10)</h3><p>Stronger <strong>£/hr &amp; £/mi base (0–70 pts)</strong> + <strong>Pickup bonus (up to +10 pts)</strong> + local traffic delay, postcode zones, and empty-return protection.</p></div>
+        <div class="card"><span class="icon">📊</span><h3>Accepted History · Day / Week / Month</h3><p>Tick <strong>Accepted</strong> on offers you take. Only ticked trips count toward Day, Week &amp; Month totals — trips, miles/km, earnings, hours, avg £/hr &amp; £/mi.</p></div>
         <div class="card"><span class="icon">📍</span><h3>UK-Wide Postcode Colouring</h3><p>Instant green/red highlighting for Preferred and Avoid postcodes (e.g. <strong style="color:#22c55e;">SW1</strong> → <strong style="color:#ef4444;">SE18</strong>), plus Out-of-Area &amp; Heading Home (+30 pts).</p></div>
-        <div class="card"><span class="icon">⚡</span><h3>Zero-API Traffic &amp; Delay Buffer</h3><p>Implied road speed (mph) + rush-hour hotspots calculated locally with zero API lag, showing realistic extra minutes (<strong style="color:#fbbf24;">+5m</strong>).</p></div>
-        <div class="card"><span class="icon">🛡️</span><h3>Big-Fare Shield &amp; Warnings</h3><p>Purple/cyan borders for <strong>Reservations</strong> &amp; <strong>+1 Stop</strong>, configurable Low Rider Rating warnings (default ≤4.60★), and £25+ Big-Fare protection.</p></div>
-        <div class="card"><span class="icon">🎨</span><h3>Drag-to-Resize &amp; Tap-to-Swap</h3><p>Drag the corner handle to scale 70%–180%, tune individual font sliders, and tap any two items on the live demo to swap positions.</p></div>
-        <div class="card"><span class="icon">📊</span><h3>Offer History &amp; Averages</h3><p>Logs your last 200 offers with Avg Offer, Avg £/hr, Avg £/mi, pickup minutes, separate pickup/dropoff lines, and rating bars.</p></div>
+        <div class="card"><span class="icon">🗺️</span><h3>Works Over Waze, Maps &amp; All Apps</h3><p>Instant <code>mi / km</code> header toggle, works over Waze &amp; Google Maps without blocking ✕, plus Uber, Bolt, Deliveroo &amp; Just Eat support.</p></div>
       </div>
     </div>
   </section>
@@ -430,24 +430,34 @@
     <div class="container">
       <div class="grid-2" style="align-items:center;">
         <div>
-          <span class="pill">📊 Built-In Shift Analytics</span>
-          <h2>Review Every Offer You Received Today</h2>
-          <p class="sub" style="margin-bottom:16px;">Every incoming Uber offer is automatically logged locally on your phone so you can track your real market rates, spot peak hours, and see your shift averages at a glance.</p>
+          <span class="pill">📊 Accepted Shift Analytics</span>
+          <h2>Track Your Real Accepted Earnings</h2>
+          <p class="sub" style="margin-bottom:16px;">Every incoming offer is logged locally on your phone. Tick <strong>Accepted</strong> on the trips you actually take — unticked offers stay separate so your Day, Week &amp; Month totals are 100% accurate.</p>
           <ul style="list-style:none;color:var(--muted);font-size:14.5px;">
-            <li style="margin-bottom:8px;">✓ <strong>Averages Card</strong>: Avg Offer, Avg £/hr, Avg £/mi</li>
+            <li style="margin-bottom:8px;">✓ <strong>Day / Week / Month Switcher</strong>: Accepted Trips, Miles/km, Earnings, Hours, Avg £/hr &amp; £/mi</li>
+            <li style="margin-bottom:8px;">✓ <strong>One-Tap Accepted Tick</strong>: Only ticked offers count toward your earnings summary</li>
             <li style="margin-bottom:8px;">✓ <strong>Tap Any Offer for Score Breakdown</strong>: See the exact 0–100 math behind every job</li>
-            <li style="margin-bottom:8px;">✓ <strong>Uber Time + Delay</strong>: See <code>37m (+4m)</code> &amp; Pickup mins</li>
-            <li style="margin-bottom:8px;">✓ <strong>Clear Route Lines</strong>: Separate <code>● Pickup</code> &amp; <code>■ Dropoff</code></li>
+            <li style="margin-bottom:8px;">✓ <strong>Clear Route Lines</strong>: Separate <code>● Pickup</code> &amp; <code>■ Dropoff</code> + delay buffer</li>
             <li>✓ <strong>Special Tags</strong>: Purple <code>RESERVATION</code> &amp; Cyan <code>+1 STOP</code></li>
           </ul>
         </div>
         <div style="background:#0f172a; border:1px solid #334155; border-radius:20px; padding:18px; box-shadow:0 20px 44px rgba(0,0,0,0.45);">
           <div style="background:#131c31; border:1px solid #334155; border-radius:14px; padding:14px; margin-bottom:12px;">
-            <div style="font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:8px;">AVERAGES (18 OFFERS)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:10px;">
+              <div style="background:#2bff88; color:#042416; font-size:11.5px; font-weight:900; text-align:center; padding:5px; border-radius:8px;">Day</div>
+              <div style="background:#0f172a; color:#94a3b8; border:1px solid #243247; font-size:11.5px; font-weight:800; text-align:center; padding:5px; border-radius:8px;">Week</div>
+              <div style="background:#0f172a; color:#94a3b8; border:1px solid #243247; font-size:11.5px; font-weight:800; text-align:center; padding:5px; border-radius:8px;">Month</div>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:#2bff88; margin-bottom:8px;">ACCEPTED · TODAY (6 accepted · 12 unticked)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; margin-bottom:8px;">
+              <div><div style="font-size:18px; font-weight:900;">6</div><div style="font-size:11px; color:#94a3b8;">Trips</div></div>
+              <div><div style="font-size:18px; font-weight:900;">48.2 mi</div><div style="font-size:11px; color:#94a3b8;">Miles</div></div>
+              <div><div style="font-size:18px; font-weight:900; color:#2bff88;">£114.60</div><div style="font-size:11px; color:#94a3b8;">Earnings</div></div>
+            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center;">
-              <div><div style="font-size:19px; font-weight:900;">£18.40</div><div style="font-size:11px; color:#94a3b8;">Avg Offer</div></div>
-              <div><div style="font-size:19px; font-weight:900; color:#22c55e;">£34.20</div><div style="font-size:11px; color:#94a3b8;">Avg £/hr</div></div>
-              <div><div style="font-size:19px; font-weight:900;">£1.78</div><div style="font-size:11px; color:#94a3b8;">Avg £/mi</div></div>
+              <div><div style="font-size:15px; font-weight:800;">3.2h</div><div style="font-size:10.5px; color:#94a3b8;">Hours</div></div>
+              <div><div style="font-size:15px; font-weight:800; color:#2bff88;">£35.81</div><div style="font-size:10.5px; color:#94a3b8;">Avg £/hr</div></div>
+              <div><div style="font-size:15px; font-weight:800;">£2.38</div><div style="font-size:10.5px; color:#94a3b8;">Avg £/mi</div></div>
             </div>
           </div>
           <div onclick="toggleHistBreakdown('histBk1','histHint1')" style="background:#131c31; border:1px solid #334155; border-radius:14px; padding:14px; margin-bottom:12px; cursor:pointer; transition:border-color .15s;">
@@ -456,7 +466,10 @@
                 <span style="background:#000; color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px;">Uber</span>
                 <span style="font-size:12px; color:#94a3b8;">25 Dec, 09:45</span>
               </div>
-              <span style="background:#22c55e; color:#0f172a; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px;">GOOD 96</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="background:#22c55e; color:#0f172a; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px;">GOOD 96</span>
+                <span style="color:#2bff88; font-size:11px; font-weight:800;">☑ Accepted</span>
+              </div>
             </div>
             <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-top:8px;">
               <div style="font-size:24px; font-weight:900;">£36.50</div>
