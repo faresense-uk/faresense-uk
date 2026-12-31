@@ -1,7 +1,7 @@
 {
-  "versionCode": 126,
-  "versionName": "5.2.72-dev",
+  "versionCode": 127,
+  "versionName": "5.2.73-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Fixed HUD £/mi (or £/km) cell to be an independent indicator coloured strictly by its own £/mi targets (Green/Yellow/Red) instead of inheriting overall SKIP verdict red\n• Updated HUD PICKUP cell green threshold to match the new 10-point pickup bonus (<=6m green, <=max-2m yellow, over-limit red)\n• Updated History score breakdown label to Base (max 70)",
-  "releaseNotes": "• Fixed HUD £/mi (or £/km) cell to be an independent indicator coloured strictly by its own £/mi targets (Green/Yellow/Red) instead of inheriting overall SKIP verdict red\n• Updated HUD PICKUP cell green threshold to match the new 10-point pickup bonus (<=6m green, <=max-2m yellow, over-limit red)\n• Updated History score breakdown label to Base (max 70)"
+  "notes": "• Balanced 100-point scoring scale: £/hr (40) + £/mi (40) + Pickup (+10) + Traffic (+5) + Zone (+5) = 100, so high-rate trips stay GOOD even with minor rush traffic\n• Clean 5 / 10 / 15 penalty scale: Pickup (-5 / -10 / -15, halved for big fare/green hourly), Traffic (-5 / -10), Avoid Zone (-10), +1 Stop (-10), Low Rating (-10), Reservation (-15)\n• Updated Tutorial scoring explanation, History breakdown (max 80), and faresense.uk website",
+  "releaseNotes": "• Balanced 100-point scoring scale: £/hr (40) + £/mi (40) + Pickup (+10) + Traffic (+5) + Zone (+5) = 100, so high-rate trips stay GOOD even with minor rush traffic\n• Clean 5 / 10 / 15 penalty scale: Pickup (-5 / -10 / -15, halved for big fare/green hourly), Traffic (-5 / -10), Avoid Zone (-10), +1 Stop (-10), Low Rating (-10), Reservation (-15)\n• Updated Tutorial scoring explanation, History breakdown (max 80), and faresense.uk website"
 }
