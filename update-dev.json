@@ -1,7 +1,7 @@
 {
-  "versionCode": 125,
-  "versionName": "5.2.71-dev",
+  "versionCode": 126,
+  "versionName": "5.2.72-dev",
   "apkUrl": "https://faresense.uk/faresense-dev.apk",
-  "notes": "• Issue #8: Reduced pickup bonus max from 20 to 10 (10/7/3) and reallocated +5 to £/hr and +5 to £/mi base (0–70 pts); updated Tutorial scoring explanation\n• Issue #11: Updated faresense.uk website with recent features (Accepted History Day/Week/Month summary, 3 Display Modes HUD/Slim/Notification, Heads-Up frame colours, and 10pt pickup bonus)",
-  "releaseNotes": "• Issue #8: Reduced pickup bonus max from 20 to 10 (10/7/3) and reallocated +5 to £/hr and +5 to £/mi base (0–70 pts); updated Tutorial scoring explanation\n• Issue #11: Updated faresense.uk website with recent features (Accepted History Day/Week/Month summary, 3 Display Modes HUD/Slim/Notification, Heads-Up frame colours, and 10pt pickup bonus)"
+  "notes": "• Fixed HUD £/mi (or £/km) cell to be an independent indicator coloured strictly by its own £/mi targets (Green/Yellow/Red) instead of inheriting overall SKIP verdict red\n• Updated HUD PICKUP cell green threshold to match the new 10-point pickup bonus (<=6m green, <=max-2m yellow, over-limit red)\n• Updated History score breakdown label to Base (max 70)",
+  "releaseNotes": "• Fixed HUD £/mi (or £/km) cell to be an independent indicator coloured strictly by its own £/mi targets (Green/Yellow/Red) instead of inheriting overall SKIP verdict red\n• Updated HUD PICKUP cell green threshold to match the new 10-point pickup bonus (<=6m green, <=max-2m yellow, over-limit red)\n• Updated History score breakdown label to Base (max 70)"
 }
